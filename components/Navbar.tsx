@@ -46,24 +46,23 @@ export default function Navbar() {
                         Suhaib<span style={{ color: "#FEA706" }}>Labs</span>
                     </a>
 
-                    {/* Mobile Menu Toggle */}
+                    {/* Mobile Menu Toggle - FIXED */}
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        className="mobile-toggle-btn"
                         style={{
-                            display: "none",
                             background: "none",
                             border: "none",
                             color: "#FEA706",
                             fontSize: "1.5rem",
                             cursor: "pointer"
                         }}
-                        className="mobile-toggle"
                     >
                         {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
                     </button>
 
-                    {/* Desktop Navigation */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                    {/* Desktop Navigation - FIXED */}
+                    <div className="desktop-nav">
                         <span
                             style={{
                                 background: "#FEA706",
@@ -195,14 +194,6 @@ export default function Navbar() {
                     </div>
                 )}
             </div>
-
-            <style jsx>{`
-        @media (max-width: 768px) {
-          .mobile-toggle {
-            display: block !important;
-          }
-        }
-      `}</style>
         </nav>
     );
 }

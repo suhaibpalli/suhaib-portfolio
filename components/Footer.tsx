@@ -6,9 +6,10 @@ export default function Footer() {
     return (
         <footer className="footer">
             <div className="container-custom">
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem", alignItems: "center" }}>
+                {/* CHANGED: Use CSS class instead of inline grid */}
+                <div className="footer-grid">
                     {/* Left Side */}
-                    <div style={{ textAlign: "left" }}>
+                    <div className="footer-left">
                         <p style={{ color: "var(--color-text-secondary)", marginBottom: "0.5rem" }}>
                             © 2025 SuhaibLabs - Crafted with{" "}
                             <FaHeart style={{ display: "inline", color: "#ef4444" }} />, powered by{" "}
@@ -22,8 +23,8 @@ export default function Footer() {
                     </div>
 
                     {/* Right Side - Social Links */}
-                    <div style={{ textAlign: "right" }}>
-                        <div style={{ display: "flex", justifyContent: "flex-end", gap: "1.5rem" }}>
+                    <div className="footer-right">
+                        <div className="footer-social">
                             <a
                                 href="https://github.com/suhaibpalli"
                                 target="_blank"

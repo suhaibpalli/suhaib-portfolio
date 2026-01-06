@@ -630,3 +630,169 @@ body {
     margin-bottom: 0.5rem;
   }
 }
+
+
+/* =================================================================
+   RESPONSIVE FIXES - ADD AT THE END OF globals.css
+   ================================================================= */
+
+/* Hero Grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Navbar */
+.mobile-toggle-btn {
+  display: none;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Footer Grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.footer-left {
+  text-align: left;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+/* Contact Buttons */
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* =================================================================
+   MOBILE RESPONSIVE (768px and below)
+   ================================================================= */
+@media (max-width: 768px) {
+  /* Hero Fixes */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-code-block {
+    display: none; /* Hide code block on mobile */
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn-primary-custom,
+  .hero-buttons .btn-outline-custom {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Navbar Fixes */
+  .mobile-toggle-btn {
+    display: block !important;
+  }
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  /* Footer Fixes */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    text-align: center;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  /* Contact Buttons */
+  .contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-buttons .btn-primary-custom,
+  .contact-buttons .btn-outline-custom {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Card Padding Reduction */
+  .card-dark,
+  .project-card {
+    padding: 1rem !important;
+  }
+
+  /* Section Spacing */
+  section {
+    padding: 2rem 0 !important;
+  }
+}
+
+/* Small Mobile (576px and below) */
+@media (max-width: 576px) {
+  .hero {
+    padding: 9rem 0.5rem 1.5rem;
+  }
+
+  .container-custom {
+    padding: 0 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .section-title {
+    font-size: 1.5rem !important;
+  }
+
+  .skill-pill {
+    font-size: 0.75rem !important;
+    padding: 0.35rem 0.6rem !important;
+  }
+
+  .btn-primary-custom,
+  .btn-outline-custom {
+    font-size: 0.95rem !important;
+    padding: 0.65rem 1.25rem !important;
+  }
+}

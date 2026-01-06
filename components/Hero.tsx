@@ -7,9 +7,10 @@ export default function Hero() {
     return (
         <header className="hero" id="home">
             <div className="container-custom">
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "center" }}>
+                {/* CHANGED: Remove inline grid, use responsive class */}
+                <div className="hero-grid">
                     {/* Left Content */}
-                    <div>
+                    <div className="hero-content">
                         {/* Title Badge */}
                         <div className="title" style={{ marginBottom: "1rem" }}>
                             <BsCpuFill style={{ marginRight: "0.5rem", display: "inline" }} />
@@ -17,7 +18,7 @@ export default function Hero() {
                         </div>
 
                         {/* Name */}
-                        <h1 style={{ fontSize: "3rem", fontWeight: "bold", marginBottom: "1rem" }}>
+                        <h1 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: "bold", marginBottom: "1rem" }}>
                             Hi there! <span style={{ fontSize: "2.5rem" }}>👋</span>
                             <br />
                             I&apos;m <span className="gradient-name">Muhammed Suhaib</span>
@@ -76,8 +77,8 @@ export default function Hero() {
                             </div>
                         </div>
 
-                        {/* CTA Buttons */}
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+                        {/* CTA Buttons - use class for responsive stacking */}
+                        <div className="hero-buttons">
                             <button
                                 className="btn-primary-custom"
                                 style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
@@ -98,7 +99,7 @@ export default function Hero() {
                     </div>
 
                     {/* Right Content - Code Block */}
-                    <div>
+                    <div className="hero-code-block">
                         <div className="code-block">
                             <div style={{ color: "var(--color-accent)", marginBottom: "1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                                 <span>$</span>

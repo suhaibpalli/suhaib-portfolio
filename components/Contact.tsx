@@ -87,7 +87,8 @@ export default function Contact() {
                             and code reviews. Bonus points if your project involves solving
                             interesting problems!
                         </p>
-                        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem" }}>
+                        {/* CHANGED: Use CSS class for responsive buttons */}
+                        <div className="contact-buttons">
                             <a
                                 href="mailto:suhaib.palli@gmail.com?subject=Start%20a%20Project"
                                 className="btn-primary-custom"
