@@ -1,187 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 import {
     FaPython,
     FaReact,
     FaDocker,
+    FaGoogle,
     FaGitAlt,
+    FaCoffee,
+    FaBrain,
+    FaFire,
+    FaRocket,
+    FaTachometerAlt,
+    FaStream,
     FaDatabase,
-    FaAws,
+    FaExchangeAlt,
+    FaServer,
+    FaCloud,
+    FaCogs,
+    FaRobot,
+    FaChartLine,
 } from "react-icons/fa";
-import {
-    SiTensorflow,
-    SiPytorch,
-    SiDjango,
-    SiFastapi,
-    SiNextdotjs,
-    SiPostgresql,
-    SiMongodb,
-    SiRedis,
-    SiApachekafka,
-    SiKubernetes,
-    SiGooglecloud,
-    SiTypescript,
-    SiJavascript,
-} from "react-icons/si";
-import { BsCpuFill, BsLightningChargeFill } from "react-icons/bs";
+import { BsListUl } from "react-icons/bs";
+
+const mainSkills = [
+    { name: "Python (my first love ❤️)", icon: FaPython },
+    { name: "TensorFlow", icon: FaBrain },
+    { name: "PyTorch", icon: FaFire },
+    { name: "XGBoost", icon: FaChartLine },
+    { name: "Django", icon: FaRocket },
+    { name: "FastAPI", icon: FaTachometerAlt },
+    { name: "React", icon: FaReact },
+    { name: "Apache Beam", icon: FaStream },
+    { name: "BigQuery", icon: FaDatabase },
+    { name: "Kafka", icon: FaExchangeAlt },
+    { name: "Docker", icon: FaDocker },
+    { name: "GCP", icon: FaGoogle },
+    { name: "Git (my time machine)", icon: FaGitAlt },
+    { name: "Coffee (essential dependency!)", icon: FaCoffee },
+];
 
 const skillCategories = [
     {
         title: "AI & Machine Learning",
-        icon: <BsCpuFill />,
-        skills: [
-            { name: "TensorFlow", icon: <SiTensorflow /> },
-            { name: "PyTorch", icon: <SiPytorch /> },
-            { name: "scikit-learn", icon: <FaPython /> },
-            { name: "XGBoost", icon: <BsCpuFill /> },
-            { name: "NLP", icon: <BsCpuFill /> },
-            { name: "Computer Vision", icon: <BsCpuFill /> },
-        ],
+        icon: FaBrain,
+        skills: ["TensorFlow", "PyTorch", "scikit-learn", "XGBoost", "NLP", "Computer Vision"],
     },
     {
         title: "Backend & APIs",
-        icon: <FaDatabase />,
-        skills: [
-            { name: "Python", icon: <FaPython /> },
-            { name: "Django", icon: <SiDjango /> },
-            { name: "FastAPI", icon: <SiFastapi /> },
-            { name: "PostgreSQL", icon: <SiPostgresql /> },
-            { name: "MongoDB", icon: <SiMongodb /> },
-            { name: "REST APIs", icon: <BsLightningChargeFill /> },
-        ],
-    },
-    {
-        title: "Frontend",
-        icon: <FaReact />,
-        skills: [
-            { name: "React", icon: <FaReact /> },
-            { name: "Next.js", icon: <SiNextdotjs /> },
-            { name: "TypeScript", icon: <SiTypescript /> },
-            { name: "JavaScript", icon: <SiJavascript /> },
-            { name: "Tailwind CSS", icon: <FaReact /> },
-        ],
+        icon: FaServer,
+        skills: ["Python", "Django", "FastAPI", "PostgreSQL", "MongoDB", "REST APIs"],
     },
     {
         title: "Cloud & DevOps",
-        icon: <FaDocker />,
-        skills: [
-            { name: "GCP", icon: <SiGooglecloud /> },
-            { name: "AWS", icon: <FaAws /> },
-            { name: "Docker", icon: <FaDocker /> },
-            { name: "Kubernetes", icon: <SiKubernetes /> },
-            { name: "CI/CD", icon: <FaGitAlt /> },
-        ],
+        icon: FaCloud,
+        skills: ["GCP", "Docker", "Apache Beam", "Kafka", "CI/CD", "MLOps"],
     },
-    {
-        title: "Data Engineering",
-        icon: <BsLightningChargeFill />,
-        skills: [
-            { name: "Kafka", icon: <SiApachekafka /> },
-            { name: "Apache Beam", icon: <BsLightningChargeFill /> },
-            { name: "BigQuery", icon: <SiGooglecloud /> },
-            { name: "Redis", icon: <SiRedis /> },
-            { name: "Dataflow", icon: <SiGooglecloud /> },
-        ],
-    },
-];
-
-const funSkills = [
-    "Python (my first love ❤️)",
-    "Coffee (essential dependency!)",
-    "Git (my time machine)",
-    "Debugging (my cardio)",
 ];
 
 export default function Skills() {
     const [showAll, setShowAll] = useState(false);
 
     return (
-        <section className="py-20 px-4">
-            <div className="container mx-auto">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-4xl md:text-5xl font-bold text-center mb-4 relative"
-                >
-                    Tech Arsenal
-                    <span className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-20 h-1 bg-accent rounded-full" />
-                </motion.h2>
+        <section style={{ padding: "4rem 0" }}>
+            <div className="container-custom">
+                <h2 className="section-title">
+                    <span style={{ marginRight: "0.75rem" }}>✨</span>Tech Arsenal
+                </h2>
 
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    className="text-center text-text-secondary mb-12"
-                >
-                    Here&apos;s my collection of digital superpowers (a.k.a. the tools that help
-                    me turn caffeine into code):
-                </motion.p>
+                <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+                    <p className="lead-muted">
+                        Here&apos;s my collection of digital superpowers (a.k.a. the tools that
+                        help me turn caffeine into code):
+                    </p>
+                </div>
 
-                {/* Quick Skills Pills */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="flex flex-wrap justify-center gap-3 mb-12"
-                >
-                    {funSkills.map((skill, index) => (
-                        <span
-                            key={index}
-                            className="px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-accent/20 hover:border-accent transition-all cursor-default text-sm"
-                        >
-                            {skill}
-                        </span>
-                    ))}
-                </motion.div>
+                {/* Main Skills Pills */}
+                <div className="flex-wrap-center" style={{ marginBottom: "2rem" }}>
+                    {mainSkills.map((skill, index) => {
+                        const Icon = skill.icon;
+                        return (
+                            <div key={index} className="skill-pill">
+                                <Icon style={{ marginRight: "0.25rem" }} />
+                                {skill.name}
+                            </div>
+                        );
+                    })}
+                </div>
 
                 {/* Toggle Button */}
-                <div className="text-center mb-8">
+                <div style={{ textAlign: "center", marginBottom: "2rem" }}>
                     <button
+                        className="btn-outline-custom"
                         onClick={() => setShowAll(!showAll)}
-                        className="px-6 py-3 border border-white/20 rounded-xl hover:border-accent transition-all"
                     >
+                        <BsListUl />
                         {showAll ? "Hide" : "View"} Complete Skills Breakdown
                     </button>
                 </div>
 
                 {/* Detailed Skills */}
                 {showAll && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                    >
-                        {skillCategories.map((category, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="glass-card p-6 hover-lift"
-                            >
-                                <h3 className="text-xl font-bold mb-4 text-accent flex items-center gap-2">
-                                    {category.icon}
-                                    {category.title}
-                                </h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {category.skills.map((skill, idx) => (
-                                        <span
-                                            key={idx}
-                                            className="px-3 py-1.5 bg-primary/25 border border-primary/40 rounded-lg text-sm flex items-center gap-2 hover:bg-primary/40 transition-colors"
-                                        >
-                                            {skill.icon}
-                                            {skill.name}
-                                        </span>
-                                    ))}
+                    <div className="grid-3-cols">
+                        {skillCategories.map((category, index) => {
+                            const CategoryIcon = category.icon;
+                            return (
+                                <div key={index} className="card-dark" style={{ padding: "1rem" }}>
+                                    <h6 className="accent" style={{ marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem", fontWeight: "bold" }}>
+                                        <CategoryIcon />
+                                        {category.title}
+                                    </h6>
+                                    <div style={{ display: "flex", flexWrap: "wrap" }}>
+                                        {category.skills.map((skill, idx) => (
+                                            <span key={idx} className="tech-tag">
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+                            );
+                        })}
+                    </div>
                 )}
             </div>
         </section>

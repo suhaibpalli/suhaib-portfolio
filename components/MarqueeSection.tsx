@@ -1,29 +1,32 @@
 "use client";
 
-export default function MarqueeSection() {
-  const services = [
+const services = [
     "AI Whisperer",
     "Code Ninja",
     "Data Magician",
     "Bug Hunter",
     "Coffee Consumer",
     "Problem Solver",
-  ];
+];
 
-  return (
-    <div className="py-8 my-12 overflow-hidden bg-white/[0.02] -rotate-3 opacity-80">
-      <div className="flex whitespace-nowrap">
-        <div className="animate-marquee flex">
-          {[...services, ...services].map((service, i) => (
-            <span
-              key={i}
-              className="text-3xl md:text-5xl font-medium text-gray-400 mx-8 md:mx-16"
-            >
-              {service}
-            </span>
-          ))}
+export default function MarqueeSection() {
+    return (
+        <div className="services-row text-center">
+            <div className="services-row-wrapper">
+                <div className="services-row-content">
+                    {services.map((service, index) => (
+                        <span key={index} className="services-row-item">
+                            {service}
+                        </span>
+                    ))}
+                    {/* Duplicate for seamless loop */}
+                    {services.map((service, index) => (
+                        <span key={`dup-${index}`} className="services-row-item">
+                            {service}
+                        </span>
+                    ))}
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 }

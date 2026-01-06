@@ -1,162 +1,125 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FiCpu, FiSend, FiCoffee } from "react-icons/fi";
-import { BsCpu, BsGear, BsLightning, BsStack } from "react-icons/bs";
+import { BsCpuFill, BsLightningCharge, BsGearWideConnected, BsStack, BsRocketTakeoff, BsCupHot } from "react-icons/bs";
+import { FaLightbulb, FaTools } from "react-icons/fa";
 
 export default function Hero() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: { duration: 0.5 },
-        },
-    };
-
     return (
-        <section
-            id="home"
-            className="min-h-screen flex items-center pt-24 pb-16 px-4"
-            style={{
-                background:
-                    "radial-gradient(circle at 20% 50%, rgba(145, 60, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(254, 167, 6, 0.1) 0%, transparent 50%)",
-            }}
-        >
-            <div className="container mx-auto">
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="grid lg:grid-cols-2 gap-12 items-center"
-                >
+        <header className="hero" id="home">
+            <div className="container-custom">
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "center" }}>
                     {/* Left Content */}
                     <div>
-                        <motion.div
-                            variants={itemVariants}
-                            className="inline-flex items-center gap-2 border-2 border-accent px-4 py-2 rounded-xl text-accent font-bold mb-6"
-                        >
-                            <FiCpu />
+                        {/* Title Badge */}
+                        <div className="title" style={{ marginBottom: "1rem" }}>
+                            <BsCpuFill style={{ marginRight: "0.5rem", display: "inline" }} />
                             AI/ML Engineer & Full-Stack Developer
-                        </motion.div>
+                        </div>
 
-                        <motion.h1
-                            variants={itemVariants}
-                            className="text-5xl md:text-7xl font-bold mb-4"
-                        >
-                            Hi there! 👋
+                        {/* Name */}
+                        <h1 style={{ fontSize: "3rem", fontWeight: "bold", marginBottom: "1rem" }}>
+                            Hi there! <span style={{ fontSize: "2.5rem" }}>👋</span>
                             <br />
-                            I&apos;m <span className="gradient-text">Muhammed Suhaib</span>
-                        </motion.h1>
+                            I&apos;m <span className="gradient-name">Muhammed Suhaib</span>
+                        </h1>
 
-                        <motion.p
-                            variants={itemVariants}
-                            className="text-text-secondary text-xl mb-6"
-                        >
-                            Making machines smarter, one algorithm at a time...
-                        </motion.p>
+                        {/* Tagline */}
+                        <div style={{ marginBottom: "1rem" }}>
+                            <span className="lead-muted">
+                                Making machines smarter, one algorithm at a time...
+                            </span>
+                        </div>
 
-                        <motion.p
-                            variants={itemVariants}
-                            className="text-text-secondary text-lg mb-8 leading-relaxed"
-                        >
+                        {/* Description */}
+                        <p className="lead-muted" style={{ marginBottom: "1.5rem" }}>
                             I&apos;m a production-focused ML engineer and full-stack developer
-                            who enjoys building{" "}
-                            <span className="text-accent font-semibold">real-time systems</span>,
-                            training <span className="text-accent font-semibold">smart models</span>,
-                            and creating{" "}
-                            <span className="text-accent font-semibold">scalable web APIs</span>. When
-                            I&apos;m not teaching computers to be clever, I&apos;m probably debugging
-                            why they decided to be stubborn instead! 🤖
-                        </motion.p>
+                            who enjoys building <span className="accent">real-time systems</span>,
+                            training <span className="accent">smart models</span>, and creating{" "}
+                            <span className="accent">scalable web APIs</span>. When I&apos;m not
+                            teaching computers to be clever, I&apos;m probably debugging why they
+                            decided to be stubborn instead! <span style={{ fontSize: "1.5rem" }}>🤖</span>
+                        </p>
 
                         {/* Fun Fact Box */}
-                        <motion.div
-                            variants={itemVariants}
-                            className="glass-card p-6 mb-8 border-accent/30"
-                        >
-                            <h3 className="font-bold mb-2 text-accent flex items-center gap-2">
-                                <BsCpu />
+                        <div className="fun-fact" style={{ marginBottom: "1.5rem" }}>
+                            <strong>
+                                <FaLightbulb style={{ marginRight: "0.5rem", color: "#FEA706", display: "inline" }} />
                                 Fun Fact:
-                            </h3>
-                            <p className="text-text-secondary text-sm">
-                                I once spent 6 hours debugging a model that wasn&apos;t learning, only
-                                to discover I forgot to shuffle my training data. Now I have trust
-                                issues with random number generators! 😅
+                            </strong>
+                            <p style={{ marginBottom: 0, marginTop: "0.5rem", color: "var(--color-text-secondary)" }}>
+                                I once spent 6 hours debugging a model that wasn&apos;t learning,
+                                only to discover I forgot to shuffle my training data. Now I have
+                                trust issues with random number generators!{" "}
+                                <span style={{ fontSize: "1.25rem" }}>😅</span>
                             </p>
-                        </motion.div>
+                        </div>
 
                         {/* Superpowers */}
-                        <motion.div variants={itemVariants} className="mb-8">
-                            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-                                <BsGear className="text-accent" />
+                        <div style={{ marginBottom: "1.5rem" }}>
+                            <div style={{ marginBottom: "0.75rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                                <FaTools style={{ color: "var(--color-accent)" }} />
                                 My Superpowers
-                            </h3>
-                            <div className="flex flex-wrap gap-3">
-                                {[
-                                    { icon: <BsCpu />, text: "Making AI Less Artificial" },
-                                    { icon: <BsGear />, text: "MLOps Magic" },
-                                    { icon: <BsLightning />, text: "Real-time Data Wizardry" },
-                                    { icon: <BsStack />, text: "Full-Stack Sorcery" },
-                                ].map((skill, i) => (
-                                    <span
-                                        key={i}
-                                        className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-accent/20 hover:border-accent transition-all cursor-default"
-                                    >
-                                        {skill.icon}
-                                        {skill.text}
-                                    </span>
-                                ))}
                             </div>
-                        </motion.div>
+                            <div style={{ display: "flex", flexWrap: "wrap" }}>
+                                <div className="skill-pill">
+                                    <BsCpuFill /> Making AI Less Artificial
+                                </div>
+                                <div className="skill-pill">
+                                    <BsGearWideConnected /> MLOps Magic
+                                </div>
+                                <div className="skill-pill">
+                                    <BsLightningCharge /> Real-time Data Wizardry
+                                </div>
+                                <div className="skill-pill">
+                                    <BsStack /> Full-Stack Sorcery
+                                </div>
+                            </div>
+                        </div>
 
                         {/* CTA Buttons */}
-                        <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-                            <a
-                                href="#projects"
-                                className="px-6 py-3 bg-primary rounded-xl hover:bg-accent transition-all flex items-center gap-2 font-semibold shadow-lg shadow-primary/50 hover:shadow-accent/50"
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+                            <button
+                                className="btn-primary-custom"
+                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
+                                onClick={() => (window.location.href = "#projects")}
                             >
-                                <FiSend />
+                                <BsRocketTakeoff />
                                 See My Creations
-                            </a>
-                            <a
-                                href="#contact"
-                                className="px-6 py-3 border-2 border-white/20 rounded-xl hover:border-accent transition-all flex items-center gap-2 font-semibold"
+                            </button>
+                            <button
+                                className="btn-outline-custom"
+                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
+                                onClick={() => (window.location.href = "#contact")}
                             >
-                                <FiCoffee />
+                                <BsCupHot />
                                 Coffee Chat?
-                            </a>
-                        </motion.div>
+                            </button>
+                        </div>
                     </div>
 
                     {/* Right Content - Code Block */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="glass-card p-8 font-mono text-sm"
-                    >
-                        <div className="text-accent mb-4 flex items-center gap-2">
-                            <span>$</span>
-                            <span>suhaib@suhaiblabs:~$</span>
+                    <div>
+                        <div className="code-block">
+                            <div style={{ color: "var(--color-accent)", marginBottom: "1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                                <span>$</span>
+                                <span>suhaib@suhaiblabs:~$</span>
+                            </div>
+                            <div style={{ color: "#00ff00", marginBottom: "0.5rem" }}>
+                                &gt; python train_awesome_model.py
+                            </div>
+                            <div style={{ color: "var(--color-text-secondary)", marginBottom: "0.5rem", fontSize: "0.9rem" }}>
+                                Training... <span className="cursor-blink">▊</span>
+                            </div>
+                            <div style={{ color: "#00ff00", fontSize: "0.9rem" }}>
+                                ✅ Model deployed successfully!
+                            </div>
+                            <div style={{ color: "var(--color-accent)", fontSize: "0.9rem", marginTop: "1rem" }}>
+                                Accuracy: 99.9% <span style={{ fontSize: "1.25rem" }}>🎯</span>
+                            </div>
                         </div>
-                        <div className="text-green-400 mb-2">&gt; python train_awesome_model.py</div>
-                        <div className="text-text-secondary mb-2">
-                            Training... <span className="animate-pulse">▊</span>
-                        </div>
-                        <div className="text-green-400 mb-4">✅ Model deployed successfully!</div>
-                        <div className="text-accent">Accuracy: 99.9% 🎯</div>
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
             </div>
-        </section>
+        </header>
     );
 }
