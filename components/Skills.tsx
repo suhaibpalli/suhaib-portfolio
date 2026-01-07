@@ -20,6 +20,7 @@ import {
     FaCogs,
     FaRobot,
     FaChartLine,
+    FaEye, // <-- Added for Computer Vision
 } from "react-icons/fa";
 import { BsListUl } from "react-icons/bs";
 
@@ -44,17 +45,38 @@ const skillCategories = [
     {
         title: "AI & Machine Learning",
         icon: FaBrain,
-        skills: ["TensorFlow", "PyTorch", "scikit-learn", "XGBoost", "NLP", "Computer Vision"],
+        skills: [
+            { name: "TensorFlow", icon: FaBrain },
+            { name: "PyTorch", icon: FaFire },
+            { name: "scikit-learn", icon: FaCogs },
+            { name: "XGBoost", icon: FaChartLine },
+            { name: "NLP", icon: FaRobot },
+            { name: "Computer Vision", icon: FaEye },
+        ],
     },
     {
         title: "Backend & APIs",
         icon: FaServer,
-        skills: ["Python", "Django", "FastAPI", "PostgreSQL", "MongoDB", "REST APIs"],
+        skills: [
+            { name: "Python", icon: FaPython },
+            { name: "Django", icon: FaRocket },
+            { name: "FastAPI", icon: FaTachometerAlt },
+            { name: "PostgreSQL", icon: FaDatabase },
+            { name: "MongoDB", icon: FaDatabase },
+            { name: "REST APIs", icon: FaServer },
+        ],
     },
     {
         title: "Cloud & DevOps",
         icon: FaCloud,
-        skills: ["GCP", "Docker", "Apache Beam", "Kafka", "CI/CD", "MLOps"],
+        skills: [
+            { name: "GCP", icon: FaGoogle },
+            { name: "Docker", icon: FaDocker },
+            { name: "Apache Beam", icon: FaStream },
+            { name: "Kafka", icon: FaExchangeAlt },
+            { name: "CI/CD", icon: FaCogs },
+            { name: "MLOps", icon: FaRobot },
+        ],
     },
 ];
 
@@ -111,11 +133,23 @@ export default function Skills() {
                                         {category.title}
                                     </h6>
                                     <div style={{ display: "flex", flexWrap: "wrap" }}>
-                                        {category.skills.map((skill, idx) => (
-                                            <span key={idx} className="tech-tag">
-                                                {skill}
-                                            </span>
-                                        ))}
+                                        {category.skills.map((skill, idx) => {
+                                            const SkillIcon = skill.icon;
+                                            return (
+                                                <span
+                                                    key={idx}
+                                                    className="tech-tag"
+                                                    style={{
+                                                        display: "inline-flex",
+                                                        alignItems: "center",
+                                                        gap: "0.4rem",
+                                                    }}
+                                                >
+                                                    <SkillIcon style={{ fontSize: "0.9rem" }} />
+                                                    {skill.name}
+                                                </span>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             );

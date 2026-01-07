@@ -100,8 +100,26 @@ export default function Hero() {
 
                     {/* Right Content - Code Block */}
                     <div className="hero-code-block">
-                        <div className="code-block">
-                            <div style={{ color: "var(--color-accent)", marginBottom: "1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <div
+                            className="code-block"
+                            style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                textAlign: "center",
+                            }}
+                        >
+                            <div
+                                style={{
+                                    color: "var(--color-accent)",
+                                    marginBottom: "1rem",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    gap: "0.25rem",
+                                }}
+                            >
                                 <span>$</span>
                                 <span>suhaib@suhaiblabs:~$</span>
                             </div>

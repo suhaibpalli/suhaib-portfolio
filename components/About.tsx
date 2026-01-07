@@ -125,7 +125,7 @@ export default function About() {
                             <span style={{ fontSize: "1.25rem" }}>🤓</span>), contributing to open-source
                             projects, mentoring fellow developers, or trying to explain to my
                             family why &ldquo;turning it off and on again&rdquo; really does solve 90% of
-                            tech problems.
+                            tech problems. I&apos;m also available for freelance projects and consulting&nbsp;&mdash;&nbsp;because sharing knowledge is almost as fun as acquiring it!
                         </p>
                     </div>
                 </div>
