@@ -458,11 +458,28 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Container */
+/* Container - Slightly wider */
 .container-custom {
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0 1rem;
+  width: 100%;
+}
+
+/* Extra large screens (1920px+) */
+@media (min-width: 1920px) {
+  .container-custom {
+    max-width: 1350px;
+    padding: 0 1.5rem;
+  }
+}
+
+/* Large screens (1440px) */
+@media (max-width: 1440px) {
+  .container-custom {
+    max-width: 1300px;
+    padding: 0 1rem;
+  }
 }
 
 /* Footer */
@@ -639,7 +656,7 @@ body {
 /* Hero Grid */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 2rem;
   align-items: center;
 }

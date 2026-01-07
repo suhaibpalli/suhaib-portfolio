@@ -45,7 +45,14 @@ export default function WhyChooseMe() {
                         const Icon = feature.icon;
                         return (
                             <div key={index} className="card-dark" style={{ padding: "1.5rem", textAlign: "center", height: "100%" }}>
-                                <div style={{ marginBottom: "1rem" }}>
+                                <div
+                                    style={{
+                                        marginBottom: "1rem",
+                                        display: "flex",
+                                        justifyContent: "center",
+                                        alignItems: "center",
+                                    }}
+                                >
                                     <Icon style={{ color: "var(--color-accent)", fontSize: "3rem" }} />
                                 </div>
                                 <h5 className="accent" style={{ fontSize: "1.1rem", fontWeight: "bold", marginBottom: "0.5rem" }}>

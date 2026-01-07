@@ -25,7 +25,9 @@ export default function Contact() {
                         web wizardry, or just want to discuss debugging at 2 AM, I&apos;m here for it!
                     </p>
                     <p style={{ color: "var(--color-text-secondary)", marginTop: "0.5rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-                        <FaMapMarkerAlt className="accent" />
+                        <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <FaMapMarkerAlt className="accent" />
+                        </span>
                         Based in Chennai, Tamil Nadu (but available globally!)
                     </p>
                 </div>
@@ -33,43 +35,49 @@ export default function Contact() {
                 {/* Contact Cards */}
                 <div className="grid-3-cols" style={{ maxWidth: "900px", margin: "0 auto" }}>
                     {/* Email */}
-                    <div className="contact-item" style={{ height: "100%" }}>
-                        <FaEnvelope style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
-                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem" }}>Email Me</h6>
-                        <a href="mailto:suhaib.palli@gmail.com" className="accent" style={{ textDecoration: "none" }}>
+                    <div className="contact-item" style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                        <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%" }}>
+                            <FaEnvelope style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
+                        </span>
+                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem", textAlign: "center" }}>Email Me</h6>
+                        <a href="mailto:suhaib.palli@gmail.com" className="accent" style={{ textDecoration: "none", textAlign: "center" }}>
                             suhaib.palli@gmail.com
                         </a>
-                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem" }}>
+                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem", textAlign: "center" }}>
                             I promise to reply faster than government bureaucracy!
                         </p>
                     </div>
 
                     {/* Phone */}
-                    <div className="contact-item" style={{ height: "100%" }}>
-                        <FaPhone style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
-                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem" }}>Call Me</h6>
-                        <a href="tel:+919150448003" className="accent" style={{ textDecoration: "none" }}>
+                    <div className="contact-item" style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                        <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%" }}>
+                            <FaPhone style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
+                        </span>
+                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem", textAlign: "center" }}>Call Me</h6>
+                        <a href="tel:+919150448003" className="accent" style={{ textDecoration: "none", textAlign: "center" }}>
                             +91 9150448003
                         </a>
-                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem" }}>
+                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem", textAlign: "center" }}>
                             Best hours: 9 AM - 9 PM
                         </p>
                     </div>
 
                     {/* LinkedIn */}
-                    <div className="contact-item" style={{ height: "100%" }}>
-                        <FaLinkedin style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
-                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem" }}>LinkedIn</h6>
+                    <div className="contact-item" style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                        <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%" }}>
+                            <FaLinkedin style={{ color: "var(--color-accent)", fontSize: "2.5rem", marginBottom: "1rem" }} />
+                        </span>
+                        <h6 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.25rem", textAlign: "center" }}>LinkedIn</h6>
                         <a
                             href="https://linkedin.com/in/muhammed-suhaib-07682b150"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="accent"
-                            style={{ textDecoration: "none" }}
+                            style={{ textDecoration: "none", textAlign: "center" }}
                         >
                             Connect with me
                         </a>
-                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem" }}>
+                        <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginTop: "0.5rem", textAlign: "center" }}>
                             Where I pretend to be professional 😄
                         </p>
                     </div>
@@ -79,7 +87,9 @@ export default function Contact() {
                 <div style={{ marginTop: "3rem" }}>
                     <div className="fun-fact">
                         <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "1rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-                            <FaRocket style={{ color: "var(--color-accent)" }} />
+                            <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                <FaRocket style={{ color: "var(--color-accent)" }} />
+                            </span>
                             Ready for Liftoff?
                         </h5>
                         <p style={{ color: "var(--color-text-secondary)", marginBottom: "1.5rem" }}>
@@ -87,22 +97,25 @@ export default function Contact() {
                             and code reviews. Bonus points if your project involves solving
                             interesting problems!
                         </p>
-                        {/* CHANGED: Use CSS class for responsive buttons */}
-                        <div className="contact-buttons">
+                        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem" }}>
                             <a
                                 href="mailto:suhaib.palli@gmail.com?subject=Start%20a%20Project"
                                 className="btn-primary-custom"
-                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
+                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem", display: "flex", alignItems: "center", gap: "0.5rem", justifyContent: "center" }}
                             >
-                                <FaPaperPlane />
+                                <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                    <FaPaperPlane />
+                                </span>
                                 Start a Project
                             </a>
                             <a
                                 href="mailto:suhaib.palli@gmail.com?subject=Coffee%20Chat"
                                 className="btn-outline-custom"
-                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
+                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem", display: "flex", alignItems: "center", gap: "0.5rem", justifyContent: "center" }}
                             >
-                                <FaCoffee />
+                                <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                    <FaCoffee />
+                                </span>
                                 Coffee Chat
                             </a>
                             <a
@@ -110,9 +123,11 @@ export default function Contact() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-outline-custom"
-                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem" }}
+                                style={{ fontSize: "1.1rem", padding: "0.75rem 1.5rem", display: "flex", alignItems: "center", gap: "0.5rem", justifyContent: "center" }}
                             >
-                                <FaGithub />
+                                <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                    <FaGithub />
+                                </span>
                                 Check My Code
                             </a>
                         </div>
