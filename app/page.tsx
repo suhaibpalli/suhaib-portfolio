@@ -1,6 +1,7 @@
 import FloatingShapes from "@/components/FloatingShapes";
 import ScrollProgress from "@/components/ScrollProgress";
 import LoadingScreen from "@/components/LoadingScreen";
+import ConsoleEasterEgg from "@/components/ConsoleEasterEgg";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MarqueeSection from "@/components/MarqueeSection";
@@ -16,6 +17,9 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      {/* Console Easter Egg - NEW! */}
+      <ConsoleEasterEgg />
+
       {/* Loading Animation */}
       <LoadingScreen />
 

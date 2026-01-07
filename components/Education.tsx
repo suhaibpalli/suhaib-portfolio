@@ -1,16 +1,23 @@
 "use client";
 
 import { education, certifications, awards } from "@/lib/data";
-import { FaUniversity, FaCertificate } from "react-icons/fa";
+import { FaUniversity, FaCertificate, FaTrophy } from "react-icons/fa";
 import { BsAwardFill, BsPatchCheckFill } from "react-icons/bs";
 
 export default function Education() {
   return (
-    <section style={{ padding: "4rem 0" }}>
+    <section id="education" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
           <span style={{ marginRight: "0.75rem" }}>🎓</span>Academic Adventures
         </h2>
+
+        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+          <p className="lead-muted">
+            My journey through the wonderful world of Computer Science (and
+            coffee consumption)
+          </p>
+        </div>
 
         <div className="grid-2-cols">
           {/* Education Card */}
@@ -64,14 +71,26 @@ export default function Education() {
                 GPA: {education.gpa} • {education.period}
               </p>
             </div>
-            <small style={{ color: "var(--color-text-muted)" }}>
-              Where I learned that "It works on my machine" is not an
-              acceptable excuse in production!{" "}
-              <span style={{ fontSize: "1.25rem" }}>🎓</span>
-            </small>
+            <div
+              style={{
+                background: "rgba(254, 167, 6, 0.1)",
+                padding: "1rem",
+                borderRadius: "0.5rem",
+                border: "1px solid rgba(254, 167, 6, 0.2)",
+              }}
+            >
+              <small
+                style={{
+                  color: "var(--color-text-secondary)",
+                  display: "block",
+                }}
+              >
+                {education.funFact}
+              </small>
+            </div>
           </div>
 
-          {/* Certifications Card */}
+          {/* Certifications & Awards Card */}
           <div
             className="card-dark"
             style={{
@@ -107,14 +126,22 @@ export default function Education() {
                     display: "flex",
                     alignItems: "flex-start",
                     gap: "0.5rem",
-                    marginBottom: "0.5rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
                   <BsPatchCheckFill
-                    style={{ color: "#22c55e", flexShrink: 0, marginTop: "0.25rem" }}
+                    style={{
+                      color: "#22c55e",
+                      flexShrink: 0,
+                      marginTop: "0.25rem",
+                      fontSize: "1.2rem",
+                    }}
                   />
                   <div>
-                    <strong>{cert.title}</strong>
+                    <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                      {cert.icon && <span>{cert.icon}</span>}
+                      {cert.title}
+                    </strong>
                     <br />
                     <small style={{ color: "var(--color-text-muted)" }}>
                       {cert.issuer} • {cert.year}
@@ -130,14 +157,22 @@ export default function Education() {
                     display: "flex",
                     alignItems: "flex-start",
                     gap: "0.5rem",
-                    marginBottom: "0.5rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
                   <BsAwardFill
-                    style={{ color: "#eab308", flexShrink: 0, marginTop: "0.25rem" }}
+                    style={{
+                      color: "#eab308",
+                      flexShrink: 0,
+                      marginTop: "0.25rem",
+                      fontSize: "1.2rem",
+                    }}
                   />
                   <div>
-                    <strong>{award.title}</strong>
+                    <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                      {award.icon && <span>{award.icon}</span>}
+                      {award.title}
+                    </strong>
                     <br />
                     <small style={{ color: "var(--color-text-muted)" }}>
                       {award.organization} • {award.date}
@@ -146,6 +181,32 @@ export default function Education() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Fun Learning Journey */}
+        <div style={{ marginTop: "2rem" }}>
+          <div className="fun-fact">
+            <h6
+              style={{
+                marginBottom: "0.75rem",
+                fontWeight: "bold",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+              }}
+            >
+              <FaTrophy style={{ color: "#FEA706" }} />
+              Learning Never Stops
+            </h6>
+            <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
+              These certificates are great and all, but my best education comes
+              from real projects, Stack Overflow at 2 AM, and that one error
+              message that haunted me for 3 days before I found the missing
+              semicolon. 😅 The journey from "Hello World" to production systems
+              has been wild!
+            </p>
           </div>
         </div>
       </div>

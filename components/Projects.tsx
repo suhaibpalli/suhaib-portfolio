@@ -2,62 +2,69 @@
 
 import { useState } from "react";
 import { projects } from "@/lib/data";
-import {
-  FaExternalLinkAlt,
-  FaGithub,
-  FaInfoCircle,
-  FaChartLine,
-} from "react-icons/fa";
-
-// Optional: You can map emoji to icon components for more customization
-const iconMap: Record<string, string> = {
-  "🎥": "FaVideo",
-  "🚚": "FaTruck",
-  "📝": "FaEdit",
-  "📈": "FaChartLine",
-  "🤖": "FaRobot",
-  "🛒": "FaShoppingCart",
-  "👁️": "FaEye",
-  "🛍️": "FaStore",
-};
+import { FaInfoCircle, FaChartLine, FaGithub } from "react-icons/fa";
 
 export default function Projects() {
   const [filter, setFilter] = useState<string>("all");
 
-  // Optional: Define categories to filter projects if expanding later
-  const categories = [
-    "all",
-    "AI/ML",
-    "Full-Stack",
-    "Real-time",
-    "Healthcare",
-  ];
+  const categories = ["all", "AI/ML", "Full-Stack", "Real-time", "Healthcare"];
+
+  const filteredProjects =
+    filter === "all"
+      ? projects
+      : projects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>🚀</span>Cool Stuff I've Built
+          <span style={{ marginRight: "0.75rem" }}>🚀</span>Cool Stuff I've
+          Built
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
           <p className="lead-muted">
-            Here are some projects that kept me up at night (in a good way!).{" "}
-            <span style={{ fontSize: "1.25rem" }}>👨‍💻</span>
+            Here are some projects that kept me up at night (in a good way!).
+            Each one taught me something new, usually after hours of debugging
+            and questioning my life choices. 👨‍💻
           </p>
         </div>
 
-        {/* Filter Buttons (Optional Enhancement) */}
-        {/* You can add category filtering here */}
+        {/* Category Filter Buttons */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+            marginBottom: "2rem",
+          }}
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setFilter(cat)}
+              className={
+                filter === cat ? "btn-primary-custom" : "btn-outline-custom"
+              }
+              style={{
+                fontSize: "0.9rem",
+                padding: "0.5rem 1rem",
+              }}
+            >
+              {cat === "all" ? "All Projects" : cat}
+            </button>
+          ))}
+        </div>
 
         {/* Projects Grid */}
         <div className="grid-3-cols">
-          {projects.map((project, index) => {
+          {filteredProjects.map((project, index) => {
             return (
               <div key={index} className="project-card">
                 <div
                   className="project-icon bounce-animation"
-                  style={{ fontSize: "3rem" }}
+                  style={{ fontSize: "3rem", marginBottom: "1rem" }}
                 >
                   {project.icon}
                 </div>
@@ -75,7 +82,8 @@ export default function Projects() {
                   style={{
                     color: "var(--color-text-secondary)",
                     marginBottom: "0.75rem",
-                    minHeight: "4rem",
+                    minHeight: "5rem",
+                    fontSize: "0.95rem",
                   }}
                 >
                   {project.description}
@@ -96,7 +104,12 @@ export default function Projects() {
                     }}
                   >
                     <FaChartLine style={{ color: "var(--color-accent)" }} />
-                    <small style={{ color: "var(--color-accent)" }}>
+                    <small
+                      style={{
+                        color: "var(--color-accent)",
+                        fontWeight: 600,
+                      }}
+                    >
                       {project.impact}
                     </small>
                   </div>
@@ -115,6 +128,31 @@ export default function Projects() {
           })}
         </div>
 
+        {/* Fun Fact Box */}
+        <div style={{ marginTop: "3rem" }}>
+          <div className="fun-fact">
+            <h6
+              style={{
+                marginBottom: "0.75rem",
+                fontWeight: "bold",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+              }}
+            >
+              <FaInfoCircle style={{ color: "#3b82f6" }} />
+              Behind the Scenes
+            </h6>
+            <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
+              These projects represent countless hours of coding, debugging,
+              refactoring, and occasionally yelling at my computer. But hey,
+              that's what makes development fun, right? Each failure taught me
+              something new, and each success made the late nights worth it. 🌙
+            </p>
+          </div>
+        </div>
+
         {/* View More */}
         <div style={{ textAlign: "center", marginTop: "2rem" }}>
           <p
@@ -128,7 +166,8 @@ export default function Projects() {
             }}
           >
             <FaInfoCircle />
-            These are just the highlights! Check out my GitHub for more adventures in code.
+            These are just the highlights! Check out my GitHub for more
+            adventures in code and questionable commit messages.
           </p>
           <a
             href="https://github.com/suhaibpalli"

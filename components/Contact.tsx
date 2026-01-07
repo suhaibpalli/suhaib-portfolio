@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   FaEnvelope,
   FaPhone,
@@ -9,10 +10,27 @@ import {
   FaPaperPlane,
   FaCoffee,
   FaGithub,
+  FaLightbulb,
 } from "react-icons/fa";
-import { personalInfo } from "@/lib/data";
+import { personalInfo, techFacts } from "@/lib/data";
 
 export default function Contact() {
+  const [currentFact, setCurrentFact] = useState("");
+
+  useEffect(() => {
+    // Show random tech fact on load
+    const randomFact = techFacts[Math.floor(Math.random() * techFacts.length)];
+    setCurrentFact(randomFact);
+
+    // Change fact every 10 seconds
+    const interval = setInterval(() => {
+      const newFact = techFacts[Math.floor(Math.random() * techFacts.length)];
+      setCurrentFact(newFact);
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section id="contact" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
@@ -37,8 +55,37 @@ export default function Contact() {
             }}
           >
             <FaMapMarkerAlt className="accent" />
-            Based in {personalInfo.location} (but available globally!)
+            Based in {personalInfo.location} (but available globally via the
+            magic of internet!)
           </p>
+        </div>
+
+        {/* Random Tech Fact - Rotating */}
+        <div style={{ marginBottom: "2rem" }}>
+          <div className="fun-fact">
+            <h6
+              style={{
+                marginBottom: "0.75rem",
+                fontWeight: "bold",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+              }}
+            >
+              <FaLightbulb style={{ color: "#FEA706" }} />
+              Random Tech Trivia (refreshes every 10s)
+            </h6>
+            <p
+              style={{
+                color: "var(--color-text-secondary)",
+                marginBottom: 0,
+                minHeight: "2rem",
+              }}
+            >
+              {currentFact}
+            </p>
+          </div>
         </div>
 
         {/* Contact Cards */}
@@ -68,6 +115,7 @@ export default function Contact() {
                 fontSize: "1.1rem",
                 fontWeight: 600,
                 marginBottom: "0.25rem",
+                textAlign: "center",
               }}
             >
               Email Me
@@ -87,7 +135,8 @@ export default function Contact() {
                 textAlign: "center",
               }}
             >
-              I promise to reply faster than government bureaucracy!
+              I promise to reply faster than government bureaucracy! Usually
+              within 24 hours. 📧
             </p>
           </div>
 
@@ -113,6 +162,7 @@ export default function Contact() {
                 fontSize: "1.1rem",
                 fontWeight: 600,
                 marginBottom: "0.25rem",
+                textAlign: "center",
               }}
             >
               Call Me
@@ -132,7 +182,8 @@ export default function Contact() {
                 textAlign: "center",
               }}
             >
-              Best hours: 9 AM - 9 PM IST
+              Best hours: 9 AM - 9 PM IST (but I'm flexible for interesting
+              projects!)
             </p>
           </div>
 
@@ -158,6 +209,7 @@ export default function Contact() {
                 fontSize: "1.1rem",
                 fontWeight: 600,
                 marginBottom: "0.25rem",
+                textAlign: "center",
               }}
             >
               LinkedIn
@@ -179,12 +231,12 @@ export default function Contact() {
                 textAlign: "center",
               }}
             >
-              Where I pretend to be professional 😄
+              Where I pretend to be professional and post about code 😄
             </p>
           </div>
         </div>
 
-        {/* CTA Section */}
+        {/* Ready for Liftoff CTA */}
         <div style={{ marginTop: "3rem" }}>
           <div className="fun-fact">
             <h5
@@ -210,11 +262,12 @@ export default function Contact() {
               I'm currently available for exciting projects, technical
               consulting, and code reviews. Bonus points if your project
               involves solving interesting problems with AI/ML or real-time
-              systems!
+              systems! Extra bonus points if you have good coffee at your
+              office. ☕
             </p>
             <div className="contact-buttons">
               <a
-                href={`mailto:${personalInfo.email}?subject=Start%20a%20Project`}
+                href={`mailto:${personalInfo.email}?subject=Start%20a%20Project&body=Hi%20Suhaib%2C%0D%0A%0D%0AI'd%20like%20to%20discuss%20a%20project%20with%20you...`}
                 className="btn-primary-custom"
                 style={{
                   fontSize: "1.1rem",
@@ -225,7 +278,7 @@ export default function Contact() {
                 Start a Project
               </a>
               <a
-                href={`mailto:${personalInfo.email}?subject=Coffee%20Chat`}
+                href={`mailto:${personalInfo.email}?subject=Coffee%20Chat&body=Hi%20Suhaib%2C%0D%0A%0D%0ALet's%20grab%20a%20virtual%20coffee%20and%20chat!`}
                 className="btn-outline-custom"
                 style={{
                   fontSize: "1.1rem",
@@ -250,6 +303,20 @@ export default function Contact() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* P.S. Section */}
+        <div style={{ marginTop: "2rem", textAlign: "center" }}>
+          <p
+            style={{
+              color: "var(--color-text-muted)",
+              fontSize: "0.9rem",
+              fontStyle: "italic",
+            }}
+          >
+            P.S. - If you made it this far, you either really like my work or
+            you're procrastinating. Either way, let's connect! 🚀
+          </p>
         </div>
       </div>
     </section>
