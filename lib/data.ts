@@ -1,18 +1,21 @@
 export const personalInfo = {
   name: "Muhammed Suhaib",
-  title: "AI/ML Engineer & Full-Stack Developer",
+  title: "AI/ML Engineer & Full-Stack Developer | Production ML Specialist",
   location: "Chennai, Tamil Nadu",
-  phone: "+91 91504 48003",
+  phone: "+91 9150448003",
   email: "suhaib.palli@gmail.com",
   github: "https://github.com/suhaibpalli",
   linkedin: "https://linkedin.com/in/muhammed-suhaib-07682b150",
-  portfolio: "suhaibport.netlify.app",
+  portfolio: "https://suhaibport.netlify.app",
 };
 
 export const bio = {
   short:
-    "Production ML and MLOps engineer and full-stack developer experienced building end-to-end SaaS features and ML POCs that move to production.",
-  long: "I'm a production-focused ML engineer and full-stack developer who enjoys building real-time systems, training smart models, and creating scalable web APIs. When I'm not teaching computers to be clever, I'm probably debugging why they decided to be stubborn instead!",
+    "Production ML and MLOps engineer with hands-on experience building end-to-end SaaS platforms, real-time data pipelines, and AI-powered applications. Skilled in FastAPI, Django, Kafka, Apache Beam, and GCP.",
+  long:
+    "I'm a production-focused ML engineer and full-stack developer specializing in real-time systems, intelligent models, and scalable cloud-native APIs. From architecting B2B marketplaces to building telehealth platforms with AI scribes, I turn complex problems into elegant, production-ready solutions. When I'm not teaching machines to learn, I'm debugging why they're being stubborn!",
+  funFact:
+    "I once spent 6 hours debugging a model that wasn't learning, only to discover I forgot to shuffle my training data. Now I have trust issues with random number generators! 😅",
 };
 
 export const skills = {
@@ -24,14 +27,15 @@ export const skills = {
     "React",
     "REST APIs",
     "WebSockets",
+    "LiveKit",
   ],
   mlFrameworks: [
     "TensorFlow",
     "PyTorch",
     "scikit-learn",
     "XGBoost",
-    "Pandas",
-    "NumPy",
+    "LangChain",
+    "OpenAI/Anthropic APIs",
   ],
   dataEngineering: [
     "Kafka",
@@ -39,62 +43,72 @@ export const skills = {
     "Google Dataflow",
     "BigQuery",
     "Protobuf",
+    "Redis Streams",
   ],
   cloudDevOps: [
-    "GCP",
+    "Google Cloud Platform (GCP)",
     "Docker",
     "CI/CD",
-    "Kubernetes",
-    "Terraform",
+    "Cloud Run",
     "Nginx",
+    "Linux",
   ],
-  databases: ["PostgreSQL", "MongoDB", "Redis", "Pinecone"],
+  databases: ["PostgreSQL", "MongoDB", "Redis", "Pinecone (Vector DB)"],
 };
 
 export const experience = [
   {
     company: "DELQ Solutions",
-    role: "AI/ML Engineer (Full-time)",
-    location: "Chennai",
+    role: "Full Stack AI Engineer (Full-time)",
+    location: "Chennai, India",
     period: "08/2024 – Present",
     highlights: [
-      "Full-stack delivery across frontend, backend, AI, DevOps and cloud",
-      "Built and containerized microservices (FastAPI/Django) on GCP",
-      "Engineered real-time data pipelines using Apache Beam + Kafka",
-      "Designed ML features (data ingestion → training → packaged inference)",
-      "Architected mwpuae.ae B2B marketplace",
+      "Architected and deployed full-stack solutions combining Django, FastAPI, Next.js/React, and GCP services",
+      "Engineered real-time data pipelines using Apache Beam + Kafka processing 1M+ records daily",
+      "Built AI/ML inference pipelines integrated into FastAPI microservices with streaming capabilities",
+      "Led architecture design for mwpuae.ae B2B marketplace connecting Middle Eastern suppliers with global buyers",
+      "Implemented containerized microservice deployments with Docker and optimized GCP cloud infrastructure",
+      "Created comprehensive technical specifications and system design documentation",
     ],
     tech: [
       "Python",
       "FastAPI",
       "Django",
+      "Next.js",
       "Kafka",
       "Apache Beam",
       "BigQuery",
       "Docker",
       "GCP",
+      "PostgreSQL",
+      "Redis",
     ],
   },
   {
     company: "Amromed Solutions Pvt. Ltd.",
-    role: "Python Developer",
-    location: "Chennai",
+    role: "Python Developer (Full-time)",
+    location: "Chennai, India",
     period: "01/2025 – 12/2025",
     highlights: [
-      "Built Telehealth Zoom-clone (crm.therapypms.com)",
-      "Developed AI Scribe Summarizer reducing doc time by 75%",
-      "Created AI-powered Form Builder",
-      "Implemented EDI 837P claims parser (scrubbing.therapypms.com)",
-      "Delivered ML models for revenue/denial prediction",
+      "Built CRM & Lead Monetization system generating $8/lead with ~50% margin",
+      "Developed AI Scribe Summarizer using LLMs, reducing clinical documentation time by 40%",
+      "Engineered Telehealth Video Platform (Zoom-clone) using LiveKit supporting 200+ daily sessions",
+      "Created AI-powered Form Builder reducing form creation time from 2 hours to 15 minutes",
+      "Implemented EDI 837P Claims Parser reducing claim rejections by 25%",
+      "Built ML models for revenue/denial prediction with 92% accuracy",
     ],
     tech: [
+      "Python",
       "FastAPI",
       "Django",
+      "WebRTC",
+      "LiveKit",
+      "PostgreSQL",
+      "Redis",
       "Docker",
-      "Kafka",
+      "LLM APIs",
       "TensorFlow",
       "scikit-learn",
-      "GCP",
     ],
   },
 ];
@@ -103,61 +117,143 @@ export const projects = [
   {
     title: "Telehealth Video Platform (Zoom Clone)",
     description:
-      "WebRTC/real-time integration for teleconsults with AI summarizer for session recordings.",
-    tech: ["WebRTC", "FastAPI", "LiveKit", "PostgreSQL", "Redis"],
+      "Real-time video conferencing platform for healthcare consultations using LiveKit SDK. Supports 50+ concurrent sessions with integrated scheduling, recording, and AI-powered session summarization.",
+    tech: ["Python", "FastAPI", "WebSockets", "LiveKit", "PostgreSQL", "Redis"],
     icon: "🎥",
+    impact: "200+ daily therapy sessions",
     link: "#",
   },
   {
-    title: "Real-time Stock Price Tracker",
+    title: "ShipStream: Reverse Auction Logistics Marketplace",
     description:
-      "Converted Flask to FastAPI, integrated Kafka streaming for live price APIs.",
-    tech: ["FastAPI", "Kafka", "Docker", "Redis"],
-    icon: "📈",
+      "Complete marketplace architecture connecting shippers with transporters via competitive bidding. Real-time bidding engine using WebSockets, GPS tracking, and payment escrow.",
+    tech: ["Django", "FastAPI", "Next.js", "PostgreSQL", "Redis", "WebSockets"],
+    icon: "🚚",
+    impact: "Designed to handle 50K jobs/month",
     link: "#",
   },
   {
     title: "AI-powered Form Builder",
     description:
-      "Drag-and-drop generator using AI to auto-suggest fields and validation rules.",
+      "Drag-and-drop form creator with AI-suggested field labels and validation rules. Outputs JSON schema and integrates with backend workflows.",
     tech: ["React", "FastAPI", "OpenAI API", "PostgreSQL"],
     icon: "📝",
+    impact: "Reduced form creation time from 2 hours to 15 minutes",
+    link: "#",
+  },
+  {
+    title: "Real-time Stock Price Tracker",
+    description:
+      "Migrated Flask to FastAPI with Kafka streaming integration for live price ingestion and ML prediction serving.",
+    tech: ["FastAPI", "Kafka", "Docker", "Redis", "TensorFlow"],
+    icon: "📈",
+    impact: "Real-time predictions with <100ms latency",
     link: "#",
   },
   {
     title: "MLOps - Churn/Denial Prediction",
     description:
-      "Feature engineering, XGBoost/TensorFlow training, and packaged inference APIs.",
-    tech: ["XGBoost", "TensorFlow", "FastAPI", "Docker"],
+      "Complete ML pipeline from feature engineering to packaged REST API. XGBoost/TensorFlow models with automated retraining.",
+    tech: ["XGBoost", "TensorFlow", "FastAPI", "Docker", "MLOps"],
     icon: "🤖",
+    impact: "92% prediction accuracy",
     link: "#",
   },
   {
     title: "Market Basket Analysis",
     description:
-      "Apriori algorithm to surface cross-sell opportunities using Python.",
+      "Applied Apriori algorithm to 50K+ transactions, generating 200+ high-confidence association rules for cross-sell optimization.",
     tech: ["Python", "Pandas", "NumPy", "scikit-learn"],
     icon: "🛒",
+    impact: "Insights adopted by marketing team",
     link: "#",
   },
   {
-    title: "YOLO CV Demo",
+    title: "YOLO Object Detection Demo",
     description:
-      "Trained object detection model integrated with live webcam inference.",
-    tech: ["YOLO", "PyTorch", "OpenCV", "FastAPI"],
+      "Trained YOLO model on Google Colab with live webcam inference integration for real-time object detection.",
+    tech: ["YOLO", "PyTorch", "OpenCV", "FastAPI", "Colab"],
     icon: "👁️",
+    impact: "Real-time detection at 30fps",
+    link: "#",
+  },
+  {
+    title: "Grocery Web Application",
+    description:
+      "Full-stack e-commerce platform with product catalog, shopping cart, real-time inventory, and order tracking.",
+    tech: ["Django", "FastAPI", "React", "PostgreSQL"],
+    icon: "🛍️",
+    impact: "Deployed with automated backups",
     link: "#",
   },
 ];
 
+export const education = {
+  degree: "Bachelor of Engineering (B.E.) — Computer Science",
+  institution: "Meenakshi College of Engineering, Chennai",
+  gpa: "8.6/10",
+  period: "10/2021 – 05/2025",
+};
+
 export const certifications = [
-  "Artificial Intelligence and Machine Learning — IBM",
-  "Web Development Certificate — AspiraSys",
-  "MERN Stack — Nerded",
-  "The Complete Introduction to C++ Programming — Udemy",
-  "Microsoft Office Certification — Microsoft",
+  {
+    title: "Artificial Intelligence and Machine Learning",
+    issuer: "IBM",
+    year: "2024",
+  },
+  {
+    title: "Web Development Certificate",
+    issuer: "AspiraSys",
+    year: "2023",
+  },
+  {
+    title: "MERN Stack Development",
+    issuer: "Nerded",
+    year: "2024",
+  },
+  {
+    title: "The Complete Introduction to C++ Programming",
+    issuer: "Udemy",
+    year: "2023",
+  },
 ];
 
 export const awards = [
-  "Coding Excellence Award — Easwari College of Engineering (10/2023)",
+  {
+    title: "Coding Excellence Award",
+    organization: "Easwari College of Engineering",
+    date: "October 2023",
+  },
+  {
+    title: "Competitive Coding Recognition",
+    organization: "Meenakshi Sundararajan Engineering College",
+    date: "2023",
+  },
+];
+
+export const whyChooseMe = [
+  {
+    title: "Production-Ready Code",
+    description:
+      "I don't just build prototypes—I ship production-grade systems that scale and perform under real-world load.",
+    icon: "🚀",
+  },
+  {
+    title: "Full-Stack + AI Expertise",
+    description:
+      "Rare combo: I can architect your backend, train your models, AND make your frontend look good.",
+    icon: "🎯",
+  },
+  {
+    title: "Real-Time Systems Pro",
+    description:
+      "WebSockets, Kafka, streaming pipelines—if it needs to happen NOW, I've got you covered.",
+    icon: "⚡",
+  },
+  {
+    title: "Clear Communication",
+    description:
+      "I actually respond to messages and explain complex tech in plain English (or emojis 😄).",
+    icon: "💬",
+  },
 ];
