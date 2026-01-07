@@ -35,7 +35,8 @@ export default function Contact() {
     <section id="contact" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>☕</span>Let's Chat!
+          <FaCoffee style={{ marginRight: "0.75rem", display: "inline" }} />
+          Let's Chat!
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -136,7 +137,7 @@ export default function Contact() {
               }}
             >
               I promise to reply faster than government bureaucracy! Usually
-              within 24 hours. 📧
+              within 24 hours. <FaEnvelope style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
             </p>
           </div>
 
@@ -231,7 +232,7 @@ export default function Contact() {
                 textAlign: "center",
               }}
             >
-              Where I pretend to be professional and post about code 😄
+              Where I pretend to be professional and post about code
             </p>
           </div>
         </div>
@@ -263,7 +264,7 @@ export default function Contact() {
               consulting, and code reviews. Bonus points if your project
               involves solving interesting problems with AI/ML or real-time
               systems! Extra bonus points if you have good coffee at your
-              office. ☕
+              office. <FaCoffee style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
             </p>
             <div className="contact-buttons">
               <a
@@ -315,7 +316,7 @@ export default function Contact() {
             }}
           >
             P.S. - If you made it this far, you either really like my work or
-            you're procrastinating. Either way, let's connect! 🚀
+            you're procrastinating. Either way, let's connect! <FaRocket style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
           </p>
         </div>
       </div>

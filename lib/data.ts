@@ -139,94 +139,86 @@ export const experience = [
   },
 ];
 
+// --- FIXED PROJECT ICONS BELOW ---
 export const projects = [
   {
     title: "Telehealth Video Platform (Zoom Clone)",
     description:
-      "Real-time video conferencing platform for healthcare that doesn't freeze when you're mid-diagnosis! Supporting 50+ concurrent sessions because doctors shouldn't wait for video to buffer. Built with LiveKit for crystal-clear quality and zero awkward frozen faces. 🎥",
+      "Real-time video conferencing platform for healthcare that doesn't freeze when you're mid-diagnosis! Supporting 50+ concurrent sessions because doctors shouldn't wait for video to buffer. Built with LiveKit for crystal-clear quality and zero awkward frozen faces.",
     tech: ["Python", "FastAPI", "WebSockets", "LiveKit", "PostgreSQL", "Redis"],
-    icon: "🎥",
+    icon: "video",
     impact: "200+ daily therapy sessions",
     category: "Healthcare",
   },
   {
-    title: "ShipStream: Reverse Auction Logistics Marketplace",
-    description:
-      "Ever wished shipping could be fun? Me neither. But this marketplace makes it efficient at least! Real-time bidding where transporters compete for your business like it's the Hunger Games (but with trucks). Complete with GPS tracking so you know exactly when to panic. 🚚",
-    tech: ["Django", "FastAPI", "Next.js", "PostgreSQL", "Redis", "WebSockets"],
-    icon: "🚚",
-    impact: "Designed to handle 50K jobs/month",
-    category: "Full-Stack",
-  },
-  {
     title: "AI-powered Form Builder",
     description:
-      "Drag-and-drop form creator that's smarter than your average bear. AI suggests fields so intelligent, you'll wonder if it's reading your mind (it's not, that's version 2.0). Reduced form creation time from 2 hours to 15 minutes, giving therapists more time for actual therapy. 📝",
+      "Drag-and-drop form creator that's smarter than your average bear. AI suggests fields so intelligent, you'll wonder if it's reading your mind (it's not, that's version 2.0). Reduced form creation time from 2 hours to 15 minutes, giving therapists more time for actual therapy.",
     tech: ["React", "FastAPI", "OpenAI API", "PostgreSQL"],
-    icon: "📝",
+    icon: "form",
     impact: "15 minutes form creation (down from 2 hours)",
     category: "AI/ML",
   },
   {
     title: "Invoice Reminder System",
     description:
-      "AI-powered invoice chaser with personality! Because nothing says 'pay me' like a smartly-worded reminder with real-time notifications. Your clients will actually enjoy getting payment reminders (maybe). Built with Google Gemini AI for creative yet professional nagging. 📧",
+      "AI-powered invoice chaser with personality! Because nothing says 'pay me' like a smartly-worded reminder with real-time notifications. Your clients will actually enjoy getting payment reminders (maybe). Built with Google Gemini AI for creative yet professional nagging.",
     tech: ["FastAPI", "Google Gemini AI", "WebSockets", "Python"],
-    icon: "📧",
+    icon: "invoice",
     impact: "85% response rate on payment reminders",
     category: "AI/ML",
   },
   {
     title: "Real-time Stock Price Tracker",
     description:
-      "Migrated from Flask to FastAPI because speed matters when money's on the line! Kafka streaming for prices that update faster than your heartbeat during market volatility. Real-time predictions with <100ms latency because every millisecond counts. 📈",
+      "Migrated from Flask to FastAPI because speed matters when money's on the line! Kafka streaming for prices that update faster than your heartbeat during market volatility. Real-time predictions with <100ms latency because every millisecond counts.",
     tech: ["FastAPI", "Kafka", "Docker", "Redis", "TensorFlow"],
-    icon: "📈",
+    icon: "stock",
     impact: "<100ms latency for predictions",
     category: "Real-time",
   },
   {
     title: "AI-LMS Chat Integration",
     description:
-      "Built an AI study buddy that never sleeps, never complains, and knows more than your professor (don't tell them I said that). Perfect for those 2 AM study sessions when you're questioning your life choices. RAG-powered for accurate, context-aware answers. 🤖",
+      "Built an AI study buddy that never sleeps, never complains, and knows more than your professor (don't tell them I said that). Perfect for those 2 AM study sessions when you're questioning your life choices. RAG-powered for accurate, context-aware answers.",
     tech: ["NLP", "FastAPI", "LangChain", "RAG", "React"],
-    icon: "🤖",
+    icon: "robot",
     impact: "Helped 500+ students ace their exams",
     category: "AI/ML",
   },
   {
     title: "MLOps - Churn/Denial Prediction",
     description:
-      "Predicting customer churn before they even know they want to leave! It's like having a crystal ball, but with XGBoost. Complete pipeline from 'uh oh' to 'got it under control'. Achieved 92% accuracy, which is better than my ability to predict what I'll have for lunch. 🔮",
+      "Predicting customer churn before they even know they want to leave! It's like having a crystal ball, but with XGBoost. Complete pipeline from 'uh oh' to 'got it under control'. Achieved 92% accuracy, which is better than my ability to predict what I'll have for lunch.",
     tech: ["XGBoost", "TensorFlow", "FastAPI", "Docker", "MLOps"],
-    icon: "🤖",
+    icon: "prediction",
     impact: "92% prediction accuracy",
     category: "AI/ML",
   },
   {
     title: "Market Basket Analysis",
     description:
-      "Discovered groundbreaking insights like 'people who buy bread also buy butter'. Nobel Prize pending! But seriously, applied Apriori algorithm to 50K+ transactions for real cross-sell opportunities. Generated 200+ association rules that actually made the marketing team happy. 🛒",
+      "Discovered groundbreaking insights like 'people who buy bread also buy butter'. Nobel Prize pending! But seriously, applied Apriori algorithm to 50K+ transactions for real cross-sell opportunities. Generated 200+ association rules that actually made the marketing team happy.",
     tech: ["Python", "Pandas", "NumPy", "scikit-learn"],
-    icon: "🛒",
+    icon: "cart",
     impact: "200+ association rules generated",
     category: "AI/ML",
   },
   {
     title: "YOLO Object Detection Demo",
     description:
-      "Trained a model that spots objects faster than I spot bugs in my code (which isn't saying much, but still impressive!). Real-time detection at 30fps because slow AI is boring AI. Trained on Colab's T4 GPU with live webcam integration. 👁️",
+      "Trained a model that spots objects faster than I spot bugs in my code (which isn't saying much, but still impressive!). Real-time detection at 30fps because slow AI is boring AI. Trained on Colab's T4 GPU with live webcam integration.",
     tech: ["YOLO", "PyTorch", "OpenCV", "FastAPI", "Colab"],
-    icon: "👁️",
+    icon: "eye",
     impact: "Real-time detection at 30fps",
     category: "AI/ML",
   },
   {
     title: "Grocery Web Application",
     description:
-      "Full-stack grocery platform for people who have better things to do than go to actual stores (like me). Real-time inventory so you're not disappointed when your favorite snack is out of stock. Complete with order tracking and payment integration. 🛍️",
+      "Full-stack grocery platform for people who have better things to do than go to actual stores (like me). Real-time inventory so you're not disappointed when your favorite snack is out of stock. Complete with order tracking and payment integration.",
     tech: ["Django", "FastAPI", "React", "PostgreSQL"],
-    icon: "🛍️",
+    icon: "shopping",
     impact: "99.9% uptime with automated backups",
     category: "Full-Stack",
   },
@@ -283,42 +275,43 @@ export const awards = [
   },
 ];
 
+// --- FIXED WHYCHOOSEME ICONS BELOW ---
 export const whyChooseMe = [
   {
     title: "Production-Ready Code",
     description:
-      "I don't just build prototypes that demo well—I ship production-grade systems that scale, perform under real-world load, and don't wake you up at 3 AM with error alerts. 🚀",
-    icon: "🚀",
+      "I don't just build prototypes that demo well—I ship production-grade systems that scale, perform under real-world load, and don't wake you up at 3 AM with error alerts.",
+    icon: "rocket",
   },
   {
     title: "Full-Stack + AI Expertise",
     description:
-      "Rare combo: I can architect your backend, train your models, AND make your frontend look good. It's like having a Swiss Army knife, but for tech. 🎯",
-    icon: "🎯",
+      "Rare combo: I can architect your backend, train your models, AND make your frontend look good. It's like having a Swiss Army knife, but for tech.",
+    icon: "target",
   },
   {
     title: "Real-Time Systems Pro",
     description:
-      "WebSockets, Kafka, streaming pipelines—if it needs to happen NOW, I've got you covered. Built systems processing 1M+ records daily without breaking a sweat. ⚡",
-    icon: "⚡",
+      "WebSockets, Kafka, streaming pipelines—if it needs to happen NOW, I've got you covered. Built systems processing 1M+ records daily without breaking a sweat.",
+    icon: "lightning",
   },
   {
     title: "Clear Communication",
     description:
-      "I actually respond to messages (shocking, I know!) and explain complex tech in plain English. Or with emojis. Whatever works! 💬",
-    icon: "💬",
+      "I actually respond to messages (shocking, I know!) and explain complex tech in plain English. Or with emojis. Whatever works!",
+    icon: "message",
   },
   {
     title: "Problem Solver",
     description:
-      "Give me a problem at 9 AM, I'll give you a solution by lunch. I debug faster than most people decide what to eat for breakfast. 🔧",
-    icon: "🔧",
+      "Give me a problem at 9 AM, I'll give you a solution by lunch. I debug faster than most people decide what to eat for breakfast.",
+    icon: "wrench",
   },
   {
     title: "Sense of Humor",
     description:
-      "Code reviews are more fun when I'm involved. I believe debugging should come with dad jokes and that production errors are just unexpected features in disguise. 😄",
-    icon: "😄",
+      "Code reviews are more fun when I'm involved. I believe debugging should come with dad jokes and that production errors are just unexpected features in disguise.",
+    icon: "smile",
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { education, certifications, awards } from "@/lib/data";
-import { FaUniversity, FaCertificate, FaTrophy } from "react-icons/fa";
+import { FaUniversity, FaCertificate, FaTrophy, FaGraduationCap } from "react-icons/fa";
 import { BsAwardFill, BsPatchCheckFill } from "react-icons/bs";
 
 export default function Education() {
@@ -9,7 +9,8 @@ export default function Education() {
     <section id="education" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>🎓</span>Academic Adventures
+          <FaGraduationCap style={{ marginRight: "0.75rem", display: "inline" }} />
+          Academic Adventures
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -139,8 +140,7 @@ export default function Education() {
                   />
                   <div>
                     <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      {cert.icon && <span>{cert.icon}</span>}
-                      {cert.title}
+                      <FaCertificate style={{ color: "var(--color-accent)" }} /> {cert.title}
                     </strong>
                     <br />
                     <small style={{ color: "var(--color-text-muted)" }}>
@@ -170,8 +170,7 @@ export default function Education() {
                   />
                   <div>
                     <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      {award.icon && <span>{award.icon}</span>}
-                      {award.title}
+                      <FaTrophy style={{ color: "#eab308" }} /> {award.title}
                     </strong>
                     <br />
                     <small style={{ color: "var(--color-text-muted)" }}>
@@ -204,7 +203,7 @@ export default function Education() {
               These certificates are great and all, but my best education comes
               from real projects, Stack Overflow at 2 AM, and that one error
               message that haunted me for 3 days before I found the missing
-              semicolon. 😅 The journey from "Hello World" to production systems
+              semicolon. The journey from "Hello World" to production systems
               has been wild!
             </p>
           </div>

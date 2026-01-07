@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { projects } from "@/lib/data";
-import { FaInfoCircle, FaChartLine, FaGithub } from "react-icons/fa";
+import { FaInfoCircle, FaChartLine, FaGithub, FaRocket, FaVideo, FaTruck, FaEdit, FaEnvelope, FaRobot, FaShoppingCart, FaEye, FaShoppingBag } from "react-icons/fa";
 
 export default function Projects() {
   const [filter, setFilter] = useState<string>("all");
@@ -18,8 +18,8 @@ export default function Projects() {
     <section id="projects" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>🚀</span>Cool Stuff I've
-          Built
+          <FaRocket style={{ marginRight: "0.75rem", display: "inline" }} />
+          Cool Stuff I've Built
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -62,12 +62,29 @@ export default function Projects() {
           {filteredProjects.map((project, index) => {
             return (
               <div key={index} className="project-card">
-                <div
-                  className="project-icon bounce-animation"
-                  style={{ fontSize: "3rem", marginBottom: "1rem" }}
-                >
-                  {project.icon}
-                </div>
+                {(() => {
+                  const iconMap: { [key: string]: any } = {
+                    video: FaVideo,
+                    truck: FaTruck,
+                    form: FaEdit,
+                    invoice: FaEnvelope,
+                    stock: FaChartLine,
+                    robot: FaRobot,
+                    prediction: FaRobot,
+                    cart: FaShoppingCart,
+                    eye: FaEye,
+                    shopping: FaShoppingBag,
+                  };
+                  const ProjectIcon = iconMap[project.icon] || FaRocket;
+                  return (
+                    <div
+                      className="bounce-animation"
+                      style={{ fontSize: "3rem", marginBottom: "1rem", color: "var(--color-accent)" }}
+                    >
+                      <ProjectIcon />
+                    </div>
+                  );
+                })()}
                 <h5
                   className="accent"
                   style={{

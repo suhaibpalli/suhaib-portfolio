@@ -3,22 +3,84 @@
 import { useState } from "react";
 import { skills } from "@/lib/data";
 import {
-  FaPython,
-  FaReact,
-  FaDocker,
-  FaGoogle,
   FaDatabase,
   FaCloud,
   FaBrain,
   FaServer,
   FaCoffee,
 } from "react-icons/fa";
+import {
+  SiPython,
+  SiJavascript,
+  SiTypescript,
+  SiCplusplus,
+  SiPostgresql,
+  SiFastapi,
+  SiDjango,
+  SiNextdotjs,
+  SiReact,
+  SiTensorflow,
+  SiPytorch,
+  SiScikitlearn,
+  SiApachekafka,
+  SiGooglecloud,
+  SiDocker,
+  SiNginx,
+  SiLinux,
+  SiMongodb,
+  SiRedis,
+  SiGit,
+} from "react-icons/si";
+import { HiSparkles } from "react-icons/hi";
 import { BsListUl } from "react-icons/bs";
+import { TbBrandSocketIo, TbApi } from "react-icons/tb";
+
+// Icon mapping for tech skills
+const TechIcons: { [key: string]: any } = {
+  Python: SiPython,
+  JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
+  "C++": SiCplusplus,
+  Java: FaCoffee, // ☕ Java = Coffee!
+  SQL: FaDatabase,
+  FastAPI: SiFastapi,
+  Django: SiDjango,
+  "Next.js": SiNextdotjs,
+  React: SiReact,
+  "REST APIs": TbApi,
+  WebSockets: TbBrandSocketIo,
+  LiveKit: FaServer,
+  TensorFlow: SiTensorflow,
+  PyTorch: SiPytorch,
+  "scikit-learn": SiScikitlearn,
+  XGBoost: FaBrain,
+  LangChain: FaBrain,
+  "LLM APIs": FaBrain,
+  Kafka: SiApachekafka,
+  "Apache Beam": FaServer,
+  "Google Dataflow": SiGooglecloud,
+  BigQuery: SiGooglecloud,
+  Protobuf: FaServer,
+  "Redis Streams": SiRedis,
+  GCP: SiGooglecloud,
+  Docker: SiDocker,
+  "CI/CD": FaServer,
+  "Cloud Run": SiGooglecloud,
+  Nginx: SiNginx,
+  Linux: SiLinux,
+  PostgreSQL: SiPostgresql,
+  MongoDB: SiMongodb,
+  Redis: SiRedis,
+  Pinecone: FaDatabase,
+  Git: SiGit,
+  Coffee: FaCoffee,
+  "Stack Overflow": FaServer,
+};
 
 const skillCategories = [
   {
     title: "Languages & Core",
-    icon: FaPython,
+    icon: SiPython,
     skills: skills.languages,
     color: "#3776ab",
   },
@@ -57,28 +119,28 @@ const skillCategories = [
 export default function Skills() {
   const [showAll, setShowAll] = useState(false);
 
-  // Top skills for quick view - with humor!
   const topSkills = [
-    { name: "Python", label: "Python (my first love)", icon: "🐍" },
-    { name: "FastAPI", label: "FastAPI", icon: "⚡" },
-    { name: "Django", label: "Django", icon: "🎸" },
-    { name: "React/Next.js", label: "React/Next.js", icon: "⚛️" },
-    { name: "TensorFlow", label: "TensorFlow", icon: "🧠" },
-    { name: "PyTorch", label: "PyTorch", icon: "🔥" },
-    { name: "Kafka", label: "Apache Kafka", icon: "📡" },
-    { name: "Apache Beam", label: "Apache Beam", icon: "🌊" },
-    { name: "Docker", label: "Docker", icon: "🐳" },
-    { name: "GCP", label: "GCP", icon: "☁️" },
-    { name: "PostgreSQL", label: "PostgreSQL", icon: "🐘" },
-    { name: "Git", label: "Git (time machine)", icon: "🕰️" },
-    { name: "Coffee", label: "Coffee (essential!)", icon: "☕" },
+    { name: "Python", label: "Python (my first love)" },
+    { name: "FastAPI", label: "FastAPI" },
+    { name: "Django", label: "Django" },
+    { name: "React", label: "React/Next.js" },
+    { name: "TensorFlow", label: "TensorFlow" },
+    { name: "PyTorch", label: "PyTorch" },
+    { name: "Kafka", label: "Apache Kafka" },
+    { name: "Apache Beam", label: "Apache Beam" },
+    { name: "Docker", label: "Docker" },
+    { name: "GCP", label: "GCP" },
+    { name: "PostgreSQL", label: "PostgreSQL" },
+    { name: "Git", label: "Git (time machine)" },
+    { name: "Coffee", label: "Coffee (essential!)" },
   ];
 
   return (
     <section id="skills" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>✨</span>Tech Arsenal
+          <HiSparkles style={{ marginRight: "0.75rem", display: "inline" }} />
+          Tech Arsenal
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -88,28 +150,29 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* Top Skills Pills - With Humor! */}
         <div className="flex-wrap-center" style={{ marginBottom: "2rem" }}>
-          {topSkills.map((skill, index) => (
-            <div key={index} className="skill-pill">
-              <span style={{ fontSize: "1.2rem" }}>{skill.icon}</span>
-              {skill.label}
-            </div>
-          ))}
+          {topSkills.map((skill, index) => {
+            const Icon = TechIcons[skill.name] || FaServer;
+            return (
+              <div key={index} className="skill-pill">
+                <Icon style={{ fontSize: "1.2rem" }} />
+                {skill.label}
+              </div>
+            );
+          })}
         </div>
 
-        {/* Fun Fact About Skills */}
         <div style={{ marginBottom: "2rem" }}>
           <div className="fun-fact">
             <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
-              💡 <strong>Pro Tip:</strong> I've been coding for so long, I
+              <SiPython style={{ display: "inline", marginRight: "0.5rem", color: "#3776ab" }} />
+              <strong>Pro Tip:</strong> I've been coding for so long, I
               sometimes dream in Python. My therapist says this is normal for
-              developers. My therapist also codes in Python. 🐍
+              developers. My therapist also codes in Python.
             </p>
           </div>
         </div>
 
-        {/* Toggle Button */}
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
           <button
             className="btn-outline-custom"
@@ -120,7 +183,6 @@ export default function Skills() {
           </button>
         </div>
 
-        {/* Detailed Skills */}
         {showAll && (
           <>
             <div className="grid-3-cols">
@@ -149,27 +211,25 @@ export default function Skills() {
                     <div
                       style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
                     >
-                      {category.skills.map((skill: any, idx: number) => (
-                        <span
-                          key={idx}
-                          className="tech-tag"
-                          title={skill.label || skill.name}
-                        >
-                          {skill.icon && (
-                            <span style={{ marginRight: "0.25rem" }}>
-                              {skill.icon}
-                            </span>
-                          )}
-                          {skill.name}
-                        </span>
-                      ))}
+                      {category.skills.map((skill: any, idx: number) => {
+                        const SkillIcon = TechIcons[skill.name] || FaServer;
+                        return (
+                          <span
+                            key={idx}
+                            className="tech-tag"
+                            title={skill.label || skill.name}
+                          >
+                            <SkillIcon style={{ marginRight: "0.25rem", display: "inline" }} />
+                            {skill.name}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            {/* Essential Dependencies Section */}
             <div style={{ marginTop: "2rem" }}>
               <div className="card-dark" style={{ padding: "1.5rem" }}>
                 <h6
@@ -189,24 +249,23 @@ export default function Skills() {
                 <div
                   style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
                 >
-                  {skills.essentials.map((skill: any, idx: number) => (
-                    <span
-                      key={idx}
-                      className="tech-tag"
-                      title={skill.label}
-                      style={{
-                        background: "rgba(254, 167, 6, 0.25)",
-                        borderColor: "rgba(254, 167, 6, 0.4)",
-                      }}
-                    >
-                      {skill.icon && (
-                        <span style={{ marginRight: "0.25rem" }}>
-                          {skill.icon}
-                        </span>
-                      )}
-                      {skill.name}
-                    </span>
-                  ))}
+                  {skills.essentials.map((skill: any, idx: number) => {
+                    const EssentialIcon = TechIcons[skill.name] || FaServer;
+                    return (
+                      <span
+                        key={idx}
+                        className="tech-tag"
+                        title={skill.label}
+                        style={{
+                          background: "rgba(254, 167, 6, 0.25)",
+                          borderColor: "rgba(254, 167, 6, 0.4)",
+                        }}
+                      >
+                        <EssentialIcon style={{ marginRight: "0.25rem", display: "inline" }} />
+                        {skill.name}
+                      </span>
+                    );
+                  })}
                 </div>
                 <p
                   style={{
@@ -217,7 +276,7 @@ export default function Skills() {
                   }}
                 >
                   These are the real MVPs. Without them, this whole operation
-                  falls apart faster than my diet on Friday night. 😄
+                  falls apart faster than my diet on Friday night.
                 </p>
               </div>
             </div>

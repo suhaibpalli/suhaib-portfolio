@@ -8,7 +8,8 @@ export default function Experience() {
     <section id="experience" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>💼</span>Work Experience
+          <FaBriefcase style={{ marginRight: "0.75rem", display: "inline" }} />
+          Work Experience
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>

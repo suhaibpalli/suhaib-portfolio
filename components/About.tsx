@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FaRobot, FaCode, FaHeart, FaCogs, FaTools, FaCheckCircle } from "react-icons/fa";
+import { FaRobot, FaCode, FaHeart, FaCogs, FaTools, FaCheckCircle, FaUser, FaSmile } from "react-icons/fa";
 import { BsPlusCircle } from "react-icons/bs";
 
 export default function About() {
@@ -12,7 +12,8 @@ export default function About() {
         <section id="about" style={{ padding: "4rem 0" }}>
             <div className="container-custom">
                 <h2 className="section-title">
-                    <span style={{ marginRight: "0.75rem" }}>👤</span>Who Am I?
+                    <FaUser style={{ marginRight: "0.75rem", display: "inline" }} />
+                    Who Am I?
                 </h2>
 
                 <div className="grid-2-cols">
@@ -20,7 +21,7 @@ export default function About() {
                     <div className="card-dark" style={{ padding: "1.5rem" }}>
                         <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                             <FaRobot style={{ color: "var(--color-accent)" }} />
-                            AI/ML Engineer <span style={{ fontSize: "1.5rem" }}>🧠</span>
+                            AI/ML Engineer
                             <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
                                 (The fun stuff!)
                             </small>
@@ -68,7 +69,7 @@ export default function About() {
                     <div className="card-dark" style={{ padding: "1.5rem" }}>
                         <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                             <FaCode style={{ color: "var(--color-accent)" }} />
-                            Full-Stack Developer <span style={{ fontSize: "1.5rem" }}>💻</span>
+                            Full-Stack Developer
                             <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
                                 (The practical stuff!)
                             </small>
@@ -121,8 +122,7 @@ export default function About() {
                             When I&apos;m Not Coding...
                         </h6>
                         <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
-                            You&apos;ll find me exploring the latest AI research papers (nerd alert!{" "}
-                            <span style={{ fontSize: "1.25rem" }}>🤓</span>), contributing to open-source
+                            You&apos;ll find me exploring the latest AI research papers (nerd alert! <FaSmile style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />), contributing to open-source
                             projects, mentoring fellow developers, or trying to explain to my
                             family why &ldquo;turning it off and on again&rdquo; really does solve 90% of
                             tech problems. I&apos;m also available for freelance projects and consulting&nbsp;&mdash;&nbsp;because sharing knowledge is almost as fun as acquiring it!

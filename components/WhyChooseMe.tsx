@@ -1,13 +1,15 @@
 "use client";
 
 import { whyChooseMe } from "@/lib/data";
+import { FaStar, FaRocket, FaBullseye, FaBolt, FaComments, FaWrench, FaSmile } from "react-icons/fa";
 
 export default function WhyChooseMe() {
   return (
     <section id="why-choose-me" style={{ padding: "4rem 0" }}>
       <div className="container-custom">
         <h2 className="section-title">
-          <span style={{ marginRight: "0.75rem" }}>⭐</span>Why Work With Me?
+          <FaStar style={{ marginRight: "0.75rem", display: "inline" }} />
+          Why Work With Me?
         </h2>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -24,15 +26,33 @@ export default function WhyChooseMe() {
               className="card-dark"
               style={{ padding: "1.5rem", textAlign: "center" }}
             >
-              <div
-                style={{
-                  fontSize: "3rem",
-                  marginBottom: "1rem",
-                }}
-                className="bounce-animation"
-              >
-                {reason.icon}
-              </div>
+              {(() => {
+                const iconMap: { [key: string]: any } = {
+                  rocket: FaRocket,
+                  target: FaBullseye,
+                  lightning: FaBolt,
+                  message: FaComments,
+                  wrench: FaWrench,
+                  smile: FaSmile,
+                };
+                const ReasonIcon = iconMap[reason.icon] || FaStar;
+                return (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      fontSize: "3rem",
+                      marginBottom: "1rem",
+                      color: "var(--color-accent)",
+                      width: "100%",
+                    }}
+                    className="bounce-animation"
+                  >
+                    <ReasonIcon />
+                  </div>
+                );
+              })()}
               <h5
                 className="accent"
                 style={{

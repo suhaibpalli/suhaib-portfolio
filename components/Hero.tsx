@@ -1,7 +1,7 @@
 "use client";
 
 import { BsCpuFill, BsLightningCharge, BsGearWideConnected, BsStack, BsRocketTakeoff, BsCupHot } from "react-icons/bs";
-import { FaLightbulb, FaTools } from "react-icons/fa";
+import { FaLightbulb, FaTools, FaHandPaper, FaRobot } from "react-icons/fa";
 
 export default function Hero() {
     return (
@@ -19,7 +19,7 @@ export default function Hero() {
 
                         {/* Name */}
                         <h1 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: "bold", marginBottom: "1rem" }}>
-                            Hi there! <span style={{ fontSize: "2.5rem" }}>👋</span>
+                            Hi there! <FaHandPaper style={{ fontSize: "2rem", display: "inline", marginLeft: "0.5rem", color: "var(--color-accent)" }} />
                             <br />
                             I&apos;m <span className="gradient-name">Muhammed Suhaib</span>
                         </h1>
@@ -27,7 +27,7 @@ export default function Hero() {
                         {/* Tagline */}
                         <div style={{ marginBottom: "1rem" }}>
                             <span className="lead-muted">
-                                Making machines smarter, one algorithm at a time...
+                                Making machines smarter, one algorithm at a time... <FaRobot style={{ fontSize: "1.25rem", display: "inline", marginLeft: "0.25rem" }} />
                             </span>
                         </div>
 
@@ -38,7 +38,7 @@ export default function Hero() {
                             training <span className="accent">smart models</span>, and creating{" "}
                             <span className="accent">scalable web APIs</span>. When I&apos;m not
                             teaching computers to be clever, I&apos;m probably debugging why they
-                            decided to be stubborn instead! <span style={{ fontSize: "1.5rem" }}>🤖</span>
+                            decided to be stubborn instead!
                         </p>
 
                         {/* Fun Fact Box */}
@@ -50,8 +50,7 @@ export default function Hero() {
                             <p style={{ marginBottom: 0, marginTop: "0.5rem", color: "var(--color-text-secondary)" }}>
                                 I once spent 6 hours debugging a model that wasn&apos;t learning,
                                 only to discover I forgot to shuffle my training data. Now I have
-                                trust issues with random number generators!{" "}
-                                <span style={{ fontSize: "1.25rem" }}>😅</span>
+                                trust issues with random number generators!
                             </p>
                         </div>
 
@@ -130,10 +129,10 @@ export default function Hero() {
                                 Training... <span className="cursor-blink">▊</span>
                             </div>
                             <div style={{ color: "#00ff00", fontSize: "0.9rem" }}>
-                                ✅ Model deployed successfully!
+                                Model deployed successfully!
                             </div>
                             <div style={{ color: "var(--color-accent)", fontSize: "0.9rem", marginTop: "1rem" }}>
-                                Accuracy: 99.9% <span style={{ fontSize: "1.25rem" }}>🎯</span>
+                                Accuracy: 99.9%
                             </div>
                         </div>
                     </div>
