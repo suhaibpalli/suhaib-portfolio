@@ -145,7 +145,7 @@ export const projects = [
     title: "Telehealth Video Platform (Zoom Clone)",
     description:
       "Real-time video conferencing platform for healthcare that doesn't freeze when you're mid-diagnosis! Supporting 50+ concurrent sessions because doctors shouldn't wait for video to buffer. Built with LiveKit for crystal-clear quality and zero awkward frozen faces.",
-    tech: ["Python", "FastAPI", "WebSockets", "LiveKit", "PostgreSQL", "Redis"],
+    tech: ["FastAPI", "WebSockets", "LiveKit", "PostgreSQL", "Redis", "NextJS"],
     icon: "video",
     impact: "200+ daily therapy sessions",
     category: "Healthcare",
@@ -217,7 +217,7 @@ export const projects = [
     title: "Grocery Web Application",
     description:
       "Full-stack grocery platform for people who have better things to do than go to actual stores (like me). Real-time inventory so you're not disappointed when your favorite snack is out of stock. Complete with order tracking and payment integration.",
-    tech: ["Django", "FastAPI", "React", "PostgreSQL"],
+    tech: ["MongoDB", "Express JS", "Angular", "Node JS"],
     icon: "shopping",
     impact: "99.9% uptime with automated backups",
     category: "Full-Stack",

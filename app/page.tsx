@@ -44,7 +44,7 @@ export default function Home() {
         <About />
 
         {/* Work Experience Section */}
-        <Experience />
+        {/* <Experience /> */}
 
         {/* Skills Section */}
         <Skills />
