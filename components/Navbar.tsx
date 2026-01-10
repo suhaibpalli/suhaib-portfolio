@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { BsLightningFill, BsChatDots, BsDownload } from "react-icons/bs";
+import { BsLightningFill, BsChatDots, BsDownload, BsSun, BsMoon } from "react-icons/bs";
+import { useTheme } from "@/context/ThemeContext";
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -18,16 +20,12 @@ export default function Navbar() {
 
     return (
         <nav
+            className={`navbar ${isScrolled ? "shadow-md" : ""}`}
             style={{
-                background: isScrolled ? "rgba(6, 6, 6, 0.98)" : "rgba(6, 6, 6, 0.95)",
-                backdropFilter: isScrolled ? "blur(20px)" : "blur(15px)",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                padding: "1rem 0",
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                zIndex: 1030,
+                background: isScrolled ? "var(--glass-bg)" : "rgba(0,0,0,0)",
+                backdropFilter: isScrolled ? "blur(20px)" : "none",
+                borderBottom: isScrolled ? "1px solid var(--color-border)" : "none",
+                padding: isScrolled ? "0.8rem 0" : "1.5rem 0",
             }}
         >
             <div className="container-custom">
@@ -35,109 +33,88 @@ export default function Navbar() {
                     {/* Logo */}
                     <a
                         href="#home"
-                        style={{
-                            fontWeight: 700,
-                            color: "#fff",
-                            fontSize: "1.8rem",
-                            textDecoration: "none",
-                            fontFamily: "'Space Grotesk', sans-serif"
-                        }}
+                        className="nav-brand"
                     >
-                        Suhaib<span style={{ color: "#FEA706" }}>Labs</span>
+                        Suhaib<span style={{ color: "var(--color-accent)" }}>Labs</span>
                     </a>
 
-                    {/* Mobile Menu Toggle - FIXED */}
-                    <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="mobile-toggle-btn"
-                        style={{
-                            background: "none",
-                            border: "none",
-                            color: "#FEA706",
-                            fontSize: "1.5rem",
-                            cursor: "pointer"
-                        }}
-                    >
-                        {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
-                    </button>
+                    <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                        {/* Desktop Navigation */}
+                        <div className="desktop-nav" style={{display: 'flex', alignItems: 'center', gap: '1rem'}}>
+                            <span
+                                style={{
+                                    background: "var(--color-accent)",
+                                    color: "#0E0E0E",
+                                    fontWeight: 600,
+                                    padding: "0.5rem 1rem",
+                                    borderRadius: "2rem",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: "0.5rem",
+                                    fontSize: "0.85rem",
+                                    boxShadow: "0 4px 10px rgba(0,0,0,0.1)"
+                                }}
+                            >
+                                <BsLightningFill />
+                                Available
+                            </span>
+                            <button
+                                onClick={() => {
+                                    const element = document.getElementById("contact");
+                                    if (element) element.scrollIntoView({ behavior: "smooth" });
+                                }}
+                                className="btn-outline-custom"
+                                style={{ padding: "0.5rem 1.2rem", fontSize: "0.9rem", borderRadius: "2rem" }}
+                            >
+                                <BsChatDots />
+                                Let&apos;s Talk
+                            </button>
+                            <button
+                                onClick={() => window.location.href = "mailto:suhaib.palli@gmail.com?subject=Portfolio%20Inquiry"}
+                                className="btn-primary-custom"
+                                style={{ padding: "0.5rem 1.2rem", fontSize: "0.9rem", borderRadius: "2rem" }}
+                            >
+                                <BsDownload />
+                                Resume
+                            </button>
+                        </div>
 
-                    {/* Desktop Navigation - FIXED */}
-                    <div className="desktop-nav">
-                        <span
-                            style={{
-                                background: "#FEA706",
-                                color: "#0E0E0E",
-                                fontWeight: 600,
-                                padding: "0.5rem 1rem",
-                                borderRadius: "0.5rem",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "0.5rem",
-                                fontSize: "0.9rem"
-                            }}
-                        >
-                            <BsLightningFill />
-                            Available for cool projects
-                        </span>
+                        {/* Theme Toggle Button */}
                         <button
-                            onClick={() => {
-                                const element = document.getElementById("contact");
-                                if (element) element.scrollIntoView({ behavior: "smooth" });
-                            }}
+                            onClick={toggleTheme}
                             style={{
-                                background: "transparent",
-                                border: "1px solid rgba(255, 255, 255, 0.3)",
-                                padding: "0.6rem 1.5rem",
-                                borderRadius: "0.5rem",
-                                fontWeight: 500,
-                                color: "#fff",
-                                cursor: "pointer",
-                                display: "inline-flex",
+                                background: "var(--color-card)",
+                                border: "1px solid var(--color-border)",
+                                color: "var(--color-text-primary)",
+                                padding: "0.6rem",
+                                borderRadius: "50%",
+                                display: "flex",
                                 alignItems: "center",
-                                gap: "0.5rem",
+                                justifyContent: "center",
+                                cursor: "pointer",
                                 transition: "all 0.3s ease",
-                                fontSize: "0.9rem"
+                                width: "40px",
+                                height: "40px"
                             }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.borderColor = "#FEA706";
-                                e.currentTarget.style.color = "#FEA706";
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.3)";
-                                e.currentTarget.style.color = "#fff";
-                            }}
+                            aria-label="Toggle Theme"
                         >
-                            <BsChatDots />
-                            Let&apos;s Talk
+                            {theme === "dark" ? <BsSun size={20} /> : <BsMoon size={18} />}
                         </button>
+
+                        {/* Mobile Menu Toggle */}
                         <button
-                            onClick={() => window.location.href = "mailto:suhaib.palli@gmail.com?subject=Portfolio%20Inquiry"}
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            className="mobile-toggle-btn"
                             style={{
-                                background: "#913CFF",
+                                background: "none",
                                 border: "none",
-                                padding: "0.6rem 1.5rem",
-                                borderRadius: "0.5rem",
-                                fontWeight: 600,
-                                color: "#fff",
+                                color: "var(--color-text-primary)",
+                                fontSize: "1.5rem",
                                 cursor: "pointer",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "0.5rem",
-                                boxShadow: "0px 8px 25px rgba(144, 59, 255, 0.3)",
-                                transition: "all 0.3s ease",
-                                fontSize: "0.9rem"
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.background = "#FEA706";
-                                e.currentTarget.style.boxShadow = "0px 15px 35px rgba(254, 167, 6, 0.4)";
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.background = "#913CFF";
-                                e.currentTarget.style.boxShadow = "0px 8px 25px rgba(144, 59, 255, 0.3)";
+                                marginLeft: "0.5rem"
                             }}
                         >
-                            <BsDownload />
-                            Request CV
+                            {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
                         </button>
                     </div>
                 </div>
@@ -147,20 +124,21 @@ export default function Navbar() {
                     <div
                         style={{
                             marginTop: "1rem",
-                            padding: "1rem",
-                            background: "#060606",
-                            borderRadius: "0.5rem",
-                            border: "1px solid rgba(255, 255, 255, 0.1)"
+                            padding: "1.5rem",
+                            background: "var(--color-card)",
+                            borderRadius: "1rem",
+                            border: "1px solid var(--color-border)",
+                            boxShadow: "0 10px 30px rgba(0,0,0,0.2)"
                         }}
                     >
                         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                             <span
                                 style={{
-                                    background: "#FEA706",
+                                    background: "var(--color-accent)",
                                     color: "#0E0E0E",
                                     fontWeight: 600,
-                                    padding: "0.5rem 1rem",
-                                    borderRadius: "0.5rem",
+                                    padding: "0.7rem 1rem",
+                                    borderRadius: "0.8rem",
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "center",

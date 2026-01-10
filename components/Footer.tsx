@@ -30,7 +30,7 @@ export default function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover-accent"
-                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem" }}
+                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem", transition: "color 0.3s ease" }}
                                 title="GitHub"
                             >
                                 <FaGithub />
@@ -40,7 +40,7 @@ export default function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover-accent"
-                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem" }}
+                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem", transition: "color 0.3s ease" }}
                                 title="LinkedIn"
                             >
                                 <FaLinkedin />
@@ -48,7 +48,7 @@ export default function Footer() {
                             <a
                                 href="mailto:suhaib.palli@gmail.com"
                                 className="hover-accent"
-                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem" }}
+                                style={{ color: "var(--color-text-muted)", fontSize: "1.25rem", transition: "color 0.3s ease" }}
                                 title="Email"
                             >
                                 <FaEnvelope />

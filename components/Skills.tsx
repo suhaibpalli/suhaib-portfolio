@@ -32,8 +32,9 @@ import {
   SiGit,
 } from "react-icons/si";
 import { HiSparkles } from "react-icons/hi";
-import { BsListUl } from "react-icons/bs";
+import { BsListUl, BsChevronUp } from "react-icons/bs";
 import { TbBrandSocketIo, TbApi } from "react-icons/tb";
+import { motion, AnimatePresence } from "framer-motion";
 
 // Icon mapping for tech skills
 const TechIcons: { [key: string]: any } = {
@@ -136,34 +137,64 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" style={{ padding: "4rem 0" }}>
+    <section id="skills" style={{ padding: "6rem 0" }}>
       <div className="container-custom">
-        <h2 className="section-title">
-          <HiSparkles style={{ marginRight: "0.75rem", display: "inline" }} />
-          Tech Arsenal
-        </h2>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+        >
+            <h2 className="section-title">
+            <HiSparkles style={{ marginRight: "0.75rem", display: "inline" }} />
+            Tech Arsenal
+            </h2>
 
-        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <p className="lead-muted">
-            Here's my collection of digital superpowers (a.k.a. the tools that
-            help me turn caffeine into code)
-          </p>
-        </div>
+            <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p className="lead-muted" style={{ maxWidth: "700px", margin: "0 auto" }}>
+                Here's my collection of digital superpowers (a.k.a. the tools that
+                help me turn caffeine into code)
+            </p>
+            </div>
+        </motion.div>
 
-        <div className="flex-wrap-center" style={{ marginBottom: "2rem" }}>
+        <motion.div
+            className="flex-wrap-center"
+            style={{ marginBottom: "3rem" }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+        >
           {topSkills.map((skill, index) => {
             const Icon = TechIcons[skill.name] || FaServer;
             return (
-              <div key={index} className="skill-pill">
-                <Icon style={{ fontSize: "1.2rem" }} />
+              <motion.div
+                key={index}
+                className="skill-pill"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                <Icon style={{ fontSize: "1.2rem", color: "var(--color-primary)" }} />
                 {skill.label}
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div style={{ marginBottom: "2rem" }}>
-          <div className="fun-fact">
+        <motion.div
+            style={{ marginBottom: "3rem" }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div className="card-glass" style={{
+                background: "linear-gradient(45deg, rgba(var(--color-primary-rgb), 0.05), rgba(var(--color-accent-rgb), 0.05))",
+                padding: "1.5rem",
+                textAlign: "center",
+                border: "1px dashed var(--color-border)"
+          }}>
             <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
               <SiPython style={{ display: "inline", marginRight: "0.5rem", color: "#3776ab" }} />
               <strong>Pro Tip:</strong> I've been coding for so long, I
@@ -171,28 +202,44 @@ export default function Skills() {
               developers. My therapist also codes in Python.
             </p>
           </div>
-        </div>
+        </motion.div>
 
-        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+        <motion.div
+            style={{ textAlign: "center", marginBottom: "2rem" }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+        >
           <button
             className="btn-outline-custom"
             onClick={() => setShowAll(!showAll)}
+            style={{ borderRadius: "2rem", padding: "0.8rem 2rem" }}
           >
-            <BsListUl />
+            {showAll ? <BsChevronUp /> : <BsListUl />}
             {showAll ? "Hide" : "View"} Complete Skills Breakdown
           </button>
-        </div>
+        </motion.div>
 
+        <AnimatePresence>
         {showAll && (
-          <>
+          <motion.div
+            initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="grid-3-cols">
               {skillCategories.map((category, index) => {
                 const CategoryIcon = category.icon;
                 return (
-                  <div
+                  <motion.div
                     key={index}
-                    className="card-dark"
+                    className="card-glass"
                     style={{ padding: "1.5rem" }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
                   >
                     <h6
                       className="accent"
@@ -225,13 +272,13 @@ export default function Skills() {
                         );
                       })}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
             <div style={{ marginTop: "2rem" }}>
-              <div className="card-dark" style={{ padding: "1.5rem" }}>
+              <div className="card-glass" style={{ padding: "1.5rem", border: "1px solid rgba(254, 167, 6, 0.3)" }}>
                 <h6
                   className="accent"
                   style={{
@@ -257,8 +304,9 @@ export default function Skills() {
                         className="tech-tag"
                         title={skill.label}
                         style={{
-                          background: "rgba(254, 167, 6, 0.25)",
-                          borderColor: "rgba(254, 167, 6, 0.4)",
+                          background: "rgba(254, 167, 6, 0.15)",
+                          borderColor: "rgba(254, 167, 6, 0.3)",
+                          color: "var(--color-accent)"
                         }}
                       >
                         <EssentialIcon style={{ marginRight: "0.25rem", display: "inline" }} />
@@ -280,8 +328,9 @@ export default function Skills() {
                 </p>
               </div>
             </div>
-          </>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </section>
   );
