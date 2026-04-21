@@ -1,31 +1,23 @@
 "use client";
 
-const services = [
-    "AI Whisperer",
-    "Code Ninja",
-    "Data Magician",
-    "Bug Hunter",
-    "Coffee Consumer",
-    "Problem Solver",
-];
-
 export default function MarqueeSection() {
     return (
-        <div className="services-row text-center">
-            <div className="services-row-wrapper">
-                <div className="services-row-content">
-                    {services.map((service, index) => (
-                        <span key={index} className="services-row-item">
-                            {service}
-                        </span>
-                    ))}
-                    {/* Duplicate for seamless loop */}
-                    {services.map((service, index) => (
-                        <span key={`dup-${index}`} className="services-row-item">
-                            {service}
-                        </span>
-                    ))}
-                </div>
+        <div className="services-marquee">
+            <div className="services-row">
+                <span className="services-row-item">Machine Learning</span>
+                <span className="services-row-item">Full-Stack Dev</span>
+                <span className="services-row-item">Data Engineering</span>
+                <span className="services-row-item">Cloud Architecture</span>
+                <span className="services-row-item">System Design</span>
+                <span className="services-row-item">MLOps Pipeline</span>
+            </div>
+            <div className="services-row" aria-hidden="true">
+                <span className="services-row-item">Machine Learning</span>
+                <span className="services-row-item">Full-Stack Dev</span>
+                <span className="services-row-item">Data Engineering</span>
+                <span className="services-row-item">Cloud Architecture</span>
+                <span className="services-row-item">System Design</span>
+                <span className="services-row-item">MLOps Pipeline</span>
             </div>
         </div>
     );

@@ -9,32 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#913CFF",
-        accent: "#FEA706",
+        primary: "#FF5722",
+        accent: "#00E5FF",
         bg: {
-          DEFAULT: "#060606",
-          card: "#131313",
+          DEFAULT: "#FFFDF5",
+          card: "#FFFFFF",
         },
         text: {
-          primary: "#ffffff",
-          secondary: "rgba(255, 255, 255, 0.85)",
-          muted: "rgba(255, 255, 255, 0.65)",
+          primary: "#000000",
+          secondary: "#222222",
+          muted: "#444444",
         },
       },
       fontFamily: {
         sans: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
       },
       animation: {
-        float: "float 8s ease-in-out infinite",
         marquee: "marquee 20s linear infinite",
-        bounce: "bounce 2s infinite",
       },
       keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
-          "33%": { transform: "translateY(-15px) rotate(5deg)" },
-          "66%": { transform: "translateY(-10px) rotate(-3deg)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-100%)" },

@@ -19,7 +19,7 @@ export default function LoadingScreen() {
         left: 0,
         width: "100vw",
         height: "100vh",
-        background: "#060606",
+        background: "var(--color-bg)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -28,27 +28,20 @@ export default function LoadingScreen() {
       }}
     >
       <div style={{ textAlign: "center" }}>
-        <div
-          style={{
-            width: "80px",
-            height: "80px",
-            border: "4px solid rgba(145, 60, 255, 0.3)",
-            borderTop: "4px solid #913CFF",
-            borderRadius: "50%",
-            animation: "spin 1s linear infinite",
-            margin: "0 auto 1rem",
-          }}
-        />
-        <h3 style={{ color: "#fff", fontSize: "1.5rem" }}>
-          Loading<span className="cursor-blink">...</span>
+        <h3 style={{
+          color: "#000",
+          fontSize: "3rem",
+          fontWeight: 800,
+          background: "var(--color-accent)",
+          padding: "1rem",
+          border: "4px solid #000",
+          boxShadow: "8px 8px 0px 0px #000",
+          textTransform: "uppercase"
+        }}>
+          Loading<span className="cursor-blink">_</span>
         </h3>
       </div>
       <style jsx>{`
-        @keyframes spin {
-          to {
-            transform: rotate(360deg);
-          }
-        }
         @keyframes fadeOut {
           to {
             opacity: 0;
