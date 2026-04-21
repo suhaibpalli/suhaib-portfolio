@@ -1,132 +1,66 @@
 "use client";
 
-import { useState } from "react";
-import { FaRobot, FaCode, FaHeart, FaCogs, FaTools, FaCheckCircle, FaUser, FaSmile } from "react-icons/fa";
-import { BsPlusCircle } from "react-icons/bs";
+import { FaCode, FaServer, FaBrain } from "react-icons/fa";
 
 export default function About() {
-    const [showMLDetails, setShowMLDetails] = useState(false);
-    const [showFSDetails, setShowFSDetails] = useState(false);
-
     return (
-        <section id="about" style={{ padding: "4rem 0" }}>
+        <section id="about">
             <div className="container-custom">
-                <h2 className="section-title">
-                    <FaUser style={{ marginRight: "0.75rem", display: "inline" }} />
-                    Who Am I?
-                </h2>
-
-                <div className="grid-2-cols">
-                    {/* AI/ML Card */}
-                    <div className="card-dark" style={{ padding: "1.5rem" }}>
-                        <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                            <FaRobot style={{ color: "var(--color-accent)" }} />
-                            AI/ML Engineer
-                            <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
-                                (The fun stuff!)
-                            </small>
-                        </h5>
-
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
-                            I design, prototype, and deploy ML models that actually work in
-                            production (shocking, I know!). My specialty is turning research
-                            papers into real systems that don&apos;t crash at 3 AM.
-                        </p>
-
-                        <button
-                            className="btn-outline-custom"
-                            style={{ fontSize: "0.875rem", marginBottom: "1rem" }}
-                            onClick={() => setShowMLDetails(!showMLDetails)}
-                        >
-                            <BsPlusCircle />
-                            {showMLDetails ? "Hide" : "The Technical"} Details
-                        </button>
-
-                        {showMLDetails && (
-                            <div style={{ marginTop: "1rem" }}>
-                                <h6 className="accent" style={{ marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                    <FaCogs /> What I Actually Do:
-                                </h6>
-                                <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Modeling:</strong> XGBoost, TensorFlow, PyTorch</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>MLOps:</strong> Docker, CI/CD, model versioning</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Real-time:</strong> Kafka, Apache Beam</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Full-Stack Card */}
-                    <div className="card-dark" style={{ padding: "1.5rem" }}>
-                        <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                            <FaCode style={{ color: "var(--color-accent)" }} />
-                            Full-Stack Developer
-                            <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
-                                (The practical stuff!)
-                            </small>
-                        </h5>
-
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
-                            I build web apps that don&apos;t just look pretty but actually do useful
-                            things. From APIs that respond faster than my reflexes to UIs that
-                            even my grandmother could use!
-                        </p>
-
-                        <button
-                            className="btn-outline-custom"
-                            style={{ fontSize: "0.875rem", marginBottom: "1rem" }}
-                            onClick={() => setShowFSDetails(!showFSDetails)}
-                        >
-                            <BsPlusCircle />
-                            {showFSDetails ? "Hide" : "The Technical"} Details
-                        </button>
-
-                        {showFSDetails && (
-                            <div style={{ marginTop: "1rem" }}>
-                                <h6 className="accent" style={{ marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                    <FaTools /> My Arsenal:
-                                </h6>
-                                <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Backend:</strong> Django, FastAPI, PostgreSQL</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Frontend:</strong> React, Bootstrap, JavaScript</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>DevOps:</strong> Docker, GCP, CI/CD</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        )}
-                    </div>
+                <div style={{ textAlign: "center" }}>
+                    <h2 className="section-title">About Me</h2>
                 </div>
 
-                {/* Personal Touch */}
-                <div style={{ marginTop: "2rem" }}>
-                    <div className="fun-fact">
-                        <h6 style={{ marginBottom: "0.75rem", fontWeight: "bold", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-                            <FaHeart style={{ color: "#ef4444" }} />
-                            When I&apos;m Not Coding...
-                        </h6>
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
-                            You&apos;ll find me exploring the latest AI research papers (nerd alert! <FaSmile style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />), contributing to open-source
-                            projects, mentoring fellow developers, or trying to explain to my
-                            family why &ldquo;turning it off and on again&rdquo; really does solve 90% of
-                            tech problems. I&apos;m also available for freelance projects and consulting&nbsp;&mdash;&nbsp;because sharing knowledge is almost as fun as acquiring it!
-                        </p>
+                <div className="grid-2-cols" style={{ alignItems: "center" }}>
+                    {/* Text Content */}
+                    <div>
+                        <div className="card-dark" style={{ marginBottom: "2rem" }}>
+                            <h3 style={{ fontSize: "2rem", marginBottom: "1rem" }}>
+                                Bridging <span style={{ color: "var(--color-primary)" }}>ML</span> & <span style={{ color: "var(--color-accent)" }}>Engineering</span>
+                            </h3>
+                            <p style={{ fontSize: "1.1rem", marginBottom: "1rem", fontWeight: 500 }}>
+                                Hello! I'm Muhammed Suhaib, a software engineer who speaks both Python (for making things smart) and TypeScript (for making things look good).
+                            </p>
+                            <p style={{ fontSize: "1.1rem", fontWeight: 500 }}>
+                                My journey started with a fascination for how data can solve real-world problems. Today, I build end-to-end systems that don't just sit in Jupyter notebooks, but actually serve users in production. Whether it's setting up Kafka streams, fine-tuning neural networks, or building reactive UIs, I love owning the entire product lifecycle.
+                            </p>
+                        </div>
+
+                        <div className="fun-fact">
+                            <strong>Current Obsession:</strong> Optimizing inference latency for real-time applications and exploring the limits of edge AI.
+                        </div>
+                    </div>
+
+                    {/* Features/Highlights */}
+                    <div className="flex-col gap-6">
+                        <div className="card-dark" style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                            <div style={{ background: "var(--color-primary)", padding: "1rem", border: "4px solid #000", boxShadow: "4px 4px 0px 0px #000", fontSize: "2rem" }}>
+                                <FaBrain />
+                            </div>
+                            <div>
+                                <h4 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Machine Learning</h4>
+                                <p style={{ fontWeight: 500 }}>Developing and deploying predictive models, NLP systems, and computer vision pipelines that work in the real world.</p>
+                            </div>
+                        </div>
+
+                        <div className="card-dark" style={{ display: "flex", alignItems: "flex-start", gap: "1rem", transform: "translateX(-20px)" }}>
+                            <div style={{ background: "var(--color-accent)", padding: "1rem", border: "4px solid #000", boxShadow: "4px 4px 0px 0px #000", fontSize: "2rem" }}>
+                                <FaServer />
+                            </div>
+                            <div>
+                                <h4 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Backend Architecture</h4>
+                                <p style={{ fontWeight: 500 }}>Designing robust, scalable microservices and data pipelines using Django, FastAPI, Kafka, and GCP.</p>
+                            </div>
+                        </div>
+
+                        <div className="card-dark" style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                            <div style={{ background: "#fff", padding: "1rem", border: "4px solid #000", boxShadow: "4px 4px 0px 0px #000", fontSize: "2rem" }}>
+                                <FaCode />
+                            </div>
+                            <div>
+                                <h4 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Frontend Engineering</h4>
+                                <p style={{ fontWeight: 500 }}>Crafting intuitive, responsive user interfaces with React and Next.js to bring data insights to life.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

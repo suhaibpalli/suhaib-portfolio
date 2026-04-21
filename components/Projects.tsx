@@ -1,202 +1,86 @@
 "use client";
 
-import { useState } from "react";
-import { projects } from "@/lib/data";
-import { FaInfoCircle, FaChartLine, FaGithub, FaRocket, FaVideo, FaTruck, FaEdit, FaEnvelope, FaRobot, FaShoppingCart, FaEye, FaShoppingBag } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Projects() {
-  const [filter, setFilter] = useState<string>("all");
+    const projects = [
+        {
+            title: "Real-time Analytics Engine",
+            description: "A high-throughput pipeline processing millions of events daily. Built with Apache Kafka, FastAPI, and optimized PostgreSQL queries.",
+            tech: ["Python", "Kafka", "FastAPI", "PostgreSQL", "Docker"],
+            github: "#",
+            live: "#",
+            featured: true
+        },
+        {
+            title: "VisionAI Defect Detector",
+            description: "Computer vision model for manufacturing quality control. Deployed on edge devices using TensorRT for sub-10ms inference time.",
+            tech: ["PyTorch", "TensorRT", "C++", "React Dashboard"],
+            github: "#",
+            live: "#",
+            featured: false
+        },
+        {
+            title: "Auto-scaling MLOps Platform",
+            description: "Custom Kubernetes operators to automatically scale ML model serving based on queue length and GPU utilization metrics.",
+            tech: ["Go", "Kubernetes", "Prometheus", "GCP"],
+            github: "#",
+            live: "#",
+            featured: true
+        },
+        {
+            title: "SaaS Financial Dashboard",
+            description: "Full-stack application providing predictive financial modeling for startups using historical data and XGBoost.",
+            tech: ["Next.js", "Django REST", "XGBoost", "Tailwind"],
+            github: "#",
+            live: "#",
+            featured: false
+        }
+    ];
 
-  const categories = ["all", "AI/ML", "Full-Stack", "Real-time", "Healthcare"];
-
-  const filteredProjects =
-    filter === "all"
-      ? projects
-      : projects.filter((p) => p.category === filter);
-
-  return (
-    <section id="projects" style={{ padding: "4rem 0" }}>
-      <div className="container-custom">
-        <h2 className="section-title">
-          <FaRocket style={{ marginRight: "0.75rem", display: "inline" }} />
-          Cool Stuff I've Built
-        </h2>
-
-        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <p className="lead-muted">
-            Here are some projects that kept me up at night (in a good way!).
-            Each one taught me something new, usually after hours of debugging
-            and questioning my life choices. 👨‍💻
-          </p>
-        </div>
-
-        {/* Category Filter Buttons */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: "0.75rem",
-            marginBottom: "2rem",
-          }}
-        >
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={
-                filter === cat ? "btn-primary-custom" : "btn-outline-custom"
-              }
-              style={{
-                fontSize: "0.9rem",
-                padding: "0.5rem 1rem",
-              }}
-            >
-              {cat === "all" ? "All Projects" : cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid-3-cols">
-          {filteredProjects.map((project, index) => {
-            return (
-              <div key={index} className="project-card">
-                {(() => {
-                  const iconMap: { [key: string]: any } = {
-                    video: FaVideo,
-                    truck: FaTruck,
-                    form: FaEdit,
-                    invoice: FaEnvelope,
-                    stock: FaChartLine,
-                    robot: FaRobot,
-                    prediction: FaRobot,
-                    cart: FaShoppingCart,
-                    eye: FaEye,
-                    shopping: FaShoppingBag,
-                  };
-                  const ProjectIcon = iconMap[project.icon] || FaRocket;
-                  return (
-                    <div
-                      className="bounce-animation"
-                      style={{ fontSize: "3rem", marginBottom: "1rem", color: "var(--color-accent)" }}
-                    >
-                      <ProjectIcon />
-                    </div>
-                  );
-                })()}
-                <h5
-                  className="accent"
-                  style={{
-                    fontSize: "1.25rem",
-                    fontWeight: "bold",
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {project.title}
-                </h5>
-                <p
-                  style={{
-                    color: "var(--color-text-secondary)",
-                    marginBottom: "0.75rem",
-                    minHeight: "5rem",
-                    fontSize: "0.95rem",
-                  }}
-                >
-                  {project.description}
-                </p>
-
-                {/* Impact Badge */}
-                {project.impact && (
-                  <div
-                    style={{
-                      background: "rgba(254, 167, 6, 0.15)",
-                      border: "1px solid rgba(254, 167, 6, 0.3)",
-                      padding: "0.5rem 0.75rem",
-                      borderRadius: "0.5rem",
-                      marginBottom: "1rem",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                    }}
-                  >
-                    <FaChartLine style={{ color: "var(--color-accent)" }} />
-                    <small
-                      style={{
-                        color: "var(--color-accent)",
-                        fontWeight: 600,
-                      }}
-                    >
-                      {project.impact}
-                    </small>
-                  </div>
-                )}
-
-                {/* Tech Tags */}
-                <div style={{ marginBottom: "1rem" }}>
-                  {project.tech.map((tag, idx) => (
-                    <span key={idx} className="tech-tag">
-                      {tag}
-                    </span>
-                  ))}
+    return (
+        <section id="projects">
+            <div className="container-custom">
+                <div style={{ textAlign: "center" }}>
+                    <h2 className="section-title">Selected Works</h2>
                 </div>
-              </div>
-            );
-          })}
-        </div>
 
-        {/* Fun Fact Box */}
-        <div style={{ marginTop: "3rem" }}>
-          <div className="fun-fact">
-            <h6
-              style={{
-                marginBottom: "0.75rem",
-                fontWeight: "bold",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-              }}
-            >
-              <FaInfoCircle style={{ color: "#3b82f6" }} />
-              Behind the Scenes
-            </h6>
-            <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
-              These projects represent countless hours of coding, debugging,
-              refactoring, and occasionally yelling at my computer. But hey,
-              that's what makes development fun, right? Each failure taught me
-              something new, and each success made the late nights worth it. 🌙
-            </p>
-          </div>
-        </div>
+                <div className="grid-2-cols">
+                    {projects.map((project, index) => (
+                        <div key={index} className="project-card" style={{ background: project.featured ? "var(--color-primary)" : "#fff" }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
+                                <h3 style={{ fontSize: "1.8rem", width: "80%" }}>{project.title}</h3>
+                                <div style={{ display: "flex", gap: "0.5rem" }}>
+                                    <a href={project.github} className="brutalist-hover" style={{ color: "#000", fontSize: "1.5rem", background: "#fff", border: "2px solid #000", padding: "0.25rem", boxShadow: "2px 2px 0px 0px #000" }}>
+                                        <FaGithub />
+                                    </a>
+                                    <a href={project.live} className="brutalist-hover" style={{ color: "#000", fontSize: "1.5rem", background: "var(--color-accent)", border: "2px solid #000", padding: "0.25rem", boxShadow: "2px 2px 0px 0px #000" }}>
+                                        <FaExternalLinkAlt />
+                                    </a>
+                                </div>
+                            </div>
 
-        {/* View More */}
-        <div style={{ textAlign: "center", marginTop: "2rem" }}>
-          <p
-            style={{
-              color: "var(--color-text-secondary)",
-              marginBottom: "1rem",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "0.5rem",
-            }}
-          >
-            <FaInfoCircle />
-            These are just the highlights! Check out my GitHub for more
-            adventures in code and questionable commit messages.
-          </p>
-          <a
-            href="https://github.com/suhaibpalli"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline-custom"
-          >
-            <FaGithub />
-            Explore My GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-  );
+                            <p style={{ fontSize: "1.1rem", fontWeight: 500, marginBottom: "1.5rem", minHeight: "80px" }}>
+                                {project.description}
+                            </p>
+
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "auto" }}>
+                                {project.tech.map((tech, i) => (
+                                    <span key={i} className="tech-tag" style={{ background: project.featured ? "#fff" : "var(--color-bg)", border: "2px solid #000" }}>
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div style={{ textAlign: "center", marginTop: "4rem" }}>
+                    <button className="btn-primary-custom" onClick={() => window.open('https://github.com/suhaibpalli', '_blank')}>
+                        <FaGithub /> View More on GitHub
+                    </button>
+                </div>
+            </div>
+        </section>
+    );
 }

@@ -1,325 +1,77 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import {
-  FaEnvelope,
-  FaPhone,
-  FaLinkedin,
-  FaMapMarkerAlt,
-  FaRocket,
-  FaPaperPlane,
-  FaCoffee,
-  FaGithub,
-  FaLightbulb,
-} from "react-icons/fa";
-import { personalInfo, techFacts } from "@/lib/data";
+import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from "react-icons/fa";
 
 export default function Contact() {
-  const [currentFact, setCurrentFact] = useState("");
+    return (
+        <section id="contact" style={{ background: "var(--color-bg)" }}>
+            <div className="container-custom">
+                <div style={{ textAlign: "center" }}>
+                    <h2 className="section-title">Get In Touch</h2>
+                </div>
 
-  useEffect(() => {
-    // Show random tech fact on load
-    const randomFact = techFacts[Math.floor(Math.random() * techFacts.length)];
-    setCurrentFact(randomFact);
+                <div className="grid-2-cols" style={{ alignItems: "stretch" }}>
+                    {/* Contact Info */}
+                    <div className="card-dark" style={{ background: "var(--color-primary)", color: "#000", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                        <div>
+                            <h3 style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>Let's Build Something Cool</h3>
+                            <p style={{ fontSize: "1.2rem", fontWeight: 500, marginBottom: "2rem" }}>
+                                Whether you have a question, a project idea, or just want to chat about the latest ML models, I'm always open to talking!
+                            </p>
 
-    // Change fact every 10 seconds
-    const interval = setInterval(() => {
-      const newFact = techFacts[Math.floor(Math.random() * techFacts.length)];
-      setCurrentFact(newFact);
-    }, 10000);
+                            <div className="flex-col gap-6" style={{ marginBottom: "2rem" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                                    <div style={{ fontSize: "1.5rem", background: "#fff", padding: "0.5rem", border: "2px solid #000", boxShadow: "2px 2px 0px 0px #000" }}>
+                                        <FaEnvelope />
+                                    </div>
+                                    <a href="mailto:suhaib.palli@gmail.com" style={{ fontSize: "1.2rem", fontWeight: 700, color: "#000", textDecoration: "underline" }}>
+                                        suhaib.palli@gmail.com
+                                    </a>
+                                </div>
+                                <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                                    <div style={{ fontSize: "1.5rem", background: "#fff", padding: "0.5rem", border: "2px solid #000", boxShadow: "2px 2px 0px 0px #000" }}>
+                                        <FaMapMarkerAlt />
+                                    </div>
+                                    <span style={{ fontSize: "1.2rem", fontWeight: 700 }}>
+                                        Chennai, India (Remote worldwide)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
 
-    return () => clearInterval(interval);
-  }, []);
+                        <div className="contact-buttons">
+                            <a href="https://linkedin.com/in/muhammed-suhaib-07682b150" target="_blank" rel="noopener noreferrer" className="btn-outline-custom" style={{ background: "#fff" }}>
+                                <FaLinkedin /> LinkedIn
+                            </a>
+                            <a href="https://github.com/suhaibpalli" target="_blank" rel="noopener noreferrer" className="btn-outline-custom" style={{ background: "#fff" }}>
+                                <FaGithub /> GitHub
+                            </a>
+                        </div>
+                    </div>
 
-  return (
-    <section id="contact" style={{ padding: "4rem 0" }}>
-      <div className="container-custom">
-        <h2 className="section-title">
-          <FaCoffee style={{ marginRight: "0.75rem", display: "inline" }} />
-          Let's Chat!
-        </h2>
-
-        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <p className="lead-muted">
-            Ready to build something awesome together? Whether you need AI
-            magic, web wizardry, or just want to discuss the best debugging
-            strategies at 2 AM, I'm here for it!
-          </p>
-          <p
-            style={{
-              color: "var(--color-text-secondary)",
-              marginTop: "0.5rem",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "0.5rem",
-            }}
-          >
-            <FaMapMarkerAlt className="accent" />
-            Based in {personalInfo.location} (but available globally via the
-            magic of internet!)
-          </p>
-        </div>
-
-        {/* Random Tech Fact - Rotating */}
-        <div style={{ marginBottom: "2rem" }}>
-          <div className="fun-fact">
-            <h6
-              style={{
-                marginBottom: "0.75rem",
-                fontWeight: "bold",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-              }}
-            >
-              <FaLightbulb style={{ color: "#FEA706" }} />
-              Random Tech Trivia (refreshes every 10s)
-            </h6>
-            <p
-              style={{
-                color: "var(--color-text-secondary)",
-                marginBottom: 0,
-                minHeight: "2rem",
-              }}
-            >
-              {currentFact}
-            </p>
-          </div>
-        </div>
-
-        {/* Contact Cards */}
-        <div
-          className="grid-3-cols"
-          style={{ maxWidth: "900px", margin: "0 auto" }}
-        >
-          {/* Email */}
-          <div
-            className="contact-item"
-            style={{
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <FaEnvelope
-              style={{
-                color: "var(--color-accent)",
-                fontSize: "2.5rem",
-                marginBottom: "1rem",
-              }}
-            />
-            <h6
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                marginBottom: "0.25rem",
-                textAlign: "center",
-              }}
-            >
-              Email Me
-            </h6>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="accent"
-              style={{ textDecoration: "none", textAlign: "center" }}
-            >
-              {personalInfo.email}
-            </a>
-            <p
-              style={{
-                color: "var(--color-text-muted)",
-                fontSize: "0.875rem",
-                marginTop: "0.5rem",
-                textAlign: "center",
-              }}
-            >
-              I promise to reply faster than government bureaucracy! Usually
-              within 24 hours. <FaEnvelope style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
-            </p>
-          </div>
-
-          {/* Phone */}
-          <div
-            className="contact-item"
-            style={{
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <FaPhone
-              style={{
-                color: "var(--color-accent)",
-                fontSize: "2.5rem",
-                marginBottom: "1rem",
-              }}
-            />
-            <h6
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                marginBottom: "0.25rem",
-                textAlign: "center",
-              }}
-            >
-              Call Me
-            </h6>
-            <a
-              href={`tel:${personalInfo.phone}`}
-              className="accent"
-              style={{ textDecoration: "none", textAlign: "center" }}
-            >
-              {personalInfo.phone}
-            </a>
-            <p
-              style={{
-                color: "var(--color-text-muted)",
-                fontSize: "0.875rem",
-                marginTop: "0.5rem",
-                textAlign: "center",
-              }}
-            >
-              Best hours: 9 AM - 9 PM IST (but I'm flexible for interesting
-              projects!)
-            </p>
-          </div>
-
-          {/* LinkedIn */}
-          <div
-            className="contact-item"
-            style={{
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <FaLinkedin
-              style={{
-                color: "var(--color-accent)",
-                fontSize: "2.5rem",
-                marginBottom: "1rem",
-              }}
-            />
-            <h6
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                marginBottom: "0.25rem",
-                textAlign: "center",
-              }}
-            >
-              LinkedIn
-            </h6>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="accent"
-              style={{ textDecoration: "none", textAlign: "center" }}
-            >
-              Connect with me
-            </a>
-            <p
-              style={{
-                color: "var(--color-text-muted)",
-                fontSize: "0.875rem",
-                marginTop: "0.5rem",
-                textAlign: "center",
-              }}
-            >
-              Where I pretend to be professional and post about code
-            </p>
-          </div>
-        </div>
-
-        {/* Ready for Liftoff CTA */}
-        <div style={{ marginTop: "3rem" }}>
-          <div className="fun-fact">
-            <h5
-              style={{
-                fontSize: "1.25rem",
-                fontWeight: "bold",
-                marginBottom: "1rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-              }}
-            >
-              <FaRocket style={{ color: "var(--color-accent)" }} />
-              Ready for Liftoff?
-            </h5>
-            <p
-              style={{
-                color: "var(--color-text-secondary)",
-                marginBottom: "1.5rem",
-              }}
-            >
-              I'm currently available for exciting projects, technical
-              consulting, and code reviews. Bonus points if your project
-              involves solving interesting problems with AI/ML or real-time
-              systems! Extra bonus points if you have good coffee at your
-              office. <FaCoffee style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
-            </p>
-            <div className="contact-buttons">
-              <a
-                href={`mailto:${personalInfo.email}?subject=Start%20a%20Project&body=Hi%20Suhaib%2C%0D%0A%0D%0AI'd%20like%20to%20discuss%20a%20project%20with%20you...`}
-                className="btn-primary-custom"
-                style={{
-                  fontSize: "1.1rem",
-                  padding: "0.75rem 1.5rem",
-                }}
-              >
-                <FaPaperPlane />
-                Start a Project
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}?subject=Coffee%20Chat&body=Hi%20Suhaib%2C%0D%0A%0D%0ALet's%20grab%20a%20virtual%20coffee%20and%20chat!`}
-                className="btn-outline-custom"
-                style={{
-                  fontSize: "1.1rem",
-                  padding: "0.75rem 1.5rem",
-                }}
-              >
-                <FaCoffee />
-                Coffee Chat
-              </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline-custom"
-                style={{
-                  fontSize: "1.1rem",
-                  padding: "0.75rem 1.5rem",
-                }}
-              >
-                <FaGithub />
-                Check My Code
-              </a>
+                    {/* Contact Form Placeholder */}
+                    <div className="card-dark">
+                        <h3 style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>Send a Message</h3>
+                        <form style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }} onSubmit={(e) => e.preventDefault()}>
+                            <div>
+                                <label style={{ display: "block", fontWeight: 700, marginBottom: "0.5rem" }}>Name</label>
+                                <input type="text" placeholder="John Doe" style={{ width: "100%", padding: "1rem", border: "4px solid #000", background: "var(--color-bg)", fontSize: "1rem", fontWeight: 500, boxShadow: "4px 4px 0px 0px #000" }} />
+                            </div>
+                            <div>
+                                <label style={{ display: "block", fontWeight: 700, marginBottom: "0.5rem" }}>Email</label>
+                                <input type="email" placeholder="john@example.com" style={{ width: "100%", padding: "1rem", border: "4px solid #000", background: "var(--color-bg)", fontSize: "1rem", fontWeight: 500, boxShadow: "4px 4px 0px 0px #000" }} />
+                            </div>
+                            <div>
+                                <label style={{ display: "block", fontWeight: 700, marginBottom: "0.5rem" }}>Message</label>
+                                <textarea placeholder="Hello, I'd like to talk about..." rows={4} style={{ width: "100%", padding: "1rem", border: "4px solid #000", background: "var(--color-bg)", fontSize: "1rem", fontWeight: 500, boxShadow: "4px 4px 0px 0px #000", resize: "vertical" }}></textarea>
+                            </div>
+                            <button type="submit" className="btn-primary-custom" style={{ alignSelf: "flex-start", marginTop: "0.5rem" }}>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-
-        {/* P.S. Section */}
-        <div style={{ marginTop: "2rem", textAlign: "center" }}>
-          <p
-            style={{
-              color: "var(--color-text-muted)",
-              fontSize: "0.9rem",
-              fontStyle: "italic",
-            }}
-          >
-            P.S. - If you made it this far, you either really like my work or
-            you're procrastinating. Either way, let's connect! <FaRocket style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />
-          </p>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }
