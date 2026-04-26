@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 
 export default function Contact() {
@@ -20,7 +20,7 @@ export default function Contact() {
           </span>
           
           <h2 className="text-[clamp(4rem,12vw,14rem)] font-serif leading-[0.8] tracking-tighter text-stone-950 mb-12 hover:text-swiss-red transition-colors duration-500 cursor-pointer">
-            <a href={`mailto:${personalInfo.email}`}>LET'S TALK.</a>
+            <a href={`mailto:${personalInfo.email}`}>LET&apos;S TALK.</a>
           </h2>
 
           <div className="flex flex-col md:flex-row gap-8 mt-8">

@@ -203,7 +203,7 @@ export default function Education() {
               These certificates are great and all, but my best education comes
               from real projects, Stack Overflow at 2 AM, and that one error
               message that haunted me for 3 days before I found the missing
-              semicolon. The journey from "Hello World" to production systems
+              semicolon. The journey from &quot;Hello World&quot; to production systems
               has been wild!
             </p>
           </div>
