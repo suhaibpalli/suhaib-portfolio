@@ -17,17 +17,15 @@ export default function Contact() {
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const quickCommands = ["help", "email", "hire", "linkedin", "github", "resume"];
 
-  const handleCommand = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-
-    const cmd = input.toLowerCase().trim();
+  const handleCommandDirect = (cmd: string) => {
+    const normalized = cmd.toLowerCase().trim();
     let response = "";
 
-    switch (cmd) {
+    switch (normalized) {
       case "help":
-        response = "AVAILABLE: resume, projects, skills, email, linkedin, github, clear";
+        response = "AVAILABLE: resume | projects | skills | email | hire | linkedin | github | clear";
         break;
       case "resume":
         response = "REQUEST_RECEIVED: CV delivery requires secure verification. Please contact via email.";
@@ -40,8 +38,12 @@ export default function Contact() {
         response = "INFRASTRUCTURE: Kafka, FastAPI, Redis, GCP, K8s, TensorFlow, React.";
         break;
       case "email":
-        response = `REDIRECTING: ${personalInfo.email}`;
-        window.location.href = `mailto:${personalInfo.email}`;
+        response = `REDIRECTING: Opening secure channel to ${personalInfo.email}`;
+        window.location.href = `mailto:${personalInfo.email}?subject=Project%20Inquiry%20%2F%2F%20Via%20Portfolio&body=Hi%20Suhaib%2C%0A%0A`;
+        break;
+      case "hire":
+        response = "INITIATING: Opening hire channel. Redirecting to email...";
+        window.location.href = `mailto:${personalInfo.email}?subject=Hire%20%2F%2F%20${personalInfo.name}&body=Hi%20Suhaib%2C%0A%0AI%27d%20like%20to%20discuss%20a%20role%2Fproject%20with%20you.%0A%0A`;
         break;
       case "linkedin":
         response = "OPENING: LinkedIn Profile // muhammed-suhaib";
@@ -56,10 +58,16 @@ export default function Contact() {
         setInput("");
         return;
       default:
-        response = `COMMAND_NOT_FOUND: ${cmd}. Type 'help' for options.`;
+        response = `COMMAND_NOT_FOUND: ${normalized}. Type 'help' for options.`;
     }
 
-    setHistory([...history, `> ${input}`, response]);
+    setHistory(prev => [...prev, `> ${cmd}`, response]);
+  };
+
+  const handleCommand = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+    handleCommandDirect(input);
     setInput("");
   };
 
@@ -173,6 +181,20 @@ export default function Contact() {
                 data-lenis-prevent
                 onClick={() => inputRef.current?.focus()}
               >
+                {/* Quick Commands (Pills) */}
+                <div className="flex flex-wrap gap-2 pb-3 border-b border-stone-800 mb-4">
+                  {quickCommands.map((cmd) => (
+                    <button
+                      key={cmd}
+                      type="button"
+                      onClick={() => handleCommandDirect(cmd)}
+                      className="px-2 py-1 font-mono text-[9px] uppercase tracking-widest border border-stone-800 text-stone-500 hover:border-swiss-red hover:text-swiss-red transition-colors cursor-pointer"
+                    >
+                      [{cmd}]
+                    </button>
+                  ))}
+                </div>
+
                 {history.map((line, i) => (
                   <div key={i} className={`${line.startsWith(">") ? "text-swiss-red" : "text-stone-400"}`}>
                     {line}
