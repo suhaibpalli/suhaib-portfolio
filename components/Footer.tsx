@@ -20,7 +20,7 @@ export default function Footer() {
         
         <div className="flex gap-8 items-center">
            <button
-             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+             onClick={() => window.scrollTo({ top: 0 })}
              className="text-stone-500 font-mono text-[10px] uppercase tracking-widest hover:text-bone transition-colors"
            >
              Back to top

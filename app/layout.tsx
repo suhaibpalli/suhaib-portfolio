@@ -59,6 +59,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://suhaibport.netlify.app",
     siteName: "SuhaibLabs",
+    images: [{
+      url: "https://suhaiblabs.info/og-image.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Muhammed Suhaib — AI/ML Engineer & Full-Stack Developer",
+    }],
   },
   twitter: {
     card: "summary_large_image",

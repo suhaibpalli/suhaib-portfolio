@@ -16,6 +16,8 @@ export default function Contact() {
   const container = useRef<HTMLElement>(null);
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleCommand = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
@@ -150,7 +152,7 @@ export default function Contact() {
 
           {/* Terminal Interface (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="terminal-window bg-stone-900 border border-stone-800 rounded-sm shadow-2xl overflow-hidden flex flex-col h-[320px] md:aspect-video md:h-auto">
+            <div className="terminal-window bg-stone-900 border border-stone-800 rounded-sm shadow-2xl overflow-hidden flex flex-col h-[220px] sm:h-[260px] md:aspect-video md:h-auto">
               <div className="bg-stone-800 px-6 py-3 flex items-center justify-between border-b border-stone-700">
                 <div className="flex gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-stone-600"></div>
@@ -164,11 +166,12 @@ export default function Contact() {
               </div>
               
               <div 
-                className="flex-1 p-5 md:p-8 font-mono text-sm overflow-y-auto space-y-3
+                className="flex-1 p-3 md:p-8 font-mono text-sm overflow-y-auto space-y-2 md:space-y-3
                   [&::-webkit-scrollbar]:w-[3px]
                   [&::-webkit-scrollbar-thumb]:bg-stone-600
                   [&::-webkit-scrollbar-track]:bg-transparent"
                 data-lenis-prevent
+                onClick={() => inputRef.current?.focus()}
               >
                 {history.map((line, i) => (
                   <div key={i} className={`${line.startsWith(">") ? "text-swiss-red" : "text-stone-400"}`}>
@@ -178,12 +181,12 @@ export default function Contact() {
                 <form onSubmit={handleCommand} className="flex items-center gap-3">
                   <span className="text-green-500 font-bold">$</span>
                   <input
+                    ref={inputRef}
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    className="flex-1 bg-transparent border-none outline-none text-bone caret-swiss-red font-mono"
-                    autoFocus
-                    placeholder="Type 'help'..."
+                    className="flex-1 bg-transparent border-none outline-none text-bone caret-swiss-red font-mono text-base md:text-sm"
+                    placeholder="Click here, then type 'help'..."
                   />
                 </form>
                 <div ref={terminalEndRef} />

@@ -9,7 +9,6 @@ export default function Hero() {
   const nameRef = useRef<HTMLHeadingElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<HTMLDivElement>(null);
   
 
   useEffect(() => {
@@ -64,7 +63,7 @@ export default function Hero() {
       id="home"
     >
       {/* Structural Blueprint Lines (GSAP Animated) */}
-      <div ref={linesRef} className="absolute inset-0 pointer-events-none -z-10">
+      <div className="absolute inset-0 pointer-events-none -z-10">
         <div className="max-w-[1400px] mx-auto h-full px-6 md:px-12 grid grid-cols-12 gap-8">
           {Array.from({ length: 13 }).map((_, i) => (
             <div key={i} className="blueprint-line h-full border-r border-stone-200/40 w-px"></div>

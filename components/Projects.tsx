@@ -8,8 +8,6 @@ import { ExternalLink, Terminal } from "lucide-react";
 
 export default function Projects() {
   const container = useRef<HTMLElement>(null);
-  // Type-casting for safety with your data.ts
-  const projectList = projects as any[];
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -56,12 +54,12 @@ export default function Projects() {
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-900 tracking-tight">Applied Logic</h2>
           </div>
           <span className="font-mono text-[10px] text-stone-400 font-bold uppercase hidden md:block">
-            Project_Index // 01—0{projectList.length}
+            Project_Index // 01—0{projects.length}
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-1">
-          {projectList.map((project, index) => (
+          {projects.map((project, index) => (
             <div
               key={index}
               className="project-item group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-stone-100 items-start transition-all hover:bg-stone-50/50"

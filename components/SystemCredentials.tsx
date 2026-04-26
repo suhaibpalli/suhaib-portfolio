@@ -164,11 +164,11 @@ export default function SystemCredentials() {
                 <div className="p-4 bg-stone-50 border border-stone-100 rounded-sm">
                    <span className="block font-mono text-[9px] text-stone-400 uppercase font-bold mb-1">LiveKit RTC Node</span>
                    <div className="flex items-center justify-between font-mono text-xl text-stone-900 font-bold">
-                     <span className="text-blue-500">{rtcStatus}</span>
+                     <span className="text-swiss-red">{rtcStatus}</span>
                       <div className="flex gap-1 h-4 items-end">
-                        <div className="w-1 h-2 bg-blue-500 animate-bounce"></div>
-                        <div className="w-1 h-4 bg-blue-500 animate-bounce [animation-delay:0.2s]"></div>
-                        <div className="w-1 h-3 bg-blue-500 animate-bounce [animation-delay:0.4s]"></div>
+                        <div className="w-1 h-2 bg-swiss-red animate-bounce"></div>
+                        <div className="w-1 h-4 bg-swiss-red animate-bounce [animation-delay:0.2s]"></div>
+                        <div className="w-1 h-3 bg-swiss-red animate-bounce [animation-delay:0.4s]"></div>
                       </div>
                    </div>
                 </div>
@@ -208,7 +208,7 @@ export default function SystemCredentials() {
               <h3 className="font-serif text-2xl font-bold">Verified Specializations</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {certifications.slice(0, 4).map((cert) => (
+              {certifications.map((cert) => (
                 <div key={cert.title} className="group flex items-center justify-between p-4 bg-stone-50 border border-stone-100 transition-colors hover:border-swiss-red/20">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[11px] font-mono font-bold text-stone-900 uppercase">{cert.title.length > 25 ? cert.title.substring(0, 22) + '...' : cert.title}</span>
