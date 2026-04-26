@@ -15,7 +15,7 @@ export default function WhyChooseMe() {
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
           <p className="lead-muted">
             Besides my sparkling personality and questionable sense of humor?
-            Here's what sets me apart:
+            Here&apos;s what sets me apart:
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function WhyChooseMe() {
               style={{ padding: "1.5rem", textAlign: "center" }}
             >
               {(() => {
-                const iconMap: { [key: string]: any } = {
+                const iconMap: { [key: string]: React.ElementType } = {
                   rocket: FaRocket,
                   target: FaBullseye,
                   lightning: FaBolt,
@@ -98,13 +98,13 @@ export default function WhyChooseMe() {
                 fontStyle: "italic",
               }}
             >
-              "He actually reads documentation before asking questions. It's weird." - A confused colleague
+              &quot;He actually reads documentation before asking questions. It&apos;s weird.&quot; - A confused colleague
               <br />
               <br />
-              "His code comments are funnier than most standup comedy." - Anonymous code reviewer
+              &quot;His code comments are funnier than most standup comedy.&quot; - Anonymous code reviewer
               <br />
               <br />
-              "I thought 'production-ready' was a myth until I saw his work." - Skeptical project manager
+              &quot;I thought &apos;production-ready&apos; was a myth until I saw his work.&quot; - Skeptical project manager
             </p>
           </div>
         </div>
