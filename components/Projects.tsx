@@ -1,76 +1,141 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ExternalLink, Terminal } from "lucide-react";
 
 export default function Projects() {
+  const container = useRef<HTMLElement>(null);
+  // Type-casting for safety with your data.ts
+  const projectList = projects as any[];
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      // 1. Set initial state manually before creating the trigger 
+      // This prevents the "stuck at 0" issue if hydration lags
+      gsap.set(".project-item", { opacity: 0, y: 60 });
+
+      // 2. Create the animation
+      gsap.to(".project-item", {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: container.current,
+          start: "top 80%", // Trigger slightly earlier
+          toggleActions: "play none none none",
+          once: true, // Crucial: ensures it doesn't reset and get stuck
+        },
+      });
+    }, container);
+
+    // 3. THE MAGIC FIX: Recalculate markers after a short delay 
+    // to account for Lenis and layout settling
+    const refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 500);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(refreshTimer);
+    };
+  }, []);
+
   return (
-    <section id="projects" className="py-24 md:py-32 bg-bone border-t border-stone-200">
+    <section ref={container} id="projects" className="py-24 md:py-32 bg-bone relative">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8"
-        >
+        <div className="mb-20 border-b border-stone-200 pb-12 flex justify-between items-end">
           <div>
-            <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-serif leading-none tracking-tight text-stone-950">
-              Selected Works<span className="text-swiss-red">.</span>
-            </h2>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-swiss-red font-bold mb-4 block">Selected_Works</span>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-900">Applied Logic</h2>
           </div>
-          <p className="text-stone-500 font-sans uppercase tracking-widest text-sm max-w-xs">
-            Production-grade systems engineered for scale and reliability.
-          </p>
-        </motion.div>
+          <span className="font-mono text-[10px] text-stone-400 uppercase hidden md:block">
+            Index // 001—00{projectList.length}
+          </span>
+        </div>
 
-        <div className="grid grid-cols-1 gap-y-16">
-          {projects.map((project, index) => (
-            <motion.div
+        <div className="grid grid-cols-1 gap-1">
+          {projectList.map((project, index) => (
+            <div
               key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start border-t border-stone-300 pt-8"
+              className="project-item group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-stone-100 items-start transition-all hover:bg-stone-50/50"
             >
-              {/* Index & Category (2 cols) */}
-              <div className="md:col-span-2 flex justify-between md:flex-col gap-4">
-                <span className="text-stone-400 font-serif text-xl italic">
-                  {(index + 1).toString().padStart(2, "0")}
-                </span>
-                <span className="text-xs font-sans uppercase tracking-widest text-stone-950 font-semibold">
-                  {project.category}
-                </span>
-              </div>
+              {/* Project Info */}
+              <div className="md:col-span-8 space-y-6">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs text-stone-300">0{index + 1}</span>
+                  <h3 className="text-3xl md:text-4xl font-serif font-medium text-stone-900 group-hover:text-swiss-red transition-colors">
+                    {project.title}
+                  </h3>
+                </div>
 
-              {/* Title & Description (6 cols) */}
-              <div className="md:col-span-6 flex flex-col gap-6">
-                <h3 className="text-3xl md:text-5xl font-serif text-stone-900 group-hover:text-swiss-red transition-colors duration-500">
-                  {project.title}
-                </h3>
-                <p className="text-stone-600 font-light leading-relaxed text-lg max-w-2xl">
-                  {project.description}
-                </p>
-                <div className="mt-4">
-                  <span className="inline-block border border-stone-900 text-stone-900 px-4 py-2 text-xs uppercase tracking-widest">
-                    Impact: {project.impact}
-                  </span>
+                <div className="relative min-h-[80px]">
+                  {/* Standard Description */}
+                  <p className="text-lg text-stone-600 font-light leading-relaxed max-w-2xl transition-all duration-500 group-hover:opacity-0 group-hover:translate-y-[-10px]">
+                    {project.description}
+                  </p>
+
+                  {/* Technical Specs Overlay */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-10 group-hover:translate-y-0 flex flex-col justify-center pointer-events-none">
+                    <div className="flex flex-wrap gap-8">
+                      <div className="space-y-1">
+                        <span className="block font-mono text-[10px] uppercase text-swiss-red font-bold">Impact</span>
+                        <span className="block font-mono text-sm text-stone-900">{project.impact}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block font-mono text-[10px] uppercase text-swiss-red font-bold">Category</span>
+                        <span className="block font-mono text-sm text-stone-900">{project.category}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block font-mono text-[10px] uppercase text-swiss-red font-bold">Status</span>
+                        <span className="block font-mono text-sm text-stone-900">Production_Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {project.tech.map((tag: string) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-1 bg-white border border-stone-200 text-stone-500 font-mono text-[10px] uppercase tracking-wider"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Tech Stack (4 cols) */}
-              <div className="md:col-span-4 flex flex-wrap gap-2 pt-2">
-                {project.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="text-xs uppercase tracking-wider text-stone-500 bg-stone-100 px-3 py-1.5"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              {/* Links */}
+              <div className="md:col-span-4 flex md:justify-end gap-6 pt-4 md:pt-0">
+                <a
+                  href={project.github ?? "#"}
+                  target="_blank"
+                  className="flex flex-col items-center gap-2 group/link"
+                >
+                  <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-stone-950 group-hover/link:text-bone transition-all">
+                    <Terminal className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Source</span>
+                </a>
+                <a
+                  href={project.link ?? "#"}
+                  target="_blank"
+                  className="flex flex-col items-center gap-2 group/link"
+                >
+                  <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-swiss-red group-hover/link:text-bone transition-all">
+                    <ExternalLink className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Deploy</span>
+                </a>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

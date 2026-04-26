@@ -17,10 +17,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
+    { name: "About", href: "#about", num: "01" },
+    { name: "Credentials", href: "#credentials", num: "02" },
+    { name: "Projects", href: "#projects", num: "03" },
+    { name: "History", href: "#experience", num: "04" },
   ];
 
   return (
@@ -33,26 +33,32 @@ export default function Navbar() {
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
-        <a href="#home" className="text-xl font-serif font-bold text-stone-950 tracking-tight">
-          Suhaib<span className="text-swiss-red">.</span>
+        <a href="#home" className="text-xl font-serif font-bold text-stone-950 tracking-tight flex items-center gap-2">
+          <div className="w-2 h-2 bg-swiss-red"></div>
+          SUHAIB<span className="text-stone-300">LABS</span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex gap-8 items-center">
+        <div className="hidden md:flex gap-10 items-center">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm uppercase tracking-widest font-medium text-stone-500 hover:text-stone-950 transition-colors"
+              className="group flex flex-col items-start"
             >
-              {link.name}
+              <span className="font-mono text-[9px] text-swiss-red opacity-0 group-hover:opacity-100 transition-opacity translate-y-1">
+                {link.num}
+              </span>
+              <span className="text-xs uppercase tracking-widest font-medium text-stone-500 hover:text-stone-950 transition-colors">
+                {link.name}
+              </span>
             </a>
           ))}
           <a
             href="#contact"
-            className="text-sm uppercase tracking-widest font-medium text-bone bg-stone-950 px-6 py-2 hover:bg-swiss-red transition-colors"
+            className="text-xs uppercase tracking-widest font-medium text-bone bg-stone-950 px-6 py-2 hover:bg-swiss-red transition-colors"
           >
-            Contact
+            Terminal_Init
           </a>
         </div>
 
@@ -89,7 +95,7 @@ export default function Navbar() {
               className="mt-4 text-sm uppercase tracking-widest font-medium text-bone bg-stone-950 px-8 py-3"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Contact
+              Terminal_Init
             </a>
           </motion.div>
         )}

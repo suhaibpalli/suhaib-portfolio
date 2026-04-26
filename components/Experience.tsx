@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { experience, education } from "@/lib/data";
+import { experience } from "@/lib/data";
 
 export default function Experience() {
   return (
@@ -9,8 +9,8 @@ export default function Experience() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start">
         {/* Section Title (3 cols) */}
         <div className="md:col-span-3">
-          <h2 className="text-sm font-sans uppercase tracking-[0.2em] text-stone-500 font-semibold sticky top-32">
-            Experience // 03
+          <h2 className="text-sm font-mono uppercase tracking-[0.2em] text-stone-500 font-semibold sticky top-32">
+            History // 04
           </h2>
         </div>
 
@@ -28,13 +28,13 @@ export default function Experience() {
               >
                 {/* Meta Info (4 cols) */}
                 <div className="md:col-span-4 flex flex-col gap-2">
-                  <span className="text-stone-500 font-sans uppercase tracking-widest text-xs">
+                  <span className="text-stone-500 font-mono uppercase tracking-widest text-xs">
                     {exp.period}
                   </span>
                   <h3 className="text-2xl font-serif text-bone mt-2">
                     {exp.company}
                   </h3>
-                  <span className="text-swiss-red font-sans text-sm">
+                  <span className="text-swiss-red font-sans text-sm uppercase tracking-wider">
                     {exp.location}
                   </span>
                 </div>
@@ -55,37 +55,6 @@ export default function Experience() {
                 </div>
               </motion.div>
             ))}
-
-            {/* Education Block */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-stone-800"
-            >
-              <div className="md:col-span-4 flex flex-col gap-2">
-                <span className="text-stone-500 font-sans uppercase tracking-widest text-xs">
-                  {education.period}
-                </span>
-                <h3 className="text-2xl font-serif text-bone mt-2">
-                  Education
-                </h3>
-              </div>
-              <div className="md:col-span-8 flex flex-col gap-4">
-                <h4 className="text-xl md:text-3xl font-serif text-stone-300">
-                  {education.degree}
-                </h4>
-                <p className="text-stone-400 font-light text-lg">
-                  {education.institution}
-                </p>
-                <div className="mt-2">
-                  <span className="inline-block border border-stone-700 text-stone-400 px-4 py-2 text-xs uppercase tracking-widest">
-                    GPA: {education.gpa}
-                  </span>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
       </div>

@@ -1,41 +1,27 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
+import SystemCredentials from "@/components/SystemCredentials";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import BackgroundGrid from "@/components/BackgroundGrid";
 
 export default function Home() {
   return (
-    <div className="bg-bone min-h-screen text-charcoal font-sans selection:bg-charcoal selection:text-bone">
-      {/* Navigation */}
+    <main className="relative min-h-screen">
+      {/* Global Blueprint Scaffolding */}
+      <BackgroundGrid />
+      
       <Navbar />
-
-      {/* Main Content */}
-      <main className="mx-auto w-full">
-        {/* Hero Section */}
-        <Hero />
-
-        {/* About Section */}
-        <About />
-
-        {/* Skills Section */}
-        <Skills />
-
-        {/* Projects Section */}
-        <Projects />
-
-        {/* Work Experience Section */}
-        <Experience />
-
-        {/* Contact Section */}
-        <Contact />
-      </main>
-
-      {/* Footer */}
+      <Hero />
+      <About />
+      <SystemCredentials />
+      <Projects />
+      <Experience />
+      <Contact />
       <Footer />
-    </div>
+    </main>
   );
 }

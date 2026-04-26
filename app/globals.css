@@ -6,13 +6,15 @@
 @theme {
   /* Fonts */
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-serif), "IBM Plex Serif", Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Custom Colors for Swiss Style */
   --color-swiss-red: #E2231A;
   --color-bone: #F5F5F0;
   --color-charcoal: #111111;
   --color-stone-950: #0a0a0a;
+  --color-blueprint: rgba(17, 17, 17, 0.05);
 
   /* Keyframes that may be used later */
   --animate-float: float 8s ease-in-out infinite;
@@ -71,5 +73,13 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #a8a29e; /* stone-400 */
+  }
+
+  /* Utility for the CAD grid */
+  .blueprint-bg {
+    background-image: 
+      linear-gradient(var(--color-blueprint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-blueprint) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 }
