@@ -11,10 +11,10 @@ export default function Footer() {
         <div className="flex flex-col gap-2 items-center md:items-start">
            <div className="flex items-center gap-2">
               <div className="w-1.5 h-1.5 bg-swiss-red"></div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">System_Architect_Blueprint</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">Muhammed Suhaib</span>
            </div>
            <p className="text-stone-500 font-mono text-[9px] uppercase tracking-widest opacity-60">
-             © {currentYear} {personalInfo.name} // ALL_DATA_INTEGRITY_VERIFIED
+             © {currentYear} // Built in Chennai, IN
            </p>
         </div>
         
@@ -23,11 +23,11 @@ export default function Footer() {
              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
              className="text-stone-500 font-mono text-[10px] uppercase tracking-widest hover:text-bone transition-colors"
            >
-             [BACK_TO_TOP]
+             Back to top
            </button>
            <div className="w-px h-8 bg-stone-800"></div>
-           <span className="font-mono text-[10px] text-stone-700 uppercase tracking-widest">
-             V2.0.42_PROD
+           <span className="font-mono text-[10px] text-stone-700 uppercase tracking-widest font-bold">
+             v3.1.0
            </span>
         </div>
       </div>

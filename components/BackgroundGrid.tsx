@@ -7,6 +7,12 @@ export default function BackgroundGrid() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      gsap.set(gridRef.current, { opacity: 1 });
+      return;
+    }
+
     // Subtle entrance for the grid lines
     gsap.fromTo(
       gridRef.current,

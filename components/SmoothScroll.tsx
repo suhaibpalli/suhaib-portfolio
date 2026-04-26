@@ -11,7 +11,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.registerPlugin(ScrollTrigger);
     
     // Explicit update on ticker is good
-    const update = (time: number) => {
+    const update = () => {
       ScrollTrigger.update();
     };
 

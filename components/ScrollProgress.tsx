@@ -26,8 +26,7 @@ export default function ScrollProgress() {
         left: 0,
         height: "3px",
         width: `${progress}%`,
-        background:
-          "linear-gradient(90deg, var(--color-primary), var(--color-accent))",
+        background: "var(--color-swiss-red)",
         zIndex: 9999,
         transition: "width 0.1s ease",
       }}

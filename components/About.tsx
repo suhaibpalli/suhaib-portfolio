@@ -10,6 +10,9 @@ export default function About() {
   const statsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -49,23 +52,23 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={container} id="about" className="py-24 md:py-32 bg-stone-950 text-bone">
+    <section ref={container} id="about" className="py-24 md:py-32 bg-bone text-charcoal">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start">
-        {/* Section Title (3 cols) */}
+        {/* Section Label (3 cols) */}
         <div className="md:col-span-3">
-          <h2 className="text-sm font-sans uppercase tracking-[0.2em] text-stone-500 font-semibold sticky top-32">
-            Manifesto // 01
-          </h2>
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-400 font-bold sticky top-32">
+            01 — Manifesto
+          </span>
         </div>
 
         {/* Main Content (9 cols) */}
         <div className="md:col-span-9 flex flex-col gap-12">
           <div ref={textRef}>
-            <h3 className="text-[clamp(2rem,4vw,3.5rem)] font-serif leading-[1.1] text-bone font-normal mb-8 max-w-4xl">
+            <h2 className="text-[clamp(2.2rem,4.5vw,4rem)] font-serif leading-[1.05] text-stone-900 font-normal mb-10 max-w-4xl tracking-tight">
               I specialize in turning complex algorithmic research into robust, production-ready systems that simply do not fail.
-            </h3>
+            </h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-stone-400 font-light text-lg leading-relaxed max-w-4xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-stone-600 font-light text-lg leading-relaxed max-w-4xl">
               <p>
                 From architecting high-frequency B2B marketplaces to engineering zero-latency telehealth video platforms, my approach is rooted in structural integrity and objective performance.
               </p>
@@ -77,19 +80,19 @@ export default function About() {
 
           <div
             ref={statsRef}
-            className="border-t border-stone-800 pt-8 mt-8 grid grid-cols-2 md:grid-cols-4 gap-8"
+            className="border-t border-stone-200 pt-8 mt-8 grid grid-cols-2 md:grid-cols-4 gap-8"
           >
             <div>
-              <span className="block text-4xl font-serif text-swiss-red mb-2">15+</span>
-              <span className="text-xs uppercase tracking-widest text-stone-500">Projects Shipped</span>
+              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">15+</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">Projects Shipped</span>
             </div>
             <div>
-              <span className="block text-4xl font-serif text-swiss-red mb-2">1M+</span>
-              <span className="text-xs uppercase tracking-widest text-stone-500">Daily Records Processed</span>
+              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">1M+</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">Daily Records Processed</span>
             </div>
             <div>
-              <span className="block text-4xl font-serif text-swiss-red mb-2">99%</span>
-              <span className="text-xs uppercase tracking-widest text-stone-500">System Uptime</span>
+              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">99.9%</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">System Uptime</span>
             </div>
           </div>
         </div>

@@ -6,8 +6,8 @@
 @theme {
   /* Fonts */
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-serif), "IBM Plex Serif", Georgia, serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--font-ibm-plex-serif), "IBM Plex Serif", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Custom Colors for Swiss Style */
   --color-swiss-red: #E2231A;
@@ -15,21 +15,6 @@
   --color-charcoal: #111111;
   --color-stone-950: #0a0a0a;
   --color-blueprint: rgba(17, 17, 17, 0.05);
-
-  /* Keyframes that may be used later */
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-marquee: marquee 20s linear infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-15px) rotate(5deg); }
-    66% { transform: translateY(-10px) rotate(-3deg); }
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-100%); }
-  }
 }
 
 @layer base {

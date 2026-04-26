@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Terminal, Activity, Globe, GraduationCap, Award, ChevronRight } from "lucide-react";
+import { certifications, education } from "@/lib/data";
 
 export default function SystemCredentials() {
   const container = useRef<HTMLElement>(null);
@@ -11,12 +12,16 @@ export default function SystemCredentials() {
   const [rtcStatus, setRtcStatus] = useState("Connected");
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    
     // Mock ping fluctuation
     const interval = setInterval(() => {
       setPing(Math.floor(Math.random() * 8) + 12);
     }, 2000);
+
+    if (prefersReducedMotion) return () => clearInterval(interval);
+
+    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       // Set initial state
@@ -48,14 +53,14 @@ export default function SystemCredentials() {
   }, []);
 
   return (
-    <section ref={container} id="credentials" className="py-24 md:py-32 bg-stone-50 border-y border-stone-200 overflow-hidden">
+    <section ref={container} id="credentials" className="py-24 md:py-32 bg-bone border-y border-stone-200 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 border-b border-stone-200 pb-12">
            <div>
-             <span className="font-mono text-[10px] uppercase tracking-widest text-swiss-red font-bold mb-4 block">Evidence_Of_Expertise</span>
-             <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-900 tracking-tight">System Credentials</h2>
+             <span className="font-mono text-[10px] uppercase tracking-widest text-swiss-red font-bold mb-4 block">02 — Credentials</span>
+             <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-900 tracking-tight">System Architecture</h2>
            </div>
-           <div className="flex items-center gap-4 text-stone-400 font-mono text-xs">
+           <div className="flex items-center gap-4 text-stone-400 font-mono text-[10px] font-bold">
              <div className="flex items-center gap-2">
                <Globe className="w-3 h-3" />
                <span>LOC: CHENNAI_IN</span>
@@ -85,19 +90,19 @@ export default function SystemCredentials() {
               </div>
               <div className="grid grid-cols-2 gap-4 pl-6 border-l border-stone-700">
                 <div className="space-y-1">
-                  <span className="text-stone-500 text-xs tracking-wider uppercase font-bold">[ENGINE]</span>
+                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[ENGINE]</span>
                   <span className="block text-bone">FastAPI / Django</span>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-stone-500 text-xs tracking-wider uppercase font-bold">[MESSAGING]</span>
+                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[MESSAGING]</span>
                   <span className="block text-bone">Apache Kafka / Redis</span>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-stone-500 text-xs tracking-wider uppercase font-bold">[CLOUD]</span>
+                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[CLOUD]</span>
                   <span className="block text-bone">GCP / Kubernetes</span>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-stone-500 text-xs tracking-wider uppercase font-bold">[DB]</span>
+                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[DB]</span>
                   <span className="block text-bone">PostgreSQL / MongoDB</span>
                 </div>
               </div>
@@ -117,14 +122,14 @@ export default function SystemCredentials() {
               </div>
               <div className="space-y-4">
                 <div className="p-4 bg-stone-50 border border-stone-100 rounded-sm">
-                   <span className="block font-mono text-[10px] text-stone-400 uppercase mb-1">SuhaibLabs Server</span>
+                   <span className="block font-mono text-[9px] text-stone-400 uppercase font-bold mb-1">SuhaibLabs Server</span>
                    <div className="flex items-center justify-between font-mono text-xl text-stone-900 font-bold">
                      <span>{ping}ms</span>
                      <span className="text-[10px] text-green-500">Stable</span>
                    </div>
                 </div>
                 <div className="p-4 bg-stone-50 border border-stone-100 rounded-sm">
-                   <span className="block font-mono text-[10px] text-stone-400 uppercase mb-1">LiveKit RTC Node</span>
+                   <span className="block font-mono text-[9px] text-stone-400 uppercase font-bold mb-1">LiveKit RTC Node</span>
                    <div className="flex items-center justify-between font-mono text-xl text-stone-900 font-bold">
                      <span className="text-blue-500">{rtcStatus}</span>
                       <div className="flex gap-1 h-4 items-end">
@@ -136,8 +141,8 @@ export default function SystemCredentials() {
                 </div>
               </div>
             </div>
-            <p className="text-xs text-stone-400 leading-relaxed font-light mt-6">
-               Active monitoring of self-hosted infrastructure including MinIO, Redis, and private mail servers.
+            <p className="text-[11px] font-mono uppercase tracking-widest text-stone-400 leading-relaxed font-bold mt-6">
+               [Monitoring: MinIO // Redis // SMTP]
             </p>
           </div>
 
@@ -150,14 +155,14 @@ export default function SystemCredentials() {
             <div className="space-y-8">
               <div className="relative pl-6 border-l border-stone-100">
                 <div className="absolute top-0 left-[-4px] w-2 h-2 rounded-full bg-swiss-red"></div>
-                <span className="block font-mono text-[10px] uppercase text-stone-400 mb-1">2021 — 2025</span>
-                <h4 className="font-serif text-lg font-bold">B.E in Computer Science</h4>
-                <p className="text-sm text-stone-500 font-light">Focus on AI, Distributed Systems, and High-Performance Computing.</p>
+                <span className="block font-mono text-[10px] uppercase text-stone-400 font-bold mb-1">{education.period}</span>
+                <h4 className="font-serif text-lg font-bold">{education.degree}</h4>
+                <p className="text-sm text-stone-500 font-light">{education.institution}</p>
               </div>
               <div className="relative pl-6 border-l border-stone-100">
                 <div className="absolute top-0 left-[-4px] w-2 h-2 rounded-full bg-stone-200"></div>
-                <span className="block font-mono text-[10px] uppercase text-stone-400 mb-1">Honors</span>
-                <h4 className="font-serif text-lg font-bold">Systems Architecture Distinction</h4>
+                <span className="block font-mono text-[10px] uppercase text-stone-400 font-bold mb-1">Performance_Metric</span>
+                <h4 className="font-serif text-lg font-bold">GPA: {education.gpa}</h4>
                 <p className="text-sm text-stone-500 font-light">Academic excellence in Core Computer Science fundamentals.</p>
               </div>
             </div>
@@ -167,12 +172,15 @@ export default function SystemCredentials() {
           <div className="bento-cell md:col-span-6 bg-white border border-stone-200 p-8">
             <div className="flex items-center gap-3 mb-8">
               <Award className="w-6 h-6 text-stone-950" />
-              <h3 className="font-serif text-2xl font-bold">Certified Specializations</h3>
+              <h3 className="font-serif text-2xl font-bold">Verified Specializations</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {["Generative AI", "MLOps Engineering", "Advanced Cloud Arch", "Deep Learning"].map((cert) => (
-                <div key={cert} className="group flex items-center justify-between p-4 bg-stone-50 border border-stone-100 transition-colors hover:border-swiss-red/20">
-                  <span className="text-sm font-sans font-medium text-stone-700">{cert}</span>
+              {certifications.slice(0, 4).map((cert) => (
+                <div key={cert.title} className="group flex items-center justify-between p-4 bg-stone-50 border border-stone-100 transition-colors hover:border-swiss-red/20">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[11px] font-mono font-bold text-stone-900 uppercase">{cert.title.length > 25 ? cert.title.substring(0, 22) + '...' : cert.title}</span>
+                    <span className="text-[9px] font-mono text-stone-400 uppercase font-bold">{cert.issuer} // {cert.year}</span>
+                  </div>
                   <ChevronRight className="w-4 h-4 text-stone-300 group-hover:text-swiss-red transition-colors" />
                 </div>
               ))}

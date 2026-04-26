@@ -11,13 +11,13 @@ const inter = Inter({
 const ibmPlexSerif = IBM_Plex_Serif({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-ibm-plex-serif",
   display: "swap",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -92,6 +92,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${ibmPlexSerif.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-bone text-charcoal selection:bg-charcoal selection:text-bone" suppressHydrationWarning>
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] bg-swiss-red text-bone px-4 py-2 font-mono text-xs uppercase tracking-widest">
+          Skip to content
+        </a>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

@@ -10,7 +10,7 @@ import BackgroundGrid from "@/components/BackgroundGrid";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
+    <main id="content" className="relative min-h-screen">
       {/* Global Blueprint Scaffolding */}
       <BackgroundGrid />
       
