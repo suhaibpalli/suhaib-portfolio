@@ -1,135 +1,63 @@
 "use client";
 
-import { useState } from "react";
-import { FaRobot, FaCode, FaHeart, FaCogs, FaTools, FaCheckCircle, FaUser, FaSmile } from "react-icons/fa";
-import { BsPlusCircle } from "react-icons/bs";
+import { motion } from "framer-motion";
+import { bio } from "@/lib/data";
 
 export default function About() {
-    const [showMLDetails, setShowMLDetails] = useState(false);
-    const [showFSDetails, setShowFSDetails] = useState(false);
+  return (
+    <section id="about" className="py-24 md:py-32 bg-stone-950 text-bone">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start">
+        {/* Section Title (3 cols) */}
+        <div className="md:col-span-3">
+          <h2 className="text-sm font-sans uppercase tracking-[0.2em] text-stone-500 font-semibold sticky top-32">
+            Manifesto // 01
+          </h2>
+        </div>
 
-    return (
-        <section id="about" style={{ padding: "4rem 0" }}>
-            <div className="container-custom">
-                <h2 className="section-title">
-                    <FaUser style={{ marginRight: "0.75rem", display: "inline" }} />
-                    Who Am I?
-                </h2>
-
-                <div className="grid-2-cols">
-                    {/* AI/ML Card */}
-                    <div className="card-dark" style={{ padding: "1.5rem" }}>
-                        <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                            <FaRobot style={{ color: "var(--color-accent)" }} />
-                            AI/ML Engineer
-                            <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
-                                (The fun stuff!)
-                            </small>
-                        </h5>
-
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
-                            I design, prototype, and deploy ML models that actually work in
-                            production (shocking, I know!). My specialty is turning research
-                            papers into real systems that don&apos;t crash at 3 AM.
-                        </p>
-
-                        <button
-                            className="btn-outline-custom"
-                            style={{ fontSize: "0.875rem", marginBottom: "1rem" }}
-                            onClick={() => setShowMLDetails(!showMLDetails)}
-                        >
-                            <BsPlusCircle />
-                            {showMLDetails ? "Hide" : "The Technical"} Details
-                        </button>
-
-                        {showMLDetails && (
-                            <div style={{ marginTop: "1rem" }}>
-                                <h6 className="accent" style={{ marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                    <FaCogs /> What I Actually Do:
-                                </h6>
-                                <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Modeling:</strong> XGBoost, TensorFlow, PyTorch</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>MLOps:</strong> Docker, CI/CD, model versioning</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Real-time:</strong> Kafka, Apache Beam</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Full-Stack Card */}
-                    <div className="card-dark" style={{ padding: "1.5rem" }}>
-                        <h5 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                            <FaCode style={{ color: "var(--color-accent)" }} />
-                            Full-Stack Developer
-                            <small style={{ display: "block", marginTop: "0.25rem", color: "var(--color-text-muted)", fontSize: "0.875rem", fontWeight: "normal" }}>
-                                (The practical stuff!)
-                            </small>
-                        </h5>
-
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
-                            I build web apps that don&apos;t just look pretty but actually do useful
-                            things. From APIs that respond faster than my reflexes to UIs that
-                            even my grandmother could use!
-                        </p>
-
-                        <button
-                            className="btn-outline-custom"
-                            style={{ fontSize: "0.875rem", marginBottom: "1rem" }}
-                            onClick={() => setShowFSDetails(!showFSDetails)}
-                        >
-                            <BsPlusCircle />
-                            {showFSDetails ? "Hide" : "The Technical"} Details
-                        </button>
-
-                        {showFSDetails && (
-                            <div style={{ marginTop: "1rem" }}>
-                                <h6 className="accent" style={{ marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                    <FaTools /> My Arsenal:
-                                </h6>
-                                <ul className="space-y-2" style={{ listStyle: "none", padding: 0 }}>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Backend:</strong> Django, FastAPI, PostgreSQL</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>Frontend:</strong> React, Bootstrap, JavaScript</span>
-                                    </li>
-                                    <li style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                                        <FaCheckCircle style={{ color: "#22c55e", marginTop: "0.25rem", flexShrink: 0 }} />
-                                        <span><strong>DevOps:</strong> Docker, GCP, CI/CD</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Personal Touch */}
-                <div style={{ marginTop: "2rem" }}>
-                    <div className="fun-fact">
-                        <h6 style={{ marginBottom: "0.75rem", fontWeight: "bold", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-                            <FaHeart style={{ color: "#ef4444" }} />
-                            When I&apos;m Not Coding...
-                        </h6>
-                        <p style={{ color: "var(--color-text-secondary)", marginBottom: 0 }}>
-                            You&apos;ll find me exploring the latest AI research papers (nerd alert! <FaSmile style={{ fontSize: "1rem", display: "inline", marginLeft: "0.25rem" }} />), contributing to open-source
-                            projects, mentoring fellow developers, or trying to explain to my
-                            family why &ldquo;turning it off and on again&rdquo; really does solve 90% of
-                            tech problems. I&apos;m also available for freelance projects and consulting&nbsp;&mdash;&nbsp;because sharing knowledge is almost as fun as acquiring it!
-                        </p>
-                    </div>
-                </div>
+        {/* Main Content (9 cols) */}
+        <div className="md:col-span-9 flex flex-col gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h3 className="text-[clamp(2rem,4vw,3.5rem)] font-serif leading-[1.1] text-bone font-normal mb-8 max-w-4xl">
+              I specialize in turning complex algorithmic research into robust, production-ready systems that simply do not fail.
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-stone-400 font-light text-lg leading-relaxed max-w-4xl">
+              <p>
+                From architecting high-frequency B2B marketplaces to engineering zero-latency telehealth video platforms, my approach is rooted in structural integrity and objective performance.
+              </p>
+              <p>
+                As a Full-Stack AI Engineer, I eliminate the gap between data science and software engineering. I build the entire pipeline: from data ingestion and model training to deployment and the final user interface.
+              </p>
             </div>
-        </section>
-    );
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="border-t border-stone-800 pt-8 mt-8 grid grid-cols-2 md:grid-cols-4 gap-8"
+          >
+            <div>
+              <span className="block text-4xl font-serif text-swiss-red mb-2">15+</span>
+              <span className="text-xs uppercase tracking-widest text-stone-500">Projects Shipped</span>
+            </div>
+            <div>
+              <span className="block text-4xl font-serif text-swiss-red mb-2">1M+</span>
+              <span className="text-xs uppercase tracking-widest text-stone-500">Daily Records Processed</span>
+            </div>
+            <div>
+              <span className="block text-4xl font-serif text-swiss-red mb-2">99%</span>
+              <span className="text-xs uppercase tracking-widest text-stone-500">System Uptime</span>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -75,11 +81,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" style={{ scrollBehavior: "smooth" }}>
-      <body
-        className={spaceGrotesk.className}
-        style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
-      >
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`} style={{ scrollBehavior: "smooth" }}>
+      <body className="font-sans antialiased bg-stone-50 text-stone-900 selection:bg-stone-900 selection:text-white">
         {children}
       </body>
     </html>

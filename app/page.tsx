@@ -1,50 +1,25 @@
-import FloatingShapes from "@/components/FloatingShapes";
-import ScrollProgress from "@/components/ScrollProgress";
-import LoadingScreen from "@/components/LoadingScreen";
-import ConsoleEasterEgg from "@/components/ConsoleEasterEgg";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import MarqueeSection from "@/components/MarqueeSection";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import Education from "@/components/Education";
-import WhyChooseMe from "@/components/WhyChooseMe";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
-      {/* Console Easter Egg - NEW! */}
-      <ConsoleEasterEgg />
-
-      {/* Loading Animation */}
-      <LoadingScreen />
-
-      {/* Scroll Progress Bar */}
-      <ScrollProgress />
-
-      {/* Fixed Background Shapes */}
-      <FloatingShapes />
-
+    <div className="bg-bone min-h-screen text-charcoal font-sans selection:bg-charcoal selection:text-bone">
       {/* Navigation */}
       <Navbar />
 
-      {/* Hero Section */}
-      <Hero />
-
       {/* Main Content */}
-      <main className="container-custom">
-        {/* Marquee Section */}
-        <MarqueeSection />
+      <main className="mx-auto w-full">
+        {/* Hero Section */}
+        <Hero />
 
         {/* About Section */}
         <About />
-
-        {/* Work Experience Section */}
-        {/* <Experience /> */}
 
         {/* Skills Section */}
         <Skills />
@@ -52,11 +27,8 @@ export default function Home() {
         {/* Projects Section */}
         <Projects />
 
-        {/* Education Section */}
-        <Education />
-
-        {/* Why Choose Me Section */}
-        <WhyChooseMe />
+        {/* Work Experience Section */}
+        <Experience />
 
         {/* Contact Section */}
         <Contact />
@@ -64,6 +36,6 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-    </>
+    </div>
   );
 }
