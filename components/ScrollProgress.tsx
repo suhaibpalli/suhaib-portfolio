@@ -1,35 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      setProgress(scrollPercent);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  
+  // Apply a spring to make the bar movement feel more premium and smooth
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        height: "3px",
-        width: `${progress}%`,
-        background: "var(--color-swiss-red)",
-        zIndex: 9999,
-        transition: "width 0.1s ease",
-      }}
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-1 bg-swiss-red origin-left z-[9999]"
+      style={{ scaleX }}
     />
   );
 }

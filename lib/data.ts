@@ -1,14 +1,15 @@
+// lib/data.ts
 
 export const personalInfo = {
   name: "Muhammed Suhaib",
-  title: "AI/ML Engineer & Full-Stack Architect | Production Infrastructure Specialist",
-  tagline: "Architecting scalable ML systems and high-throughput data pipelines for enterprise production environments.",
-  location: "Chennai, Tamil Nadu",
-  phone: "+91 9150448003",
+  title: "Full-Stack AI/ML Engineer & Systems Architect",
+  tagline: "Building production ML infrastructure, real-time pipelines, and scalable SaaS systems end-to-end.",
+  location: "Chennai, Tamil Nadu, IN",
+  phone: "+91 91504 48003",
   email: "suhaib.palli@gmail.com",
   github: "https://github.com/suhaibpalli",
   linkedin: "https://linkedin.com/in/muhammed-suhaib-07682b150",
-  portfolio: "https://suhaibport.netlify.app",
+  portfolio: "https://suhaiblabs.info",
 };
 
 export const bio = {
@@ -17,216 +18,173 @@ export const bio = {
   long: "I architect end-to-end machine learning infrastructure and full-stack systems designed for stability and scale. My expertise lies in transforming complex research and data requirements into robust, production-ready microservices. From B2B marketplace synchronization to HIPAA-compliant telehealth platforms, I focus on engineering precision, system reliability, and measurable operational impact.",
 };
 
-export const skills = {
-  languages: [
-    { name: "Python", label: "Python", icon: "PY" },
-    { name: "JavaScript", label: "JavaScript", icon: "JS" },
-    { name: "TypeScript", label: "TypeScript", icon: "TS" },
-    { name: "C++", label: "C++", icon: "C+" },
-    { name: "Java", label: "Java", icon: "JV" },
-    { name: "SQL", label: "SQL", icon: "SQL" },
-  ],
-
-  webFrameworks: [
-    { name: "FastAPI", label: "FastAPI", icon: "FA" },
-    { name: "Django", label: "Django", icon: "DJ" },
-    { name: "Next.js", label: "Next.js", icon: "NX" },
-    { name: "React", label: "React", icon: "RE" },
-    { name: "REST APIs", label: "REST APIs", icon: "API" },
-    { name: "WebSockets", label: "WebSockets", icon: "WS" },
-    { name: "LiveKit", label: "LiveKit", icon: "LK" },
-  ],
-
-  mlFrameworks: [
-    { name: "TensorFlow", label: "TensorFlow", icon: "TF" },
-    { name: "PyTorch", label: "PyTorch", icon: "PT" },
-    { name: "scikit-learn", label: "scikit-learn", icon: "SL" },
-    { name: "XGBoost", label: "XGBoost", icon: "XG" },
-    { name: "LangChain", label: "LangChain", icon: "LC" },
-    { name: "LLM APIs", label: "LLM APIs", icon: "AI" },
-  ],
-
-  dataEngineering: [
-    { name: "Kafka", label: "Apache Kafka", icon: "KF" },
-    { name: "Apache Beam", label: "Apache Beam", icon: "BM" },
-    { name: "Google Dataflow", label: "Google Dataflow", icon: "DF" },
-    { name: "BigQuery", label: "Google BigQuery", icon: "BQ" },
-    { name: "Protobuf", label: "Protocol Buffers", icon: "PB" },
-    { name: "Redis Streams", label: "Redis Streams", icon: "RS" },
-  ],
-
-  cloudDevOps: [
-    { name: "GCP", label: "Google Cloud Platform", icon: "GC" },
-    { name: "Docker", label: "Docker", icon: "DK" },
-    { name: "CI/CD", label: "CI/CD Pipelines", icon: "CD" },
-    { name: "Cloud Run", label: "Google Cloud Run", icon: "CR" },
-    { name: "Nginx", label: "Nginx", icon: "NG" },
-    { name: "Linux", label: "Linux Systems", icon: "LX" },
-  ],
-
-  databases: [
-    { name: "PostgreSQL", label: "PostgreSQL", icon: "PG" },
-    { name: "MongoDB", label: "MongoDB", icon: "MG" },
-    { name: "Redis", label: "Redis", icon: "RD" },
-    { name: "Pinecone", label: "Pinecone Vector DB", icon: "PC" },
-  ],
-
-  essentials: [
-    { name: "Git", label: "Git Version Control", icon: "GT" },
-    { name: "Technical Specs", label: "Technical Documentation", icon: "DOC" },
-    { name: "Agile", label: "Agile Methodology", icon: "AG" },
+export const education = {
+  degree: "Bachelor of Engineering (B.E.) — Computer Science & Engineering",
+  institution: "Meenakshi College of Engineering, Chennai",
+  gpa: "8.6 / 10.0",
+  period: "Oct 2021 – May 2025",
+  highlights: [
+    "Ranked in the top 10% of the department across all semesters.",
+    "Relevant coursework: Advanced DSA, Machine Learning, Distributed Systems, Cloud Computing, DBMS.",
+    "Selected as judge for college-level technical symposiums (Oct 2025).",
   ],
 };
 
 export const experience = [
   {
     company: "DELQ Solutions",
-    role: "Full Stack AI Engineer",
+    role: "Full Stack AI Engineer — Systems Architect",
     type: "Full-time",
     location: "Chennai, India",
-    period: "08/2024 – Present",
+    period: "Jan 2025 – Present",
     highlights: [
-      "Architecting and deploying scalable full-stack infrastructures for enterprise AI applications.",
-      "Engineered real-time data ingestion pipelines using Apache Beam and Kafka, processing 1M+ transactions daily.",
-      "Developed high-throughput AI/ML inference microservices integrated with FastAPI and asynchronous streaming.",
-      "Lead architect for the mwpuae.ae B2B marketplace, synchronizing regional supplier networks with global distribution.",
-      "Implemented containerized orchestration using Docker and GCP Cloud Run for environment-agnostic deployment.",
-      "Authored comprehensive technical specifications and architectural blueprints for cross-functional engineering teams.",
+      "Lead architect for mwpuae.ae — a B2B/B2C marketplace connecting Middle Eastern suppliers with global buyers; owned the full technical stack (PostgreSQL, Django/FastAPI, Next.js).",
+      "Built event-driven streaming pipelines (Kafka + Apache Beam) processing 1M+ records/day for real-time analytics and model scoring.",
+      "Integrated LLM-based RAG pipelines into production workflows; improved inference response time via caching and system-level optimizations.",
+      "Implemented CI/CD workflows via GitHub Actions and Cloud Build for containerized deployments on GCP.",
+      "Developed revenue forecasting models using Reversal LSTM (RevLSTM) with structured validation for continuous performance monitoring.",
     ],
-    tech: [
-      "Python",
-      "FastAPI",
-      "Django",
-      "Next.js",
-      "Kafka",
-      "Apache Beam",
-      "BigQuery",
-      "Docker",
-      "GCP",
-      "PostgreSQL",
-      "Redis",
-    ],
+    tech: ["Python", "FastAPI", "Django", "Next.js", "Kafka", "Apache Beam", "BigQuery", "Docker", "GCP", "PostgreSQL", "Redis"],
   },
   {
-    company: "Amromed Solutions Pvt. Ltd.",
-    role: "Python Developer",
-    type: "Full-time",
+    company: "DELQ Solutions",
+    role: "Software Engineering Consultant",
+    type: "Part-time",
     location: "Chennai, India",
-    period: "01/2025 – 12/2025",
+    period: "Aug 2024 – Dec 2024",
     highlights: [
-      "Engineered a lead monetization and CRM ecosystem achieving 50% operational margins through automated lead scoring.",
-      "Developed an LLM-based clinical scribe system, automating 40% of documentation workflows for healthcare providers.",
-      "Architected a HIPAA-compliant telehealth infrastructure utilizing WebRTC and LiveKit for real-time video streaming.",
-      "Designed an AI-powered dynamic form generation engine, reducing administrative setup time by 85%.",
-      "Implemented EDI 837P claims processing architecture, reducing insurance rejection rates by 25%.",
-      "Built predictive models for revenue forecasting and denial management with 92% validated accuracy.",
+      "Engineered Kafka + Apache Beam streaming pipelines processing 500K+ events/day for real-time model scoring and BigQuery ingestion.",
+      "Built and containerized microservices on GCP supporting high-throughput API workloads with JWT auth and secure API gateways.",
+      "Delivered predictive analytics frameworks with automated A/B testing pipelines for continuous model validation.",
     ],
-    tech: [
-      "Python",
-      "FastAPI",
-      "Django",
-      "WebRTC",
-      "LiveKit",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "LLM APIs",
-      "TensorFlow",
-      "scikit-learn",
-    ],
+    tech: ["Python", "Kafka", "Apache Beam", "GCP", "Docker", "BigQuery", "FastAPI", "JWT"],
   },
 ];
 
-// --- FIXED PROJECT ICONS BELOW ---
 export const projects = [
   {
-    title: "Telehealth Infrastructure Platform",
+    title: "Healthcare SaaS & AI Telehealth Platform",
     description:
-      "High-availability telehealth infrastructure utilizing WebRTC and LiveKit to support 200+ daily concurrent clinical sessions with sub-500ms latency and HIPAA-compliant data handling.",
-    tech: ["FastAPI", "WebSockets", "LiveKit", "PostgreSQL", "Redis", "NextJS"],
-    icon: "video",
-    impact: "200+ Daily Sessions",
-    category: "Healthcare",
+      "Full HIPAA-aligned clinical infrastructure: CRM achieving 50% revenue improvement, WebRTC/LiveKit video platform supporting 200+ daily therapy sessions at sub-100ms latency, and an NLP pipeline summarizing 1,000+ weekly session recordings.",
+    tech: ["Python", "Django", "LiveKit", "WebRTC", "Apache Beam", "LangChain", "PostgreSQL", "Redis"],
+    impact: "75% Reduction in Documentation Time",
+    category: "Healthcare SaaS",
+    github: "https://github.com/suhaibpalli",
+    link: null,
   },
   {
-    title: "AI-Powered Schema Generator",
+    title: "B2B/B2C Marketplace — mwpuae.ae",
     description:
-      "Intelligent form generation engine using LLMs to suggest context-aware field schemas, reducing administrative configuration time from 120 minutes to 15 minutes per instance.",
-    tech: ["React", "FastAPI", "OpenAI API", "PostgreSQL"],
-    icon: "form",
-    impact: "85% Setup Efficiency",
-    category: "AI/ML",
+      "Lead architect for a live Middle Eastern supplier marketplace. Full-stack ownership: database schema design, Django/FastAPI backend, Next.js frontend, event-driven Kafka pipelines, and GCP containerized deployment.",
+    tech: ["Django", "FastAPI", "Next.js", "Kafka", "Apache Beam", "PostgreSQL", "Redis", "GCP", "Docker"],
+    impact: "1M+ Records Processed Daily",
+    category: "B2B Commerce",
+    github: "https://github.com/suhaibpalli",
+    link: "https://mwpuae.ae",
   },
   {
-    title: "Autonomous Invoice Management",
+    title: "LLM Clinical Form Generator",
     description:
-      "Automated financial reminder system utilizing Google Gemini for intelligent communication workflows, achieving an 85% response rate through contextually-aware notification logic.",
-    tech: ["FastAPI", "Google Gemini AI", "WebSockets", "Python"],
-    icon: "invoice",
-    impact: "85% Response Rate",
-    category: "FinTech",
+      "Intelligent form schema generator using LLM APIs to produce context-aware clinical forms from natural language input, reducing administrative configuration time from 2 hours to 15 minutes per instance.",
+    tech: ["FastAPI", "LangChain", "OpenAI API", "PostgreSQL", "React"],
+    impact: "87% Setup Time Reduction",
+    category: "AI / Healthcare",
+    github: "https://github.com/suhaibpalli",
+    link: null,
   },
   {
-    title: "High-Throughput Stock Pipeline",
+    title: "EDI 837P Claims Processing Pipeline",
     description:
-      "Real-time market data ingestion pipeline leveraging Kafka and FastAPI for sub-100ms prediction latency and high-frequency data processing during peak volatility.",
-    tech: ["FastAPI", "Kafka", "Docker", "Redis", "TensorFlow"],
-    icon: "stock",
-    impact: "<100ms Latency",
-    category: "Real-time",
+      "Apache Beam pipeline for parsing and validating EDI 837P insurance claims, reducing rejection rates by 40% and eliminating a significant portion of manual rework for clinical billing teams.",
+    tech: ["Python", "Apache Beam", "PostgreSQL", "FastAPI", "Google Dataflow"],
+    impact: "40% Rejection Rate Reduction",
+    category: "FinTech / Healthcare",
+    github: "https://github.com/suhaibpalli",
+    link: null,
   },
   {
-    title: "LMS Contextual AI Agent",
+    title: "Predictive Revenue & Denial Management",
     description:
-      "RAG-powered conversational agent integrated into Learning Management Systems, providing verified, context-aware technical assistance to over 500+ concurrent users.",
-    tech: ["NLP", "FastAPI", "LangChain", "RAG", "React"],
-    icon: "robot",
-    impact: "500+ Active Users",
-    category: "EdTech",
-  },
-  {
-    title: "Predictive Denial Management",
-    description:
-      "End-to-end MLOps pipeline for predicting customer churn and insurance denials with 92% accuracy, integrated into automated retention and recovery workflows.",
-    tech: ["XGBoost", "TensorFlow", "FastAPI", "Docker", "MLOps"],
-    icon: "prediction",
+      "End-to-end MLOps pipeline for predicting insurance denials and revenue churn using Reversal LSTM and XGBoost, integrated into automated retention and recovery workflows.",
+    tech: ["TensorFlow", "XGBoost", "FastAPI", "Docker", "scikit-learn", "MLOps"],
     impact: "92% Prediction Accuracy",
     category: "AI/ML",
+    github: "https://github.com/suhaibpalli",
+    link: null,
   },
   {
-    title: "Transactional Association Engine",
+    title: "Market Basket Association Engine",
     description:
-      "Applied association rule mining via Apriori algorithm on 50,000+ transaction records to identify actionable cross-sell opportunities and optimized inventory placement.",
-    tech: ["Python", "Pandas", "NumPy", "scikit-learn"],
-    icon: "cart",
-    impact: "200+ Association Rules",
+      "Applied Apriori algorithm to 50K+ customer transactions, generating 200+ high-confidence association rules adopted by a marketing team for cross-sell, product bundling, and inventory optimization.",
+    tech: ["Python", "Pandas", "NumPy", "scikit-learn", "Apriori"],
+    impact: "200+ Actionable Association Rules",
     category: "Data Mining",
-  },
-  {
-    title: "Real-time Edge Detection",
-    description:
-      "Low-latency object detection system utilizing YOLOv8 and PyTorch, achieving a consistent 30fps throughput on edge-compatible inference environments.",
-    tech: ["YOLO", "PyTorch", "OpenCV", "FastAPI", "Colab"],
-    icon: "eye",
-    impact: "Consistent 30fps Edge Inference",
-    category: "Computer Vision",
-  },
-  {
-    title: "Distributed Grocery Marketplace",
-    description:
-      "Cloud-native full-stack commerce platform featuring real-time inventory synchronization and automated failover, maintaining 99.9% uptime during high-concurrency periods.",
-    tech: ["MongoDB", "Express JS", "Angular", "Node JS"],
-    icon: "shopping",
-    impact: "99.9% Uptime",
-    category: "Full-Stack",
+    github: "https://github.com/suhaibpalli",
+    link: null,
   },
 ];
 
-export const education = {
-  degree: "Bachelor of Engineering (B.E.) — Computer Science",
-  institution: "Meenakshi College of Engineering, Chennai",
-  gpa: "8.6/10",
-  period: "2021 – 2025",
+export const skills = {
+  languages: [
+    { name: "Python",          icon: "PY" },
+    { name: "TypeScript",      icon: "TS" },
+    { name: "JavaScript",      icon: "JS" },
+    { name: "SQL",             icon: "SQL" },
+    { name: "C++",             icon: "C+" },
+    { name: "Java",            icon: "JV" },
+  ],
+  backend: [
+    { name: "FastAPI",         icon: "FA" },
+    { name: "Django",          icon: "DJ" },
+    { name: "WebSockets",      icon: "WS" },
+    { name: "Microservices",   icon: "MS" },
+    { name: "REST APIs",       icon: "API" },
+    { name: "System Design",   icon: "SD" },
+  ],
+  aiml: [
+    { name: "LangChain",       icon: "LC" },
+    { name: "RAG",             icon: "RAG" },
+    { name: "TensorFlow",      icon: "TF" },
+    { name: "PyTorch",         icon: "PT" },
+    { name: "scikit-learn",    icon: "SL" },
+    { name: "XGBoost",         icon: "XG" },
+    { name: "YOLO",            icon: "YL" },
+    { name: "Hugging Face",    icon: "HF" },
+    { name: "LLM APIs",        icon: "AI" },
+    { name: "A/B Testing",     icon: "AB" },
+  ],
+  dataEngineering: [
+    { name: "Apache Kafka",    icon: "KF" },
+    { name: "Apache Beam",     icon: "BM" },
+    { name: "Google Dataflow", icon: "DF" },
+    { name: "BigQuery",        icon: "BQ" },
+    { name: "Redis Streams",   icon: "RS" },
+    { name: "Protobuf",        icon: "PB" },
+    { name: "NumPy",           icon: "NP" },
+    { name: "Pandas",          icon: "PD" },
+  ],
+  cloudDevOps: [
+    { name: "GCP",             icon: "GC" },
+    { name: "Docker",          icon: "DK" },
+    { name: "Kubernetes",      icon: "K8" },
+    { name: "CI/CD",           icon: "CD" },
+    { name: "Cloud Run",       icon: "CR" },
+    { name: "Nginx",           icon: "NG" },
+    { name: "Linux",           icon: "LX" },
+  ],
+  frontend: [
+    { name: "Next.js",         icon: "NX" },
+    { name: "React",           icon: "RE" },
+    { name: "Tailwind CSS",    icon: "TW" },
+    { name: "LiveKit SDK",     icon: "LK" },
+    { name: "WebRTC",          icon: "RTC" },
+  ],
+  databases: [
+    { name: "PostgreSQL",      icon: "PG" },
+    { name: "MongoDB",         icon: "MG" },
+    { name: "Redis",           icon: "RD" },
+    { name: "Pinecone",        icon: "PC" },
+  ],
 };
 
 export const certifications = [
@@ -234,28 +192,49 @@ export const certifications = [
     title: "Artificial Intelligence and Machine Learning",
     issuer: "IBM",
     year: "2024",
-    icon: "🧠",
-  },
-  {
-    title: "Web Development Certificate",
-    issuer: "AspiraSys",
-    year: "2023",
-    icon: "💻",
   },
   {
     title: "MERN Stack Development",
     issuer: "Nerded",
     year: "2024",
-    icon: "⚛️",
   },
   {
-    title: "The Complete Introduction to C++ Programming",
+    title: "Web Development Certificate",
+    issuer: "AspiraSys",
+    year: "2023",
+  },
+  {
+    title: "Introduction to C++ Programming",
     issuer: "Udemy",
     year: "2023",
-    icon: "⚙️",
   },
 ];
 
-// Purged legacy exports (whyChooseMe, techFacts, awards) to maintain architectural tone.
+export const awards = [
+  {
+    title: "Coding Excellence Award",
+    event: "Inter-College Competition",
+    institution: "Easwari College of Engineering",
+    date: "Oct 2023",
+  },
+  {
+    title: "Competitive Coding Recognition",
+    event: "Technical Symposium",
+    institution: "MSEC Chennai",
+    date: "May 2023",
+  },
+];
 
-
+export const volunteering = [
+  {
+    org: "IEEE Student Branch",
+    role: "Webmaster",
+    period: "Apr 2023 – May 2025",
+    location: "Chennai, Tamil Nadu",
+    highlights: [
+      "Managed official branch website with 99.9% uptime for 500+ active members.",
+      "Orchestrated digital branding for symposiums and workshops; digitized certification and event feedback workflows.",
+      "Optimized site SEO and performance, increasing organic traffic.",
+    ],
+  },
+];

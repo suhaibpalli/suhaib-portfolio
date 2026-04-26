@@ -114,30 +114,34 @@ export default function Projects() {
 
               {/* Links (2 cols) */}
               <div className="md:col-span-2 flex md:justify-end gap-6 pt-4 md:pt-0">
-                <a
-                  href={project.github ?? "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 group/link"
-                  aria-label={`View source code for ${project.title}`}
-                >
-                  <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-stone-900 group-hover/link:text-bone transition-all">
-                    <Terminal className="w-5 h-5" />
-                  </div>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Source</span>
-                </a>
-                <a
-                  href={project.link ?? "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 group/link"
-                  aria-label={`View live deployment for ${project.title}`}
-                >
-                  <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-swiss-red group-hover/link:text-bone transition-all">
-                    <ExternalLink className="w-5 h-5" />
-                  </div>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Deploy</span>
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center gap-2 group/link"
+                    aria-label={`View source code for ${project.title}`}
+                  >
+                    <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-stone-900 group-hover/link:text-bone transition-all">
+                      <Terminal className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Source</span>
+                  </a>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center gap-2 group/link"
+                    aria-label={`View live deployment for ${project.title}`}
+                  >
+                    <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-swiss-red group-hover/link:text-bone transition-all">
+                      <ExternalLink className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Deploy</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}

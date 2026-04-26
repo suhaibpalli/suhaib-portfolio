@@ -83,32 +83,65 @@ export default function SystemCredentials() {
               </div>
               <span className="font-mono text-[10px] text-stone-400 uppercase tracking-widest">suhaib@terminal ~ /skills</span>
             </div>
-            <div className="p-8 font-mono text-sm space-y-4">
+            <div 
+              className="p-4 md:p-6 font-mono text-sm space-y-4 md:space-y-5 overflow-y-auto h-[260px] md:h-[350px] [&::-webkit-scrollbar]:w-[3px] [&::-webkit-scrollbar-thumb]:bg-stone-600 [&::-webkit-scrollbar-track]:bg-transparent"
+              data-lenis-prevent
+            >
+              {/* Query 1 */}
+              <div className="space-y-2">
+                <div className="flex gap-3">
+                  <span className="text-green-500 font-bold">$</span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"backend"</span></span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[ENGINE]</span><p className="text-bone text-xs mt-0.5">FastAPI · Django · WebSockets</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[DESIGN]</span><p className="text-bone text-xs mt-0.5">Microservices · System Design</p></div>
+                </div>
+              </div>
+
+              {/* Query 2 */}
+              <div className="space-y-2">
+                <div className="flex gap-3">
+                  <span className="text-green-500 font-bold">$</span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"ai_ml"</span></span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[FRAMEWORKS]</span><p className="text-bone text-xs mt-0.5">TensorFlow · PyTorch · XGBoost</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[LLM / RAG]</span><p className="text-bone text-xs mt-0.5">LangChain · RAG · Hugging Face</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[VISION]</span><p className="text-bone text-xs mt-0.5">YOLOv8 · OpenCV · scikit-learn</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[OPS]</span><p className="text-bone text-xs mt-0.5">MLOps · A/B Testing · Model Serving</p></div>
+                </div>
+              </div>
+
+              {/* Query 3 */}
+              <div className="space-y-2">
+                <div className="flex gap-3">
+                  <span className="text-green-500 font-bold">$</span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"data_infra"</span></span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[STREAMING]</span><p className="text-bone text-xs mt-0.5">Kafka · Apache Beam · Dataflow</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[STORAGE]</span><p className="text-bone text-xs mt-0.5">BigQuery · PostgreSQL · Redis · Pinecone</p></div>
+                </div>
+              </div>
+
+              {/* Query 4 */}
+              <div className="space-y-2">
+                <div className="flex gap-3">
+                  <span className="text-green-500 font-bold">$</span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"cloud_devops"</span></span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[CLOUD]</span><p className="text-bone text-xs mt-0.5">GCP · Cloud Run · GKE</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[CONTAINERS]</span><p className="text-bone text-xs mt-0.5">Docker · Kubernetes · Nginx</p></div>
+                  <div><span className="text-stone-500 text-[9px] uppercase font-bold">[CI/CD]</span><p className="text-bone text-xs mt-0.5">GitHub Actions · Cloud Build · Linux</p></div>
+                </div>
+              </div>
+
+              {/* Blinking cursor */}
               <div className="flex gap-3">
                 <span className="text-green-500 font-bold">$</span>
-                <span className="text-stone-300">query stack --category "infrastructure"</span>
-              </div>
-              <div className="grid grid-cols-2 gap-4 pl-6 border-l border-stone-700">
-                <div className="space-y-1">
-                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[ENGINE]</span>
-                  <span className="block text-bone">FastAPI / Django</span>
-                </div>
-                <div className="space-y-1">
-                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[MESSAGING]</span>
-                  <span className="block text-bone">Apache Kafka / Redis</span>
-                </div>
-                <div className="space-y-1">
-                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[CLOUD]</span>
-                  <span className="block text-bone">GCP / Kubernetes</span>
-                </div>
-                <div className="space-y-1">
-                  <span className="text-stone-500 text-[10px] tracking-wider uppercase font-bold">[DB]</span>
-                  <span className="block text-bone">PostgreSQL / MongoDB</span>
-                </div>
-              </div>
-              <div className="flex gap-3 animate-pulse">
-                <span className="text-green-500 font-bold">$</span>
-                <span className="w-2 h-5 bg-green-500"></span>
+                <span className="w-2 h-4 bg-green-500 animate-pulse inline-block"></span>
               </div>
             </div>
           </div>

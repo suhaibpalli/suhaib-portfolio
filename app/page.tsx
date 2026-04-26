@@ -7,12 +7,14 @@ import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import BackgroundGrid from "@/components/BackgroundGrid";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   return (
     <main id="content" className="relative min-h-screen">
       {/* Global Blueprint Scaffolding */}
       <BackgroundGrid />
+      <ScrollProgress />
       
       <Navbar />
       <Hero />

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowRight, Cpu, Terminal, Database, Activity } from "lucide-react";
+import { ArrowRight, Cpu } from "lucide-react";
 
 export default function Hero() {
   const container = useRef<HTMLElement>(null);
@@ -104,14 +104,14 @@ export default function Hero() {
             <div ref={titleRef} className="flex flex-col md:flex-row gap-8 md:gap-16">
               <div className="space-y-2">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.3em] text-stone-400 font-bold">01 — Intelligence</span>
-                <h2 className="text-2xl font-serif text-stone-900 font-bold tracking-tight">System Engineer</h2>
+                <div className="text-2xl font-serif text-stone-900 font-bold tracking-tight">System Engineer</div>
                 <p className="text-sm text-stone-500 max-w-xs font-light leading-relaxed">
                   Architecting production ML systems and high-throughput data pipelines.
                 </p>
               </div>
               <div className="space-y-2">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.3em] text-stone-400 font-bold">02 — Architecture</span>
-                <h2 className="text-2xl font-serif text-stone-900 font-bold tracking-tight">Full-Stack Architect</h2>
+                <div className="text-2xl font-serif text-stone-900 font-bold tracking-tight">Full-Stack Architect</div>
                 <p className="text-sm text-stone-500 max-w-xs font-light leading-relaxed">
                   Precision engineering with a focus on real-time systems and scalable APIs.
                 </p>

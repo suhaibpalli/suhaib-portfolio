@@ -94,6 +94,10 @@ export default function About() {
               <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">99.9%</span>
               <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">System Uptime</span>
             </div>
+            <div>
+              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">50%</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">ROI Improvement</span>
+            </div>
           </div>
         </div>
       </div>

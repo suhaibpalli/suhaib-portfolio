@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Terminal as TerminalIcon, Send, ChevronRight, Mail, Link } from "lucide-react";
+import { Terminal as TerminalIcon, Mail, Link } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -150,7 +150,7 @@ export default function Contact() {
 
           {/* Terminal Interface (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="terminal-window bg-stone-900 border border-stone-800 rounded-sm shadow-2xl overflow-hidden aspect-video flex flex-col">
+            <div className="terminal-window bg-stone-900 border border-stone-800 rounded-sm shadow-2xl overflow-hidden flex flex-col h-[320px] md:aspect-video md:h-auto">
               <div className="bg-stone-800 px-6 py-3 flex items-center justify-between border-b border-stone-700">
                 <div className="flex gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-stone-600"></div>
@@ -163,7 +163,13 @@ export default function Contact() {
                 </span>
               </div>
               
-              <div className="flex-1 p-8 font-mono text-sm overflow-y-auto scrollbar-hide space-y-3">
+              <div 
+                className="flex-1 p-5 md:p-8 font-mono text-sm overflow-y-auto space-y-3
+                  [&::-webkit-scrollbar]:w-[3px]
+                  [&::-webkit-scrollbar-thumb]:bg-stone-600
+                  [&::-webkit-scrollbar-track]:bg-transparent"
+                data-lenis-prevent
+              >
                 {history.map((line, i) => (
                   <div key={i} className={`${line.startsWith(">") ? "text-swiss-red" : "text-stone-400"}`}>
                     {line}

@@ -6,20 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  // Sync Lenis with GSAP ScrollTrigger
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    
-    // Explicit update on ticker is good
-    const update = () => {
-      ScrollTrigger.update();
-    };
-
-    gsap.ticker.add(update);
-
-    return () => {
-      gsap.ticker.remove(update);
-    };
   }, []);
 
   return (
