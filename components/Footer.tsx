@@ -16,7 +16,7 @@ export default function Footer() {
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">Muhammed Suhaib</span>
            </div>
            <p className="text-stone-500 font-mono text-[9px] uppercase tracking-widest opacity-60">
-             © {currentYear} // Built in Chennai, IN
+             © {currentYear} {"//"} Built in Chennai, IN
            </p>
         </div>
         

@@ -1,21 +1,23 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useState } from "react";
+import { useLenis } from "lenis/react";
 
 export default function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  
-  // Apply a spring to make the bar movement feel more premium and smooth
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
+  const [progress, setProgress] = useState(0);
+
+  useLenis((lenis) => {
+    setProgress(lenis.progress);
   });
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-swiss-red origin-left z-[9999]"
-      style={{ scaleX }}
+    <div
+      className="fixed top-0 left-0 right-0 h-[3px] bg-swiss-red z-[9999]"
+      style={{
+        transform: `scaleX(${progress})`,
+        transformOrigin: "left",
+      }}
+      aria-hidden="true"
     />
   );
 }

@@ -4,9 +4,13 @@ import { projects } from "@/lib/data";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ExternalLink, Terminal } from "lucide-react";
+import { ExternalLink, ArrowRight, Code } from "lucide-react";
 
-export default function Projects() {
+interface ProjectsProps {
+  featured?: boolean;
+}
+
+export default function Projects({ featured = false }: ProjectsProps) {
   const container = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -59,7 +63,7 @@ export default function Projects() {
         </div>
 
         <div className="grid grid-cols-1 gap-1">
-          {projects.map((project, index) => (
+          {(featured ? projects.slice(0, 3) : projects).map((project, index) => (
             <div
               key={index}
               className="project-item group relative grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-stone-100 items-start transition-all hover:bg-stone-50/50"
@@ -112,18 +116,15 @@ export default function Projects() {
 
               {/* Links (2 cols) */}
               <div className="md:col-span-2 flex md:justify-end gap-6 pt-4 md:pt-0">
-                {project.github && project.github !== "https://github.com/suhaibpalli" && (
+                {project.github && (
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 group/link"
-                    aria-label={`View source code for ${project.title}`}
+                    className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-stone-400 hover:text-swiss-red transition-colors"
                   >
-                    <div className="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center group-hover/link:bg-stone-900 group-hover/link:text-bone transition-all">
-                      <Terminal className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 group-hover/link:text-stone-900">Source</span>
+                    <Code className="w-3 h-3" />
+                    Source
                   </a>
                 )}
                 {project.link && (
@@ -144,6 +145,21 @@ export default function Projects() {
             </div>
           ))}
         </div>
+        {/* View All CTA — only shown on homepage */}
+        {featured && (
+          <div className="mt-12 pt-12 border-t border-stone-200 flex items-center justify-between">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-stone-400 font-bold">
+              Showing 3 of {projects.length} projects
+            </span>
+            <a
+              href="/projects"
+              className="group flex items-center gap-3 font-mono text-xs uppercase tracking-widest font-bold text-stone-900 hover:text-swiss-red transition-colors"
+            >
+              View Full Index
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

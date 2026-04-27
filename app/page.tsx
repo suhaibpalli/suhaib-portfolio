@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import SystemCredentials from "@/components/SystemCredentials";
-import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -20,7 +19,6 @@ export default function Home() {
       <Hero />
       <About />
       <SystemCredentials />
-      <Projects />
       <Experience />
       <Contact />
       <Footer />

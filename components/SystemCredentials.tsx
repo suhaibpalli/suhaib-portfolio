@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Terminal, Activity, Globe, GraduationCap, Award, ChevronRight } from "lucide-react";
-import { certifications, education } from "@/lib/data";
+import { Activity, Globe, GraduationCap, Award, ChevronRight } from "lucide-react";
+import { certifications, education, awards, volunteering } from "@/lib/data";
 
 export default function SystemCredentials() {
   const container = useRef<HTMLElement>(null);
   const [ping, setPing] = useState(14);
-  const [rtcStatus, setRtcStatus] = useState("Connected");
+  const rtcStatus = "Connected";
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,7 +91,7 @@ export default function SystemCredentials() {
               <div className="space-y-2">
                 <div className="flex gap-3">
                   <span className="text-green-500 font-bold">$</span>
-                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"backend"</span></span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">&quot;backend&quot;</span></span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
                   <div><span className="text-stone-500 text-[9px] uppercase font-bold">[ENGINE]</span><p className="text-bone text-xs mt-0.5">FastAPI · Django · WebSockets</p></div>
@@ -103,7 +103,7 @@ export default function SystemCredentials() {
               <div className="space-y-2">
                 <div className="flex gap-3">
                   <span className="text-green-500 font-bold">$</span>
-                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"ai_ml"</span></span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">&quot;ai_ml&quot;</span></span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
                   <div><span className="text-stone-500 text-[9px] uppercase font-bold">[FRAMEWORKS]</span><p className="text-bone text-xs mt-0.5">TensorFlow · PyTorch · XGBoost</p></div>
@@ -117,7 +117,7 @@ export default function SystemCredentials() {
               <div className="space-y-2">
                 <div className="flex gap-3">
                   <span className="text-green-500 font-bold">$</span>
-                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"data_infra"</span></span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">&quot;data_infra&quot;</span></span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
                   <div><span className="text-stone-500 text-[9px] uppercase font-bold">[STREAMING]</span><p className="text-bone text-xs mt-0.5">Kafka · Apache Beam · Dataflow</p></div>
@@ -129,7 +129,7 @@ export default function SystemCredentials() {
               <div className="space-y-2">
                 <div className="flex gap-3">
                   <span className="text-green-500 font-bold">$</span>
-                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">"cloud_devops"</span></span>
+                  <span className="text-stone-300">query stack --category <span className="text-swiss-red">&quot;cloud_devops&quot;</span></span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 pl-4 md:pl-5 border-l border-stone-700 ml-2">
                   <div><span className="text-stone-500 text-[9px] uppercase font-bold">[CLOUD]</span><p className="text-bone text-xs mt-0.5">GCP · Cloud Run · GKE</p></div>
@@ -175,7 +175,7 @@ export default function SystemCredentials() {
               </div>
             </div>
             <p className="text-[11px] font-mono uppercase tracking-widest text-stone-400 leading-relaxed font-bold mt-6">
-               [Monitoring: MinIO // Redis // SMTP]
+               [Monitoring: MinIO {"//"} Redis {"//"} SMTP]
             </p>
           </div>
 
@@ -214,7 +214,7 @@ export default function SystemCredentials() {
                     <span className="text-[11px] font-mono font-bold text-stone-900 uppercase leading-tight">
                       {cert.title}
                     </span>
-                    <span className="text-[9px] font-mono text-stone-400 uppercase font-bold">{cert.issuer} // {cert.year}</span>
+                    <span className="text-[9px] font-mono text-stone-400 uppercase font-bold">{cert.issuer} {"//"} {cert.year}</span>
                   </div>
                   <ChevronRight className="w-4 h-4 text-stone-300 group-hover:text-swiss-red transition-colors" />
                 </div>
@@ -222,6 +222,46 @@ export default function SystemCredentials() {
             </div>
           </div>
 
+          {/* Awards & Volunteering Cell */}
+          <div className="bento-cell md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-0 border border-stone-200 bg-white overflow-hidden">
+            {/* Awards side */}
+            <div className="p-8 border-b md:border-b-0 md:border-r border-stone-200">
+              <div className="flex items-center gap-3 mb-6">
+                <Award className="w-5 h-5 text-swiss-red" />
+                <span className="font-serif text-lg font-bold text-stone-900">Recognition</span>
+              </div>
+              <div className="flex flex-col gap-4">
+                {awards.map((award, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <span className="mt-2 block w-1 h-1 rounded-full bg-swiss-red shrink-0"></span>
+                    <div>
+                      <p className="font-mono text-xs font-bold text-stone-900 uppercase tracking-wider">{award.title}</p>
+                      <p className="font-mono text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">{award.institution} — {award.date}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Volunteering side */}
+            <div className="p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <Globe className="w-5 h-5 text-stone-400" />
+                <span className="font-serif text-lg font-bold text-stone-900">Volunteering</span>
+              </div>
+              <div className="flex flex-col gap-4">
+                {volunteering.map((vol, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <span className="mt-2 block w-1 h-1 rounded-full bg-stone-300 shrink-0"></span>
+                    <div>
+                      <p className="font-mono text-xs font-bold text-stone-900 uppercase tracking-wider">{vol.role}</p>
+                      <p className="font-mono text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">{vol.org} — {vol.period}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

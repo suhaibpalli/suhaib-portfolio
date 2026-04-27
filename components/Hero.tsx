@@ -72,7 +72,7 @@ export default function Hero() {
       </div>
 
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-end">
           
           {/* Main Info */}
           <div className="lg:col-span-8">
@@ -93,7 +93,7 @@ export default function Hero() {
             {/* Massive Name */}
             <h1 
               ref={nameRef}
-              className="text-[clamp(3.5rem,12vw,10.5rem)] leading-[0.82] font-serif font-bold tracking-tighter text-stone-950 mb-12"
+              className="text-[clamp(3.5rem,10.5vw,9.5rem)] leading-[0.85] font-serif font-bold tracking-tighter text-stone-950 mb-12"
             >
               MUHAMMED <br />
               <span className="text-stone-300">SUHAIB</span>
@@ -121,7 +121,7 @@ export default function Hero() {
           {/* Call to Action Sidebar */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             <a
-              href="#projects"
+              href="/projects"
               className="group flex items-center justify-between bg-stone-900 text-bone p-8 transition-all hover:bg-swiss-red"
             >
               <div className="space-y-1">

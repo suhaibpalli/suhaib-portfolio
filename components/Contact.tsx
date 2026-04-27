@@ -5,7 +5,7 @@ import { Terminal as TerminalIcon, Mail, Link } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { personalInfo, projects, certifications } from "@/lib/data";
+import { personalInfo, projects } from "@/lib/data";
 
 export default function Contact() {
   const [input, setInput] = useState("");
@@ -39,11 +39,11 @@ export default function Contact() {
         break;
       case "email":
         response = `REDIRECTING: Opening secure channel to ${personalInfo.email}`;
-        window.location.href = `mailto:${personalInfo.email}?subject=Project%20Inquiry%20%2F%2F%20Via%20Portfolio&body=Hi%20Suhaib%2C%0A%0A`;
+        window.location.assign(`mailto:${personalInfo.email}?subject=Project%20Inquiry%20%2F%2F%20Via%20Portfolio&body=Hi%20Suhaib%2C%0A%0A`);
         break;
       case "hire":
         response = "INITIATING: Opening hire channel. Redirecting to email...";
-        window.location.href = `mailto:${personalInfo.email}?subject=Hire%20%2F%2F%20${personalInfo.name}&body=Hi%20Suhaib%2C%0A%0AI%27d%20like%20to%20discuss%20a%20role%2Fproject%20with%20you.%0A%0A`;
+        window.location.assign(`mailto:${personalInfo.email}?subject=Hire%20%2F%2F%20${personalInfo.name}&body=Hi%20Suhaib%2C%0A%0AI%27d%20like%20to%20discuss%20a%20role%2Fproject%20with%20you.%0A%0A`);
         break;
       case "linkedin":
         response = "OPENING: LinkedIn Profile // muhammed-suhaib";

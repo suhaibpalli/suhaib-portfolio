@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "SaaS Development",
   ],
   authors: [
-    { name: "Muhammed Suhaib", url: "https://suhaibport.netlify.app" },
+    { name: "Muhammed Suhaib", url: "https://suhaiblabs.info" },
   ],
   creator: "Muhammed Suhaib",
   openGraph: {

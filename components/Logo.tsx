@@ -5,26 +5,44 @@ interface LogoProps {
   strokeColor?: string;
 }
 
-export default function Logo({ className = "w-full h-full", strokeColor = "#111111" }: LogoProps) {
+export default function Logo({
+  className = "w-full h-full",
+  strokeColor = "#111111",
+}: LogoProps) {
   return (
-    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" className={className}>
-      {/* Secondary Loop (Dashed Feedback) */}
-      <path 
-        d="M20 20 H50 C66.5685 20 80 33.4315 80 50 C80 66.5685 66.5685 80 50 80 H20" 
-        stroke={strokeColor} 
-        strokeWidth="4" 
-        strokeDasharray="2 2"
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Blueprint registration ticks — top-left only (asymmetric = Swiss) */}
+      <line x1="4" y1="4" x2="4"  y2="16" stroke={strokeColor} strokeWidth="1.5" />
+      <line x1="4" y1="4" x2="16" y2="4"  stroke={strokeColor} strokeWidth="1.5" />
+
+      {/* Input rail */}
+      <line
+        x1="8" y1="50" x2="35" y2="50"
+        stroke={strokeColor}
+        strokeWidth="5"
+        strokeLinecap="square"
       />
-      
-      {/* Primary Pipeline (The Throughput Path) */}
-      <path 
-        d="M80 20 H50 C33.4315 20 20 33.4315 20 50 C20 66.5685 33.4315 80 50 80 H80" 
-        stroke={strokeColor} 
-        strokeWidth="8"
+
+      {/* Processing block — Swiss Red */}
+      <rect x="35" y="30" width="30" height="40" fill="#E2231A" />
+
+      {/* Data-layer lines inside the block */}
+      <line x1="41" y1="41" x2="59" y2="41" stroke="white" strokeWidth="1.5" strokeLinecap="square" />
+      <line x1="41" y1="50" x2="59" y2="50" stroke="white" strokeWidth="1.5" strokeLinecap="square" />
+      <line x1="41" y1="59" x2="59" y2="59" stroke="white" strokeWidth="1.5" strokeLinecap="square" />
+
+      {/* Output rail */}
+      <line
+        x1="65" y1="50" x2="92" y2="50"
+        stroke={strokeColor}
+        strokeWidth="5"
+        strokeLinecap="square"
       />
-      
-      {/* Processing Node (Swiss Red) */}
-      <circle cx="50" cy="50" r="6" fill="#E2231A"/>
     </svg>
   );
 }
