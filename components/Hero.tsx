@@ -103,7 +103,7 @@ export default function Hero() {
             <div ref={titleRef} className="flex flex-col md:flex-row gap-8 md:gap-16">
               <div className="space-y-2">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.3em] text-stone-400 font-bold">01 — Intelligence</span>
-                <div className="text-2xl font-serif text-stone-900 font-bold tracking-tight">System Engineer</div>
+                <div className="text-2xl font-serif text-stone-900 font-bold tracking-tight">AI/ML Engineer</div>
                 <p className="text-sm text-stone-500 max-w-xs font-light leading-relaxed">
                   Architecting production ML systems and high-throughput data pipelines.
                 </p>
@@ -137,7 +137,7 @@ export default function Hero() {
                 <span className="font-mono text-[10px] uppercase tracking-wider font-bold">Core_Infrastructure</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {["Kafka", "FastAPI", "GCP", "MLOps", "WebRTC"].map((tech) => (
+                {["Python", "FastAPI", "Kafka", "GCP", "MLOps", "LangChain"].map((tech) => (
                   <span key={tech} className="px-2 py-1 bg-stone-50 text-stone-600 font-mono text-[10px] border border-stone-100 font-bold">
                     {tech}
                   </span>
@@ -153,7 +153,7 @@ export default function Hero() {
       <div className="absolute bottom-12 right-12 hidden md:block">
         <div className="flex items-center gap-4 origin-right rotate-90 translate-y-12">
            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-400 font-bold">
-             Blueprint // Node_01 // © 2026
+             Blueprint // Chennai_IN // © 2026
            </span>
            <div className="w-12 h-px bg-stone-200"></div>
         </div>

@@ -112,7 +112,7 @@ export default function Projects() {
 
               {/* Links (2 cols) */}
               <div className="md:col-span-2 flex md:justify-end gap-6 pt-4 md:pt-0">
-                {project.github && (
+                {project.github && project.github !== "https://github.com/suhaibpalli" && (
                   <a
                     href={project.github}
                     target="_blank"

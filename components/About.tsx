@@ -70,7 +70,7 @@ export default function About() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-stone-600 font-light text-lg leading-relaxed max-w-4xl">
               <p>
-                From architecting high-frequency B2B marketplaces to engineering zero-latency telehealth video platforms, my approach is rooted in structural integrity and objective performance.
+                From architecting high-frequency B2B marketplaces to engineering sub-100ms latency telehealth video platforms, my approach is rooted in structural integrity and objective performance.
               </p>
               <p>
                 As a Full-Stack AI Engineer, I eliminate the gap between data science and software engineering. I build the entire pipeline: from data ingestion and model training to deployment and the final user interface.
@@ -91,7 +91,7 @@ export default function About() {
               <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">Daily Records Processed</span>
             </div>
             <div>
-              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">99.9%</span>
+              <span className="block text-4xl font-serif text-swiss-red mb-2 tracking-tighter">99%+</span>
               <span className="font-mono text-[9px] uppercase tracking-widest text-stone-400 font-bold">System Uptime</span>
             </div>
             <div>

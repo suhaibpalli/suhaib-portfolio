@@ -211,7 +211,9 @@ export default function SystemCredentials() {
               {certifications.map((cert) => (
                 <div key={cert.title} className="group flex items-center justify-between p-4 bg-stone-50 border border-stone-100 transition-colors hover:border-swiss-red/20">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[11px] font-mono font-bold text-stone-900 uppercase">{cert.title.length > 25 ? cert.title.substring(0, 22) + '...' : cert.title}</span>
+                    <span className="text-[11px] font-mono font-bold text-stone-900 uppercase leading-tight">
+                      {cert.title}
+                    </span>
                     <span className="text-[9px] font-mono text-stone-400 uppercase font-bold">{cert.issuer} // {cert.year}</span>
                   </div>
                   <ChevronRight className="w-4 h-4 text-stone-300 group-hover:text-swiss-red transition-colors" />

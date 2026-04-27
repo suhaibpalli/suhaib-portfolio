@@ -38,7 +38,7 @@ export const experience = [
     location: "Chennai, India",
     period: "Jan 2025 – Present",
     highlights: [
-      "Lead architect for mwpuae.ae — a B2B/B2C marketplace connecting Middle Eastern suppliers with global buyers; owned the full technical stack (PostgreSQL, Django/FastAPI, Next.js).",
+      "Lead architect for a live B2B/B2C marketplace platform connecting Middle Eastern suppliers with global buyers; owned the full technical stack (PostgreSQL, Django/FastAPI, Next.js).",
       "Built event-driven streaming pipelines (Kafka + Apache Beam) processing 1M+ records/day for real-time analytics and model scoring.",
       "Integrated LLM-based RAG pipelines into production workflows; improved inference response time via caching and system-level optimizations.",
       "Implemented CI/CD workflows via GitHub Actions and Cloud Build for containerized deployments on GCP.",
@@ -73,14 +73,14 @@ export const projects = [
     link: null,
   },
   {
-    title: "B2B/B2C Marketplace — mwpuae.ae",
+    title: "B2B/B2C Marketplace — Middle East Supplier Platform",
     description:
       "Lead architect for a live Middle Eastern supplier marketplace. Full-stack ownership: database schema design, Django/FastAPI backend, Next.js frontend, event-driven Kafka pipelines, and GCP containerized deployment.",
     tech: ["Django", "FastAPI", "Next.js", "Kafka", "Apache Beam", "PostgreSQL", "Redis", "GCP", "Docker"],
     impact: "1M+ Records Processed Daily",
     category: "B2B Commerce",
     github: "https://github.com/suhaibpalli",
-    link: "https://mwpuae.ae",
+    link: null,
   },
   {
     title: "LLM Clinical Form Generator",
@@ -119,6 +119,16 @@ export const projects = [
     tech: ["Python", "Pandas", "NumPy", "scikit-learn", "Apriori"],
     impact: "200+ Actionable Association Rules",
     category: "Data Mining",
+    github: "https://github.com/suhaibpalli",
+    link: null,
+  },
+  {
+    title: "Pharmaceutical Inventory & Sales System",
+    description:
+      "Custom Django MVT application for enterprise-level pharmaceutical inventory management. Includes real-time stock tracking via optimized SQL, automated sales reporting dashboards, and secure RBAC-controlled B2B ordering workflows.",
+    tech: ["Python", "Django", "PostgreSQL", "JavaScript", "Tailwind CSS", "Redis"],
+    impact: "Real-time Stock Accuracy",
+    category: "Full-Stack Development",
     github: "https://github.com/suhaibpalli",
     link: null,
   },
@@ -232,7 +242,7 @@ export const volunteering = [
     period: "Apr 2023 – May 2025",
     location: "Chennai, Tamil Nadu",
     highlights: [
-      "Managed official branch website with 99.9% uptime for 500+ active members.",
+      "Managed official branch website with 99%+ uptime for 500+ active members.",
       "Orchestrated digital branding for symposiums and workshops; digitized certification and event feedback workflows.",
       "Optimized site SEO and performance, increasing organic traffic.",
     ],
