@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Logo from "./Logo";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,34 +39,7 @@ export default function Navbar() {
           aria-label="Suhaib — back to top"
         >
           <div className="w-10 h-10">
-            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" className="w-full h-full">
-
-              {/* Blueprint outer frame */}
-              <rect x="4" y="4" width="92" height="92"
-                    stroke="#e7e5e4" strokeWidth="1.5" />
-
-              {/* Blueprint registration ticks — top-left corner only (asymmetric = Swiss) */}
-              <line x1="4"  y1="4"  x2="4"  y2="18" stroke="#a8a29e" strokeWidth="1" />
-              <line x1="4"  y1="4"  x2="18" y2="4"  stroke="#a8a29e" strokeWidth="1" />
-
-              {/* S letterform — correct path, charcoal */}
-              <path
-                d="M70 22 H30 V50 H70 V78 H30"
-                stroke="#111111"
-                strokeWidth="10"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-
-              {/* Swiss Red accent — top bar of S only, layered on top */}
-              <line
-                x1="70" y1="22" x2="30" y2="22"
-                stroke="#E2231A"
-                strokeWidth="10"
-                strokeLinecap="square"
-              />
-
-            </svg>
+            <Logo />
           </div>
 
           <div className="flex flex-col leading-none">

@@ -1,6 +1,6 @@
 "use client";
 
-import { personalInfo } from "@/lib/data";
+import Logo from "./Logo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,8 +9,10 @@ export default function Footer() {
     <footer className="bg-stone-950 border-t border-stone-800 py-12">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
         <div className="flex flex-col gap-2 items-center md:items-start">
-           <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 bg-swiss-red"></div>
+           <div className="flex items-center gap-3">
+              <div className="w-8 h-8 opacity-60 grayscale hover:grayscale-0 transition-all">
+                 <Logo strokeColor="#44403c" />
+              </div>
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">Muhammed Suhaib</span>
            </div>
            <p className="text-stone-500 font-mono text-[9px] uppercase tracking-widest opacity-60">
