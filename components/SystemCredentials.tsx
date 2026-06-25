@@ -222,44 +222,65 @@ export default function SystemCredentials() {
             </div>
           </div>
 
-          {/* Awards & Volunteering Cell */}
-          <div className="bento-cell md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-0 border border-stone-200 bg-white overflow-hidden">
-            {/* Awards side */}
-            <div className="p-8 border-b md:border-b-0 md:border-r border-stone-200">
-              <div className="flex items-center gap-3 mb-6">
-                <Award className="w-5 h-5 text-swiss-red" />
-                <span className="font-serif text-lg font-bold text-stone-900">Recognition</span>
+          {/* Recognition Cell (7 cols) */}
+          <div className="bento-cell md:col-span-7 bg-white border border-stone-200 p-8 flex flex-col">
+            <div className="flex items-center gap-3 mb-8">
+              <Award className="w-6 h-6 text-swiss-red" />
+              <h3 className="font-serif text-2xl font-bold">Recognition</h3>
+            </div>
+            <div className="space-y-6">
+              {awards.map((award, i) => (
+                <div key={i} className="flex gap-4 items-start">
+                  <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-swiss-red shrink-0"></div>
+                  <div>
+                    <h4 className="font-serif text-lg font-bold text-stone-900 leading-tight">{award.title}</h4>
+                    <p className="font-mono text-[10px] text-stone-400 uppercase tracking-widest mt-1 font-bold">
+                      {award.institution} {"//"} {award.date}
+                    </p>
+                    <p className="text-sm text-stone-500 font-light mt-1">{award.event}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Volunteering Cell (5 cols) */}
+          <div className="bento-cell md:col-span-5 bg-stone-900 border border-stone-800 p-8 flex flex-col justify-between overflow-hidden relative">
+            {/* Background Decoration */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-swiss-red/5 blur-3xl -mr-16 -mt-16 rounded-full"></div>
+            
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-8">
+                <Globe className="w-6 h-6 text-stone-500" />
+                <h3 className="font-serif text-2xl font-bold text-bone">Volunteering</h3>
               </div>
-              <div className="flex flex-col gap-4">
-                {awards.map((award, i) => (
-                  <div key={i} className="flex gap-4 items-start">
-                    <span className="mt-2 block w-1 h-1 rounded-full bg-swiss-red shrink-0"></span>
+              <div className="space-y-6">
+                {volunteering.map((vol, i) => (
+                  <div key={i} className="space-y-4">
                     <div>
-                      <p className="font-mono text-xs font-bold text-stone-900 uppercase tracking-wider">{award.title}</p>
-                      <p className="font-mono text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">{award.institution} — {award.date}</p>
+                      <span className="block font-mono text-[10px] uppercase text-stone-500 font-bold mb-1 tracking-widest">
+                        {vol.period}
+                      </span>
+                      <h4 className="font-serif text-xl font-bold text-bone">{vol.role}</h4>
+                      <p className="font-mono text-xs text-swiss-red font-bold mt-1 uppercase tracking-wider">{vol.org}</p>
+                    </div>
+                    <div className="space-y-2">
+                      {vol.highlights.slice(0, 2).map((highlight, j) => (
+                        <div key={j} className="flex gap-3 items-start">
+                          <span className="text-stone-700 text-xs mt-1">→</span>
+                          <p className="text-xs text-stone-400 leading-relaxed font-light">{highlight}</p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Volunteering side */}
-            <div className="p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <Globe className="w-5 h-5 text-stone-400" />
-                <span className="font-serif text-lg font-bold text-stone-900">Volunteering</span>
-              </div>
-              <div className="flex flex-col gap-4">
-                {volunteering.map((vol, i) => (
-                  <div key={i} className="flex gap-4 items-start">
-                    <span className="mt-2 block w-1 h-1 rounded-full bg-stone-300 shrink-0"></span>
-                    <div>
-                      <p className="font-mono text-xs font-bold text-stone-900 uppercase tracking-wider">{vol.role}</p>
-                      <p className="font-mono text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">{vol.org} — {vol.period}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            
+            <div className="mt-8 pt-6 border-t border-stone-800 relative z-10">
+              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-stone-600 font-bold">
+                Impact: 99%+ Uptime // 500+ Members
+              </span>
             </div>
           </div>
         </div>
